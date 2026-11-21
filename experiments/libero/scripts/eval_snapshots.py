@@ -28,7 +28,7 @@ def score(run: Path, w: Path, n: int, stats) -> tuple[int, int, dict]:
     net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
     net.load_state_dict(torch.load(w, map_location='cuda'))
     ok, total, modes = 0, 0, {}
-    for stem in R.TASKS:
+    for stem in R.SPATIAL:
         col = rl_collect.Collector(stem, n_envs=min(n, int(os.environ['N_ENVS'])))
         ins = L.skill_words(R.TASKS[stem])[None].cuda()
         res = col.collect(net, stats, ins, [(f'init{i}', col.official[i]) for i in range(n)], 0.0, keep=False,
@@ -39,6 +39,18 @@ def score(run: Path, w: Path, n: int, stats) -> tuple[int, int, dict]:
         for m in res['mode']:
             if m != 'none':
                 modes[m] = modes.get(m, 0) + 1
+    # the stove skills (stove_spatial_5050): rollout.py's own episode, one sim, in turn (rl_collect is bowl-only);
+    # their count goes in modes as 'stove': 'k/n'
+    stove = 0
+    for stem in R.STOVE:
+        R.use(stem)
+        env, init = R.make_env(stem)
+        ins = L.skill_words(R.TASKS[stem])[None].cuda()
+        stove += sum(R.episode(net, stats, env, init[i], ins, seed=SEED + i, film=None)[0] for i in range(n))
+        env.close()
+    R.use(next(iter(R.SPATIAL)))  # back to Spatial's limits for the next snapshot's collectors
+    if R.STOVE:
+        modes['stove'] = f'{stove}/{n * len(R.STOVE)}'
     return ok, total, modes
 
 

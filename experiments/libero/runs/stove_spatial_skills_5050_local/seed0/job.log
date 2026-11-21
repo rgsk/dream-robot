@@ -1,0 +1,32 @@
+200040 rows (14374 held out) from 34 files; skills ['put(bowl, plate)', 'put(frying_pan, stove)', 'put(moka_pot, stove)', 'turn_off(stove_knob)', 'turn_on(stove_knob)']
+batch rows per group [9, 12, 11] of [28075, 57044, 100547] rows
+step      0   action train 2.010  val 2.419   position 0.0558   pointing err 0.75 right 0.889
+step   1000   action train 0.332  val 0.340   position 0.3423   pointing err 0.32 right 0.957
+step   2000   action train 0.270  val 0.306   position 0.1253   pointing err 0.28 right 0.966
+step   3000   action train 0.333  val 0.266   position 0.0878   pointing err 0.30 right 0.963
+step   4000   action train 0.228  val 0.280   position 0.1755   pointing err 0.27 right 0.963
+step   5000   action train 0.211  val 0.242   position 0.1834   pointing err 0.25 right 0.971
+step   6000   action train 0.275  val 0.239   position 0.0764   pointing err 0.23 right 0.966
+step   7000   action train 0.216  val 0.219   position 0.0613   pointing err 0.21 right 0.968
+step   8000   action train 0.192  val 0.230   position 0.1152   pointing err 0.21 right 0.972
+step   9000   action train 0.275  val 0.223   position 0.0511   pointing err 0.18 right 0.974
+eval  weights_step5000.pt 2/20 {'dropped': 1, 'no_grasp': 15, 'wrong_bowl': 1, 'still_holding': 1, 'stove': '2/8'} (127 s)
+step  10000   action train 0.189  val 0.230   position 0.0377   pointing err 0.18 right 0.974
+step  11000   action train 0.202  val 0.235   position 0.0741   pointing err 0.16 right 0.975
+step  12000   action train 0.241  val 0.212   position 0.3083   pointing err 0.15 right 0.980
+step  13000   action train 0.214  val 0.215   position 0.0573   pointing err 0.14 right 0.980
+step  14000   action train 0.151  val 0.201   position 0.0746   pointing err 0.12 right 0.982
+eval  weights_step10000.pt 12/20 {'missed_plate': 2, 'no_grasp': 6, 'stove': '4/8'} (122 s)
+step  15000   action train 0.214  val 0.205   position 0.0820   pointing err 0.12 right 0.981
+step  16000   action train 0.152  val 0.192   position 0.0355   pointing err 0.11 right 0.983
+step  17000   action train 0.154  val 0.173   position 0.0110   pointing err 0.10 right 0.985
+step  18000   action train 0.132  val 0.183   position 0.0237   pointing err 0.09 right 0.984
+eval  weights_step15000.pt 14/20 {'no_grasp': 4, 'dropped': 2, 'stove': '4/8'} (115 s)
+step  19000   action train 0.253  val 0.208   position 0.0258   pointing err 0.09 right 0.985
+step  20000   action train 0.254  val 0.185   position 0.0235   pointing err 0.09 right 0.985
+eval  weights_step5000.pt 2/20 {'dropped': 1, 'no_grasp': 15, 'wrong_bowl': 1, 'still_holding': 1, 'stove': '2/8'} (127 s)
+eval  weights_step10000.pt 12/20 {'missed_plate': 2, 'no_grasp': 6, 'stove': '4/8'} (122 s)
+eval  weights_step15000.pt 14/20 {'no_grasp': 4, 'dropped': 2, 'stove': '4/8'} (115 s)
+eval  weights.pt 16/20 {'still_holding': 1, 'dropped': 1, 'missed_plate': 1, 'no_grasp': 1, 'stove': '7/8'} (81 s)
+done: experiments/libero/runs/stove_spatial_skills_5050_local/seed0
+------ FINISHED ------

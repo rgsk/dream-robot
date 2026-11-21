@@ -63,7 +63,7 @@ def main(run: Path, weights: str, episodes: int = 10, *subs: str):
     net = R.Verne(n_words=len(R.L.WORDS), state_dim=R.L.STATE, frames='pixels').cuda().eval()
     net.load_state_dict(torch.load(run / weights))
     out = {}
-    for task, tokens in R.TASKS.items():
+    for task, tokens in R.SPATIAL.items():
         if subs and not any(s in task for s in subs):
             continue
         env, init = R.make_env(task)

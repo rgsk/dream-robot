@@ -1,7 +1,7 @@
 # A trained LIBERO Verne (verne/libero.py stage 2) in LIBERO's sim: each skill from LIBERO's own fixed start states
 # (init_files/<suite>/<task>.pruned_init), success = the task's own check. Runs in envs/libero/.venv. The suite is
-# libero.py's (VERNE_LIBERO_SUITE): libero_90 = our 4 scene-3 / scene-8 skills; libero_spatial = the benchmark's 10
-# tasks, 50 start states each, MAX_STEPS 220 (the published protocol's limit), and the bowl POINT: here the sim's
+# libero.py's (VERNE_LIBERO_SUITE): libero_90 = our 4 scene-3 / scene-8 skills; stove_spatial_5050 = those 4 + Spatial's 10; the
+# spatial suites = the benchmark's 10 tasks, 50 start states each, MAX_STEPS 220 (the published protocol's limit), and the bowl POINT: here the sim's
 # (bowl_1's body projected into the settled first frame's top camera, as to_npz labels it) = the ceiling for an LLM's.
 #
 # Per chunk (every N_EXEC steps): the cameras (rows flipped as to_npz stored them) + [previous, now] joints and
@@ -37,34 +37,44 @@ from dream_robot.policies.verne.model import Verne, sample  # noqa: E402
 N_EXEC = 8  # executed steps per chunk (T5's n_exec 8)
 POS_MAX, ROT_MAX = 0.05, 0.5  # OSC_POSE output_max
 SUITE = L.SUITE
-if SUITE == 'libero_90':
-    MAX_STEPS = 400  # 20 s at 20 Hz; the longest training demo is 283 steps
-    # task -> the skill tokens to_npz gave it (verb, object, target; into VERBS, ('none',) + NAMES)
-    TASKS = {
-        'KITCHEN_SCENE3_turn_on_the_stove': (0, 1, 0),
-        'KITCHEN_SCENE3_put_the_moka_pot_on_the_stove': (2, 3, 2),
-        'KITCHEN_SCENE3_put_the_frying_pan_on_the_stove': (2, 4, 2),
-        'KITCHEN_SCENE8_turn_off_the_stove': (1, 1, 0),
-    }
-    POINT_BODY = None
-else:  # libero_spatial: put(bowl, plate) everywhere; longest training demo 197 steps
-    MAX_STEPS = 220
-    put = (L.VERBS.index('put'), L.NAMES.index('bowl') + 1, L.NAMES.index('plate') + 1)
-    TASKS = {f'pick_up_the_black_bowl_{w}_and_place_it_on_the_plate': put for w in (
+# task -> the skill tokens to_npz gave it (verb, object, target; into VERBS, ('none',) + NAMES), by name
+_tok = lambda v, o, tg=None: (L.VERBS.index(v), L.NAMES.index(o) + 1, L.NAMES.index(tg) + 1 if tg else 0)  # noqa: E731
+STOVE = {} if 'stove_knob' not in L.NAMES else {
+    'KITCHEN_SCENE3_turn_on_the_stove': _tok('turn_on', 'stove_knob'),
+    'KITCHEN_SCENE3_put_the_moka_pot_on_the_stove': _tok('put', 'moka_pot', 'stove'),
+    'KITCHEN_SCENE3_put_the_frying_pan_on_the_stove': _tok('put', 'frying_pan', 'stove'),
+    'KITCHEN_SCENE8_turn_off_the_stove': _tok('turn_off', 'stove_knob'),
+}
+SPATIAL = {} if 'bowl' not in L.NAMES else {
+    f'pick_up_the_black_bowl_{w}_and_place_it_on_the_plate': _tok('put', 'bowl', 'plate') for w in (
         'between_the_plate_and_the_ramekin', 'from_table_center', 'in_the_top_drawer_of_the_wooden_cabinet',
         'next_to_the_cookie_box', 'next_to_the_plate', 'next_to_the_ramekin', 'on_the_cookie_box', 'on_the_ramekin',
         'on_the_stove', 'on_the_wooden_cabinet')}
-    POINT_BODY = 'akita_black_bowl_1_main'
+TASKS = {**STOVE, **SPATIAL}  # stove_spatial_5050: all 14
+
+
+def bench(task: str) -> str:  # LIBERO's folder for the task's bddl and init states
+    return 'libero_90' if task in STOVE else 'libero_spatial'
+
+
+def use(task: str) -> None:
+    # per-task limits: stove 400 steps (20 s; longest demo 283), no point; Spatial 220 (the published protocol's;
+    # longest demo 197) and the bowl POINT (bowl_1's body in the settled first frame's top camera)
+    global MAX_STEPS, POINT_BODY
+    MAX_STEPS, POINT_BODY = (400, None) if task in STOVE else (220, 'akita_black_bowl_1_main')
+
+
+use(next(iter(SPATIAL or STOVE)))  # default (rl_collect / eval_snapshots / expert_agreement: Spatial)
 
 
 def make_env(task: str):
     from libero.libero import get_libero_path
     from libero.libero.envs import OffScreenRenderEnv
 
-    bddl = Path(get_libero_path('bddl_files')) / SUITE / f'{task}.bddl'
+    bddl = Path(get_libero_path('bddl_files')) / bench(task) / f'{task}.bddl'
     env = OffScreenRenderEnv(bddl_file_name=str(bddl), camera_heights=128, camera_widths=128)
     env.seed(0)
-    init = torch.load(Path(get_libero_path('init_states')) / SUITE / f'{task}.pruned_init', weights_only=False)
+    init = torch.load(Path(get_libero_path('init_states')) / bench(task) / f'{task}.pruned_init', weights_only=False)
     return env, init
 
 
@@ -189,6 +199,7 @@ def main(run: Path, weights: str, episodes: int = 20, films: int = 2, target: st
     film_dir.mkdir(parents=True, exist_ok=True)
     out = {}
     for task, tokens in TASKS.items():
+        use(task)
         env, init = make_env(task)
         ins = L.skill_words(tokens)[None].cuda()
         res = []

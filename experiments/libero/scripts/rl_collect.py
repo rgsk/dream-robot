@@ -103,7 +103,7 @@ class Collector:
             self.demo_start = {int(k.split('_')[1]): f['data'][k]['states'][0] for k in f['data']}
         from libero.libero import get_libero_path
 
-        self.official = torch.load(Path(get_libero_path('init_states')) / R.SUITE / f'{self.stem}.pruned_init',
+        self.official = torch.load(Path(get_libero_path('init_states')) / R.bench(self.stem) / f'{self.stem}.pruned_init',
                                    weights_only=False)
         ctx = mp.get_context('spawn')
         self.pipes = []

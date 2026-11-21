@@ -297,3 +297,12 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
 - In-run: step 16000 17/20, final 15/20.
 - Agreement with the expert, overall cos 0.53 (C 0.46, B 0.68). Approach 0.50 (C 0.42, B 0.65); carry 0.81 (C 0.68, B 0.94); drawer task 0.26 (C 0.25, B 0.81); reopen share 11% (C 8%, B 5%).
 - Takeaway: rebalancing moves the policy partway toward the expert on every phase, but the drawer grasp still follows the human demos. One seed: 84 vs 88 is within noise.
+
+## Scale-up: one policy for stove (scenes 3 + 8) + Spatial 50/50 (2026-11-21, `stove_spatial_skills_5050_local/seed0`)
+- Suite stove_spatial_5050: 15 words, 4 stove skills (no point) + Spatial human/expert. Batch per task: 9 stove : 12 expert : 11 human of 32.
+- Stage 1 (`stove_spatial_point_free`, 5k, free): err 0.16 / 97.7% right; stove names 0.20 / 99%, bowl 0.18 / 96%.
+- Stage 2 20k: held-out action 0.185 (Spatial 50/50: 0.193). In-run (Spatial /20, stove /8): 5k 2 / 2, 10k 12 / 4, 15k 14 / 4, final 16 / 7.
+- Official, 10 per task: **109/140**. Spatial **79/100** (alone 88): drawer 4, next_to_plate 6, next_to_ramekin 7.
+  Stove **30/40** (alone 70/80 at 20 each): turn_on 10, moka 7, pan 6, turn_off 7.
+- Read: sharing one policy cost both sides at the same 20k steps. Per step Spatial now sees 23 rows (alone 32), stove 9
+  (alone 32): each task gets fewer updates. One seed, 10 eps per stove skill.

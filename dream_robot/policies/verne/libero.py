@@ -72,6 +72,15 @@ elif SUITE in ('libero_spatial_human_expert_noisy', 'libero_spatial_human_expert
     NAMES = ('plate', 'bowl')
     TARGETS = ('plate',)
     POINTED = ('bowl', 'other_bowl')
+elif SUITE == 'stove_spatial_5050':
+    # 2026-11-21, scale-up: ONE policy for scene 3 + scene 8 (turn_on / turn_off the stove, moka pot / frying pan on
+    # it) and Spatial (human clean + noisy replays + expert noisy, as _5050). One vocabulary; the stove skills get no
+    # point (given 0). Batches: equal share per task (stove 4, Spatial 10 split half expert / half human)
+    FOLDERS = (REPO / 'data/libero/npz', REPO / 'data/libero/npz/libero_spatial',
+               REPO / 'data/libero/npz/libero_spatial_noisy', REPO / 'data/libero/npz/libero_spatial_expert_demos')
+    NAMES = ('stove_knob', 'stove', 'moka_pot', 'frying_pan', 'plate', 'bowl')
+    TARGETS = ('stove', 'plate')
+    POINTED = ('bowl', 'other_bowl')
 elif SUITE == 'libero_spatial_expert_noisy':
     # Arm B (2026-11-21): the scripted expert's own demos from fresh random scenes (scripts/expert_demos.py), trained
     # on the NOISY ones only (DART pushes, clean labels; episodes 7000+); held out = its clean ones 6000-6004 (other
@@ -96,13 +105,13 @@ def is_val(ep: np.ndarray) -> np.ndarray:  # held-out rows (measured, never trai
     expert = (ep >= 6000) & (ep < 6000 + VAL_EPISODES)
     if SUITE == 'libero_spatial_expert_noisy':
         return expert
-    if SUITE.startswith('libero_spatial_human_expert_noisy'):
+    if SUITE.startswith('libero_spatial_human_expert_noisy') or SUITE == 'stove_spatial_5050':
         return expert | (ep < VAL_EPISODES)
     return ep < VAL_EPISODES
 
 
 def kept(ep: np.ndarray) -> np.ndarray:  # rows this suite loads at all (decided before sizing the frames)
-    if SUITE.startswith(('libero_spatial_expert_noisy', 'libero_spatial_human_expert_noisy')):  # expert clean: val only
+    if SUITE.startswith(('libero_spatial_expert_noisy', 'libero_spatial_human_expert_noisy', 'stove_spatial')):  # expert clean: val only
         return (ep < 6000) | (ep >= 7000) | is_val(ep)
     return np.ones(len(ep), bool)
 
@@ -375,6 +384,8 @@ def picture(net: Verne, d: namespace, n_per_task: int = 2, readout: str = 'sprea
     tiles = []
     for t in range(len(d.tasks)):
         ids = np.flatnonzero(d.val & (d.task == t))
+        if not len(ids):  # a file with no held-out episodes (noisy replays)
+            continue
         for row in ids[np.linspace(len(ids) // 4, 3 * len(ids) // 4, n_per_task).astype(int)]:
             r = torch.tensor([row], device=d.state.device)
             im = Image.fromarray(d.frame[row].permute(1, 2, 0).cpu().numpy()).resize((512, 256), Image.NEAREST)
@@ -411,7 +422,8 @@ def stage1_job(out: Path, steps: int = 5000, seed: int = 0, readout: str = 'spre
             'suite': SUITE,
             'words': WORDS, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
     d = load()
-    print(f'{len(d.val)} rows ({int(d.val.sum())} held out) from {d.tasks}', flush=True)
+    print(f'{len(d.val)} rows ({int(d.val.sum())} held out) from {len(d.tasks)} files, '
+          f'{len(set(d.tasks))} tasks', flush=True)
     if (out / 'weights.pt').exists():
         weights = torch.load(out / 'weights.pt')
     else:
@@ -453,7 +465,7 @@ def demo_batch(d: namespace, rows: Tensor, a_mean: Tensor, a_std: Tensor):
     return (frames(d, rows), states(d, rows, point), d.task_words[task], (chunk_targets(d, rows) - a_mean) / a_std)
 
 
-SNAPSHOT_EVERY = 2000  # weights-only snapshots (ckpt/weights_step<N>.pt, 28 MB) to score the arm along the run
+SNAPSHOT_EVERY = int(os.environ.get('VERNE_SNAPSHOT_EVERY', 2000))  # weights-only snapshots (ckpt/weights_step<N>.pt, 28 MB) to score the arm along the run
 # a short eval of each snapshot DURING the run (2026-11-21: DAgger round 1 went 79 -> 45/100 unseen until the end).
 # The LIBERO sim lives in its own venv (Python 3.11, robosuite 1.4), so it runs as a child process there, in the
 # background; its result lines land in RUN_DIR/evals.log and are echoed into this log. Spatial suites only; off with
@@ -465,9 +477,12 @@ EVAL_N = int(os.environ.get('VERNE_EVAL_N', 2))  # official init states per task
 def launch_eval(run_dir: Path, weights: Path):
     import subprocess
 
-    if os.environ.get('VERNE_EVAL', '1') == '0' or not SUITE.startswith('libero_spatial') or not EVAL_PY.exists():
+    if os.environ.get('VERNE_EVAL', '1') == '0' or not SUITE.startswith(('libero_spatial', 'stove_spatial')) \
+            or not EVAL_PY.exists():
         return None
-    env = {**os.environ, 'VERNE_LIBERO_SUITE': 'libero_spatial', 'MUJOCO_GL': 'egl', 'PYTHONUNBUFFERED': '1'}
+    # stove_spatial: its own vocabulary, so its suite (eval_snapshots then also scores the stove skills)
+    suite = SUITE if SUITE.startswith('stove_spatial') else 'libero_spatial'
+    env = {**os.environ, 'VERNE_LIBERO_SUITE': suite, 'MUJOCO_GL': 'egl', 'PYTHONUNBUFFERED': '1'}
     return subprocess.Popen([str(EVAL_PY), str(REPO / 'experiments/libero/scripts/eval_snapshots.py'), str(run_dir),
                              str(EVAL_N), '--file', str(weights)], env=env, stdout=subprocess.DEVNULL,
                             stderr=open(run_dir / 'evals.err', 'a'), start_new_session=True)
@@ -499,9 +514,18 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     if on_stats is not None:  # saved before training: a snapshot can be rolled out mid-run
         on_stats(a_mean, a_std)
     train_rows = np.flatnonzero(~d.val)
-    # _5050: (expert rows, human rows), half a batch each
-    halves = (train_rows[d.episode[train_rows] >= 6000], train_rows[d.episode[train_rows] < 6000]) \
-        if SUITE.endswith('_5050') else None
+    # _5050: (expert rows, human rows), half a batch each; stove_spatial_5050: + the stove skills, an equal share per
+    # task (4 stove : 5 expert : 5 human, of 14)
+    expert = d.episode[train_rows] >= 6000
+    if SUITE == 'stove_spatial_5050':
+        spatial = d.task_point.cpu().numpy()[d.task[train_rows]]
+        groups, share = (train_rows[~spatial], train_rows[spatial & expert], train_rows[spatial & ~expert]), (4, 5, 5)
+    elif SUITE.endswith('_5050'):
+        groups, share = (train_rows[expert], train_rows[~expert]), (1, 1)
+    else:
+        groups, share = (train_rows,), (1,)
+    counts = np.diff(np.r_[0, np.round(B * np.cumsum(share) / sum(share))]).astype(int)
+    print(f'batch rows per group {counts.tolist()} of {[len(g) for g in groups]} rows', flush=True)
     point_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
     val_rows = np.flatnonzero(d.val)
     val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
@@ -515,7 +539,7 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
             torch.save({k: v.cpu() for k, v in net.state_dict().items()}, ckpt / f'weights_step{step}.pt')
             launch_eval(ckpt.parent, ckpt / f'weights_step{step}.pt')
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
-        batch = np.r_[rng.choice(halves[0], B // 2), rng.choice(halves[1], B - B // 2)] if halves else rng.choice(train_rows, B)
+        batch = np.concatenate([rng.choice(g, k) for g, k in zip(groups, counts)])
         frame, state, ins, acts = demo_batch(d, torch.tensor(batch, device=dev), a_mean, a_std)
         prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
         names, as_target = queries(d, prow, rng)
@@ -556,7 +580,8 @@ def stage2_job(out: Path, init: Path, steps: int = 10000, seed: int = 0, readout
             'snapshot_every': SNAPSHOT_EVERY, 'full_every': FULL_EVERY,
             'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
     d = load()
-    print(f'{len(d.val)} rows ({int(d.val.sum())} held out); skills {d.skills}', flush=True)
+    print(f'{len(d.val)} rows ({int(d.val.sum())} held out) from {len(d.tasks)} files; skills {sorted(set(d.skills))}',
+          flush=True)
     def save_stats(a_mean, a_std):
         torch.save({'a_mean': a_mean.cpu(), 'a_std': a_std.cpu(), 's_mean': d.s_mean.cpu(), 's_std': d.s_std.cpu()},
                    out / 'stats.pt')
