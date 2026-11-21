@@ -283,3 +283,17 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   Fix: libero_train_image = numpy 2.4.6 for the LIBERO functions only. Full-data fingerprint now matches local
   (last, targets, a_std; only reduction-order bits differ). Modal LIBERO stage 2 trustworthy again. The noisy-replay
   and expert-demos folders still need uploading to the data Volume.
+- Which teacher does C follow? (scripts/expert_agreement.py: policy drives the official 100, the state-only expert
+  labels each step; cosine of aim directions, gripper sign agreement, per expert phase). Overall cos: human-trained
+  0.35, **C 0.46**, expert-trained B 0.68 -> C sits nearer the human side. Approach (42% of steps): 0.37 / 0.42 /
+  0.65 = human-like; carry 0.43 / 0.68 / 0.94 = halfway; drawer 0.17 / 0.25 / 0.81 = human-like (C 5/10, like the
+  human 5). Reopen (closed on air) steps 15% / 8% / 5%. Pace (aim distance) C 2.96 cm ~ B 2.89, human 3.38.
+  Read: the mix takes the human route to the bowl and the grasp, the expert's pace and partly its carry.
+
+### 50/50 rebalance (2026-11-21, `spatial_skills_human_expert_5050_local/seed0`)
+- Batch = half expert-noisy rows, half human rows (~28% clean + ~22% noisy replays). Same data as C, only the sampling changed.
+- Official 100: **88** (C 84, B 92). Drawer 6/10 (C 5, B 10); other 9 tasks 82/90 (C 79, B 82).
+- Failures: no_grasp 10 (drawer 4), missed_plate 1, dropped 1.
+- In-run: step 16000 17/20, final 15/20.
+- Agreement with the expert, overall cos 0.53 (C 0.46, B 0.68). Approach 0.50 (C 0.42, B 0.65); carry 0.81 (C 0.68, B 0.94); drawer task 0.26 (C 0.25, B 0.81); reopen share 11% (C 8%, B 5%).
+- Takeaway: rebalancing moves the policy partway toward the expert on every phase, but the drawer grasp still follows the human demos. One seed: 84 vs 88 is within noise.

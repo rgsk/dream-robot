@@ -1,0 +1,994 @@
+{
+ "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 432.0,
+    "cos": 159.24059418958808,
+    "grip": 395.0,
+    "ahead_policy": 1864.3343096266174,
+    "ahead_expert": 1901.1393388659253
+   },
+   "reopen": {
+    "n": 124.0,
+    "cos": -7.4281976828168785,
+    "grip": 26.0,
+    "ahead_policy": 408.4586048244751,
+    "ahead_expert": 558.0
+   },
+   "close": {
+    "n": 138.0,
+    "cos": -1.3596592805503387,
+    "grip": 138.0,
+    "ahead_policy": 330.4621366281982,
+    "ahead_expert": 8.155776444607733
+   },
+   "carry": {
+    "n": 168.0,
+    "cos": -18.025991345345687,
+    "grip": 166.0,
+    "ahead_policy": 558.7619279134461,
+    "ahead_expert": 497.9288671809041
+   },
+   "lower": {
+    "n": 46.0,
+    "cos": 34.738519537979606,
+    "grip": 46.0,
+    "ahead_policy": 159.97050424540703,
+    "ahead_expert": 131.64440843570102
+   },
+   "release": {
+    "n": 2.0,
+    "cos": 0.6235900715731115,
+    "grip": 0.0,
+    "ahead_policy": 4.860164084868026,
+    "ahead_expert": 3.5760023561762733
+   },
+   "lift": {
+    "n": 100.0,
+    "cos": 88.98008825216283,
+    "grip": 100.0,
+    "ahead_policy": 398.505577043011,
+    "ahead_expert": 450.00000000000006
+   },
+   "descend": {
+    "n": 3.0,
+    "cos": 2.645035087584601,
+    "grip": 1.0,
+    "ahead_policy": 5.990725045274478,
+    "ahead_expert": 6.376377654310388
+   }
+  },
+  "episodes": [
+   [
+    true,
+    73
+   ],
+   [
+    true,
+    85
+   ],
+   [
+    true,
+    76
+   ],
+   [
+    true,
+    89
+   ],
+   [
+    true,
+    70
+   ],
+   [
+    true,
+    154
+   ],
+   [
+    true,
+    78
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    76
+   ],
+   [
+    true,
+    92
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 447.0,
+    "cos": 138.94678178284133,
+    "grip": 411.0,
+    "ahead_policy": 1405.0581316398652,
+    "ahead_expert": 1916.5179642169755
+   },
+   "close": {
+    "n": 111.0,
+    "cos": 0.5545446865953563,
+    "grip": 99.0,
+    "ahead_policy": 173.45236786152702,
+    "ahead_expert": 12.300307478130865
+   },
+   "lift": {
+    "n": 125.0,
+    "cos": 117.04004504903237,
+    "grip": 125.0,
+    "ahead_policy": 482.4342549648931,
+    "ahead_expert": 562.4999999999999
+   },
+   "carry": {
+    "n": 229.0,
+    "cos": 152.7226366092037,
+    "grip": 229.0,
+    "ahead_policy": 949.7685859894688,
+    "ahead_expert": 681.8777730286471
+   },
+   "lower": {
+    "n": 134.0,
+    "cos": 114.87907742545576,
+    "grip": 133.0,
+    "ahead_policy": 382.5724268427247,
+    "ahead_expert": 366.73412711954205
+   },
+   "release": {
+    "n": 6.0,
+    "cos": 3.9752735666916483,
+    "grip": 0.0,
+    "ahead_policy": 14.092748870495917,
+    "ahead_expert": 8.829044029876437
+   },
+   "descend": {
+    "n": 20.0,
+    "cos": 18.69749677172588,
+    "grip": 20.0,
+    "ahead_policy": 57.1977640590438,
+    "ahead_expert": 75.0956608893063
+   },
+   "reopen": {
+    "n": 51.0,
+    "cos": 5.797644245881223,
+    "grip": 17.0,
+    "ahead_policy": 193.68780917805495,
+    "ahead_expert": 229.49999999999994
+   }
+  },
+  "episodes": [
+   [
+    true,
+    105
+   ],
+   [
+    true,
+    99
+   ],
+   [
+    true,
+    94
+   ],
+   [
+    true,
+    101
+   ],
+   [
+    true,
+    98
+   ],
+   [
+    true,
+    189
+   ],
+   [
+    true,
+    115
+   ],
+   [
+    true,
+    113
+   ],
+   [
+    true,
+    104
+   ],
+   [
+    true,
+    105
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 687.0,
+    "cos": 178.43971174449314,
+    "grip": 663.0,
+    "ahead_policy": 2567.144345630388,
+    "ahead_expert": 2977.819282976949
+   },
+   "close": {
+    "n": 115.0,
+    "cos": 1.0697953159473768,
+    "grip": 79.0,
+    "ahead_policy": 339.8405696345,
+    "ahead_expert": 31.68999224272342
+   },
+   "lift": {
+    "n": 77.0,
+    "cos": 68.14572673125627,
+    "grip": 77.0,
+    "ahead_policy": 302.4225510888877,
+    "ahead_expert": 346.49999999999994
+   },
+   "carry": {
+    "n": 249.0,
+    "cos": 132.2086425973881,
+    "grip": 249.0,
+    "ahead_policy": 1059.0692401342176,
+    "ahead_expert": 745.821780307893
+   },
+   "lower": {
+    "n": 37.0,
+    "cos": 29.242708579480023,
+    "grip": 34.0,
+    "ahead_policy": 60.80166074392376,
+    "ahead_expert": 96.81419363943978
+   },
+   "descend": {
+    "n": 8.0,
+    "cos": 7.403592528169004,
+    "grip": 8.0,
+    "ahead_policy": 31.338439056459713,
+    "ahead_expert": 26.07876898009079
+   },
+   "reopen": {
+    "n": 564.0,
+    "cos": -124.48824905455739,
+    "grip": 44.0,
+    "ahead_policy": 1523.8016061175622,
+    "ahead_expert": 2537.9999999999995
+   }
+  },
+  "episodes": [
+   [
+    true,
+    121
+   ],
+   [
+    true,
+    122
+   ],
+   [
+    true,
+    128
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    135
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    131
+   ],
+   [
+    false,
+    220
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 658.0,
+    "cos": 261.8427500449916,
+    "grip": 634.0,
+    "ahead_policy": 2449.3484472314035,
+    "ahead_expert": 2853.6133754215775
+   },
+   "close": {
+    "n": 107.0,
+    "cos": 12.093825829283858,
+    "grip": 90.0,
+    "ahead_policy": 157.42353284809877,
+    "ahead_expert": 55.20793664193134
+   },
+   "lift": {
+    "n": 104.0,
+    "cos": 94.73213922736493,
+    "grip": 104.0,
+    "ahead_policy": 395.2362106016386,
+    "ahead_expert": 468.00000000000006
+   },
+   "carry": {
+    "n": 244.0,
+    "cos": 153.84323837370974,
+    "grip": 242.0,
+    "ahead_policy": 953.7646625787222,
+    "ahead_expert": 728.594647947362
+   },
+   "lower": {
+    "n": 77.0,
+    "cos": 64.09622193867598,
+    "grip": 74.0,
+    "ahead_policy": 220.36445882804108,
+    "ahead_expert": 214.4372726963543
+   },
+   "descend": {
+    "n": 5.0,
+    "cos": 4.65424825342613,
+    "grip": 4.0,
+    "ahead_policy": 14.620011939031233,
+    "ahead_expert": 18.945386478995655
+   },
+   "release": {
+    "n": 4.0,
+    "cos": 1.0457336548728875,
+    "grip": 0.0,
+    "ahead_policy": 5.845843599970214,
+    "ahead_expert": 5.518260609538456
+   },
+   "reopen": {
+    "n": 110.0,
+    "cos": 14.548080247926732,
+    "grip": 28.0,
+    "ahead_policy": 290.60337070496735,
+    "ahead_expert": 494.9999999999999
+   }
+  },
+  "episodes": [
+   [
+    true,
+    107
+   ],
+   [
+    true,
+    102
+   ],
+   [
+    true,
+    96
+   ],
+   [
+    true,
+    118
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    114
+   ],
+   [
+    true,
+    114
+   ],
+   [
+    true,
+    111
+   ],
+   [
+    true,
+    107
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 704.0,
+    "cos": 301.2276469411671,
+    "grip": 671.0,
+    "ahead_policy": 2490.017380002526,
+    "ahead_expert": 3126.5550375190633
+   },
+   "close": {
+    "n": 135.0,
+    "cos": 16.80883326247524,
+    "grip": 111.0,
+    "ahead_policy": 229.9822613551003,
+    "ahead_expert": 54.30544630120279
+   },
+   "lift": {
+    "n": 100.0,
+    "cos": 89.27189023237379,
+    "grip": 100.0,
+    "ahead_policy": 384.40722324994397,
+    "ahead_expert": 449.99999999999994
+   },
+   "carry": {
+    "n": 333.0,
+    "cos": 1.921089580696136,
+    "grip": 327.0,
+    "ahead_policy": 855.3529723933019,
+    "ahead_expert": 998.843096923619
+   },
+   "lower": {
+    "n": 41.0,
+    "cos": 25.913784531537566,
+    "grip": 38.0,
+    "ahead_policy": 106.94954018204704,
+    "ahead_expert": 110.6377227480596
+   },
+   "release": {
+    "n": 35.0,
+    "cos": 17.363932746345945,
+    "grip": 0.0,
+    "ahead_policy": 48.93713227509238,
+    "ahead_expert": 52.107333644702976
+   },
+   "reopen": {
+    "n": 152.0,
+    "cos": 14.807066151058656,
+    "grip": 16.0,
+    "ahead_policy": 328.57722410552793,
+    "ahead_expert": 684.0
+   },
+   "descend": {
+    "n": 4.0,
+    "cos": 2.5033357806188676,
+    "grip": 3.0,
+    "ahead_policy": 6.1065037808266265,
+    "ahead_expert": 11.252140529140659
+   }
+  },
+  "episodes": [
+   [
+    true,
+    107
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    108
+   ],
+   [
+    true,
+    102
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    101
+   ],
+   [
+    true,
+    101
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    105
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 726.0,
+    "cos": 333.21948314966687,
+    "grip": 699.0,
+    "ahead_policy": 2283.0325638590866,
+    "ahead_expert": 3092.525979423144
+   },
+   "close": {
+    "n": 123.0,
+    "cos": 3.525293511596796,
+    "grip": 100.0,
+    "ahead_policy": 154.93056471267883,
+    "ahead_expert": 19.31346182392616
+   },
+   "lift": {
+    "n": 122.0,
+    "cos": 108.44185743688342,
+    "grip": 122.0,
+    "ahead_policy": 487.1256545126294,
+    "ahead_expert": 549.0
+   },
+   "carry": {
+    "n": 294.0,
+    "cos": 123.72951612721461,
+    "grip": 294.0,
+    "ahead_policy": 1392.698781578522,
+    "ahead_expert": 878.9182428310393
+   },
+   "descend": {
+    "n": 10.0,
+    "cos": 9.29831104466603,
+    "grip": 10.0,
+    "ahead_policy": 37.22849288272616,
+    "ahead_expert": 31.859925677567436
+   },
+   "lower": {
+    "n": 75.0,
+    "cos": 62.11613668866849,
+    "grip": 75.0,
+    "ahead_policy": 294.59599007942256,
+    "ahead_expert": 214.0905077279983
+   },
+   "release": {
+    "n": 2.0,
+    "cos": 1.0813602654250316,
+    "grip": 0.0,
+    "ahead_policy": 4.898831305867036,
+    "ahead_expert": 3.583287823555449
+   },
+   "reopen": {
+    "n": 7.0,
+    "cos": 2.0858895767060717,
+    "grip": 6.0,
+    "ahead_policy": 10.71292751787545,
+    "ahead_expert": 31.500000000000004
+   }
+  },
+  "episodes": [
+   [
+    true,
+    116
+   ],
+   [
+    true,
+    104
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    107
+   ],
+   [
+    true,
+    127
+   ],
+   [
+    true,
+    110
+   ],
+   [
+    true,
+    109
+   ],
+   [
+    true,
+    132
+   ],
+   [
+    true,
+    114
+   ],
+   [
+    false,
+    220
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 468.0,
+    "cos": 215.7522004600267,
+    "grip": 437.0,
+    "ahead_policy": 2062.7637122095184,
+    "ahead_expert": 2035.2782359498076
+   },
+   "close": {
+    "n": 116.0,
+    "cos": 1.2209522803284285,
+    "grip": 113.0,
+    "ahead_policy": 284.464997139975,
+    "ahead_expert": 15.93385268273693
+   },
+   "lift": {
+    "n": 101.0,
+    "cos": 92.48062990315385,
+    "grip": 101.0,
+    "ahead_policy": 416.17087042693714,
+    "ahead_expert": 454.49999999999994
+   },
+   "carry": {
+    "n": 123.0,
+    "cos": 73.67153627623098,
+    "grip": 123.0,
+    "ahead_policy": 486.50936830286656,
+    "ahead_expert": 365.24056611024145
+   },
+   "lower": {
+    "n": 97.0,
+    "cos": 82.06547073046549,
+    "grip": 95.0,
+    "ahead_policy": 280.0246764164067,
+    "ahead_expert": 273.70949961595204
+   },
+   "release": {
+    "n": 5.0,
+    "cos": 3.133895016170981,
+    "grip": 0.0,
+    "ahead_policy": 8.091033341461348,
+    "ahead_expert": 6.338947240632937
+   },
+   "descend": {
+    "n": 18.0,
+    "cos": 16.47244579092598,
+    "grip": 18.0,
+    "ahead_policy": 56.49284524723153,
+    "ahead_expert": 75.57934617670001
+   }
+  },
+  "episodes": [
+   [
+    true,
+    98
+   ],
+   [
+    true,
+    93
+   ],
+   [
+    true,
+    80
+   ],
+   [
+    true,
+    99
+   ],
+   [
+    true,
+    86
+   ],
+   [
+    true,
+    98
+   ],
+   [
+    true,
+    89
+   ],
+   [
+    true,
+    97
+   ],
+   [
+    true,
+    89
+   ],
+   [
+    true,
+    99
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 465.0,
+    "cos": 92.64559927465511,
+    "grip": 416.0,
+    "ahead_policy": 1589.7807145701847,
+    "ahead_expert": 2083.680114863986
+   },
+   "close": {
+    "n": 142.0,
+    "cos": -0.8656129316618107,
+    "grip": 137.0,
+    "ahead_policy": 227.59591755931086,
+    "ahead_expert": 5.286285061920016
+   },
+   "lift": {
+    "n": 102.0,
+    "cos": 64.31455704893665,
+    "grip": 102.0,
+    "ahead_policy": 355.51971064402886,
+    "ahead_expert": 458.99999999999994
+   },
+   "reopen": {
+    "n": 668.0,
+    "cos": 38.29499518224122,
+    "grip": 94.0,
+    "ahead_policy": 1829.344982665938,
+    "ahead_expert": 3006.0
+   },
+   "carry": {
+    "n": 204.0,
+    "cos": 33.445918221369126,
+    "grip": 201.0,
+    "ahead_policy": 874.2961367383461,
+    "ahead_expert": 612.0
+   },
+   "lower": {
+    "n": 28.0,
+    "cos": 22.889063949522438,
+    "grip": 28.0,
+    "ahead_policy": 125.82701010567072,
+    "ahead_expert": 83.6567367221203
+   },
+   "descend": {
+    "n": 2.0,
+    "cos": 1.7952822963475574,
+    "grip": 2.0,
+    "ahead_policy": 6.067881045468684,
+    "ahead_expert": 4.937840803352048
+   }
+  },
+  "episodes": [
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    95
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    91
+   ],
+   [
+    true,
+    101
+   ],
+   [
+    true,
+    116
+   ],
+   [
+    true,
+    108
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 384.0,
+    "cos": 99.41856171771765,
+    "grip": 337.0,
+    "ahead_policy": 1174.1890039449795,
+    "ahead_expert": 1721.3024860893445
+   },
+   "close": {
+    "n": 213.0,
+    "cos": 14.272133776995975,
+    "grip": 205.0,
+    "ahead_policy": 367.1464124900439,
+    "ahead_expert": 65.5955898624231
+   },
+   "lift": {
+    "n": 103.0,
+    "cos": 95.01749893763885,
+    "grip": 103.0,
+    "ahead_policy": 388.8100814012626,
+    "ahead_expert": 463.49999999999994
+   },
+   "carry": {
+    "n": 430.0,
+    "cos": 282.24284390451334,
+    "grip": 430.0,
+    "ahead_policy": 1833.8237982778987,
+    "ahead_expert": 1286.6917408959055
+   },
+   "lower": {
+    "n": 102.0,
+    "cos": 93.73177593389319,
+    "grip": 101.0,
+    "ahead_policy": 331.5884490569178,
+    "ahead_expert": 288.87808189807544
+   },
+   "release": {
+    "n": 9.0,
+    "cos": 0.02999695826976878,
+    "grip": 0.0,
+    "ahead_policy": 9.923416793528324,
+    "ahead_expert": 14.66418271890537
+   },
+   "descend": {
+    "n": 6.0,
+    "cos": 4.69238277631713,
+    "grip": 2.0,
+    "ahead_policy": 16.551444619865087,
+    "ahead_expert": 16.06058978767061
+   }
+  },
+  "episodes": [
+   [
+    true,
+    110
+   ],
+   [
+    true,
+    115
+   ],
+   [
+    true,
+    148
+   ],
+   [
+    true,
+    115
+   ],
+   [
+    true,
+    124
+   ],
+   [
+    true,
+    132
+   ],
+   [
+    true,
+    117
+   ],
+   [
+    true,
+    122
+   ],
+   [
+    true,
+    129
+   ],
+   [
+    true,
+    135
+   ]
+  ]
+ },
+ "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": {
+  "phases": {
+   "approach": {
+    "n": 684.0,
+    "cos": 305.4650283170703,
+    "grip": 653.0,
+    "ahead_policy": 2414.85490608961,
+    "ahead_expert": 3032.4361725046606
+   },
+   "descend": {
+    "n": 4.0,
+    "cos": 3.721718075970868,
+    "grip": 4.0,
+    "ahead_policy": 17.972553458861437,
+    "ahead_expert": 9.11845707275129
+   },
+   "close": {
+    "n": 154.0,
+    "cos": 20.858755076454056,
+    "grip": 148.0,
+    "ahead_policy": 410.6340120812506,
+    "ahead_expert": 62.44835451829482
+   },
+   "lift": {
+    "n": 54.0,
+    "cos": 48.491809581513216,
+    "grip": 54.0,
+    "ahead_policy": 233.55144196128091,
+    "ahead_expert": 243.00000000000003
+   },
+   "carry": {
+    "n": 332.0,
+    "cos": 185.56204616843021,
+    "grip": 329.0,
+    "ahead_policy": 1514.6932612648484,
+    "ahead_expert": 995.131371991308
+   },
+   "lower": {
+    "n": 19.0,
+    "cos": 16.59310565638395,
+    "grip": 19.0,
+    "ahead_policy": 70.27522496457912,
+    "ahead_expert": 49.962818555702235
+   },
+   "reopen": {
+    "n": 284.0,
+    "cos": -46.825054448286224,
+    "grip": 36.0,
+    "ahead_policy": 925.4201188380579,
+    "ahead_expert": 1277.9999999999998
+   },
+   "release": {
+    "n": 16.0,
+    "cos": 8.815923602878948,
+    "grip": 0.0,
+    "ahead_policy": 13.35202263986132,
+    "ahead_expert": 25.69435497462236
+   }
+  },
+  "episodes": [
+   [
+    true,
+    117
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    122
+   ],
+   [
+    true,
+    143
+   ],
+   [
+    true,
+    131
+   ],
+   [
+    true,
+    114
+   ],
+   [
+    true,
+    133
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    false,
+    220
+   ],
+   [
+    true,
+    127
+   ]
+  ]
+ }
+}

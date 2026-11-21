@@ -63,9 +63,10 @@ elif SUITE in ('libero_spatial', 'libero_spatial_noisy', 'libero_spatial_dagger'
     NAMES = ('plate', 'bowl')
     TARGETS = ('plate',)
     POINTED = ('bowl', 'other_bowl')
-elif SUITE == 'libero_spatial_human_expert_noisy':
+elif SUITE in ('libero_spatial_human_expert_noisy', 'libero_spatial_human_expert_noisy_5050'):
     # Arm C baseline (2026-11-21): both teachers, no source word: human clean + noisy replays + the expert's noisy
-    # demos (7000+); held out = human 0-4 and expert clean 6000-6004
+    # demos (7000+); held out = human 0-4 and expert clean 6000-6004. _5050: the same rows, each stage-2 batch half
+    # expert, half human (plain sampling gave the human style ~64% of rows)
     FOLDERS = (REPO / 'data/libero/npz/libero_spatial', REPO / 'data/libero/npz/libero_spatial_noisy',
                REPO / 'data/libero/npz/libero_spatial_expert_demos')
     NAMES = ('plate', 'bowl')
@@ -95,13 +96,13 @@ def is_val(ep: np.ndarray) -> np.ndarray:  # held-out rows (measured, never trai
     expert = (ep >= 6000) & (ep < 6000 + VAL_EPISODES)
     if SUITE == 'libero_spatial_expert_noisy':
         return expert
-    if SUITE == 'libero_spatial_human_expert_noisy':
+    if SUITE.startswith('libero_spatial_human_expert_noisy'):
         return expert | (ep < VAL_EPISODES)
     return ep < VAL_EPISODES
 
 
 def kept(ep: np.ndarray) -> np.ndarray:  # rows this suite loads at all (decided before sizing the frames)
-    if SUITE in ('libero_spatial_expert_noisy', 'libero_spatial_human_expert_noisy'):  # expert clean: val only
+    if SUITE.startswith(('libero_spatial_expert_noisy', 'libero_spatial_human_expert_noisy')):  # expert clean: val only
         return (ep < 6000) | (ep >= 7000) | is_val(ep)
     return np.ones(len(ep), bool)
 
@@ -498,6 +499,9 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     if on_stats is not None:  # saved before training: a snapshot can be rolled out mid-run
         on_stats(a_mean, a_std)
     train_rows = np.flatnonzero(~d.val)
+    # _5050: (expert rows, human rows), half a batch each
+    halves = (train_rows[d.episode[train_rows] >= 6000], train_rows[d.episode[train_rows] < 6000]) \
+        if SUITE.endswith('_5050') else None
     point_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
     val_rows = np.flatnonzero(d.val)
     val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
@@ -511,7 +515,8 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
             torch.save({k: v.cpu() for k, v in net.state_dict().items()}, ckpt / f'weights_step{step}.pt')
             launch_eval(ckpt.parent, ckpt / f'weights_step{step}.pt')
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
-        frame, state, ins, acts = demo_batch(d, torch.tensor(rng.choice(train_rows, B), device=dev), a_mean, a_std)
+        batch = np.r_[rng.choice(halves[0], B // 2), rng.choice(halves[1], B - B // 2)] if halves else rng.choice(train_rows, B)
+        frame, state, ins, acts = demo_batch(d, torch.tensor(batch, device=dev), a_mean, a_std)
         prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
         names, as_target = queries(d, prow, rng)
         with torch.autocast('cuda', dtype=torch.bfloat16):
