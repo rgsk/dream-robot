@@ -214,3 +214,61 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   drawer: hand stops above the drawer rim, closes on nothing, carries an empty hand to the plate. Ramekin: closes
   off-centre on the raised bowl's rim, tips it off the ramekin. Both bowls sit at unusual heights (in the drawer /
   on the ramekin); no retry after a miss (demos never show one).
+- RL on Verne's own weights, ramekin (2026-11-21; dream_robot/policies/verne/flow_rl.py + scripts/rl_collect.py,
+  rl_train.py): noise sigma at each of the 4 flow steps -> a chunk's log-prob (check: -351 vs -352 expected); ramekin
+  official 10 at sigma 0 / 0.05 / 0.1 / 0.2: 5 / 4 / 3 / 3 -> sigma 0.2. Collector: 8 sims in lockstep, 32 episodes
+  in 36 s. Group PPO: 16 training-demo starts x 8 runs per round, advantage = (r - group mean) / (group std + 0.1),
+  clip 0.2, lr 3e-6, 2 epochs, + demo flow loss (BC 1.0, ramekin clean + noisy). Eval = 50 official init states,
+  sigma 0. One seed each.
+  - runs/rl_ramekin: eval 18 -> 20, 24, 27, **33**, 27 /50 (rounds 0-10); dropped 10 -> 2-3, no_grasp 17 -> 11-13.
+  - Control runs/rl_ramekin_bc_only (PG=0: same loop, demo loss only): 18 -> 12, 16, 17, 12, **11**; no_grasp 17 -> 27.
+    PPO buys the gain; the demo term alone hurts. KL 0.4-0.7 / clip 0.75-0.84 in the control vs 0.2-0.3 / 0.7 with
+    PPO: the big per-plan likelihood moves come from the demo term. No start state all-fail in any round.
+  - The evals above were UNSEEDED (the sigma-0 sampler still draws its starting noise): RL round 8 scored 3/8 and
+    1/8 on the same 8 states. Fixed (Collector.collect seed: one generator per episode, EVAL_SEED 1000). Seeded
+    re-eval, 50 official: start 24, RL rounds 4 / 8 / 10 -> 25 / 29 / **33**, demo-only round 10 **14**.
+    RL +9, demo-only -10.
+  - Demo weight (local / Modal, seeded, own baselines): BC 0.1 21 -> 27 (+6), BC 0.3 22 -> 28 (+6), vs BC 1.0 +9.
+  - lr 1e-6 (Modal, 16 sims, 20 rounds, BC 1.0): clip 0.70 -> 0.35, KL 0.25 -> 0.05; eval 26 -> 26 25 28 28 29 30 28
+    29 32 25. Same slow climb, round-to-round swings +-4. PPO parked: real but small (+6-9 on one task in ~1300 eps).
+- DAgger round 1 (2026-11-21; scripts/dagger_label.py + dagger_collect.py, demo-anchored labels, proof-run filter):
+  450 episodes in 11 min; policy alone 384/450; off the path 444 (the 1.5 cm windows catch its own route even on
+  successes); proof runs ok 243 (55%; cookie-box-next 15, drawer 19 lowest); 55k rows kept.
+  Retrain clean + noisy + DAgger (runs/spatial_skills_dagger_local): held-out action 0.177 (noisy run 0.239) but
+  rollout.py official 100: **45/100** (79 before), no_grasp 45 (13). Cause: off-path label = gripper OPEN; rows with
+  the fingers closed labelled open: clean 11%, noisy 4%, DAgger 21% -> it learned not to close. Held-out loss lied.
+- Chunked collector (one round trip + render per 8-step chunk): local no gain (34 vs 36 s / 32 eps), Modal L40S 16
+  sims 85 vs 96 s per round, and the same seeded eval 23 vs 24 (not identical) -> not worth it.
+  - lr 1e-6 + BC 0.1 (Modal L4, 16 sims; 172 s/round vs L40S 96 s): 23 -> 22 28 29 27 29 27, stopped at round 12
+    (plateau, like every PPO variant).
+- Scripted expert (2026-11-21; scripts/expert_stats.py -> data/libero/expert_stats.json, scripts/expert.py): reads the
+  sim (bowl, plate, held), per-task demo numbers (grasp offset ~4-5 cm on the rim, side per task; orientation;
+  release offset; post-grasp lift vector), phases approach > descend > close > lift > carry > lower > release, any
+  loss -> reopen and approach the bowl where it is now. Alone, 10 training starts per task: 6 -> 80 -> 87 -> 93 ->
+  **100/100**. Fixes on the way: aim 4.5 cm ahead (the arm covers ~1/4 per step; 1.2 cm crawled), judge a grasp only
+  after a 3 cm rise, held = gripper closed + bowl within 9 cm of the hand (height-based checks let go of bowls
+  carried DOWN from the drawer / cabinet: contacts showed no collision before 15 of 19 losses; a held bowl tilts,
+  offset direction drifts 3.4 cm), lift along the demos' lift vector (straight up hit the cabinet top from the drawer).
+- State-only expert (expert.StatelessExpert: decides from the current state; grasped = finger gap 3-13 mm + bowl within
+  9 cm; closing near the bowl = keep closing): 100/100 alone; finishes from Verne's states at steps 30/60/90 on the 4
+  hardest tasks 113/120 (demo-anchored labeller ~1 in 3).
+- Expert-DAgger r1 (scripts/expert_dagger_collect.py, runs/expert_dagger_r1): 450 eps, Verne alone 384; 56k rows; rim
+  hold labelled open 0% (demo-DAgger 7%), closed-on-air labelled open 100%.
+  Arm A = human clean + noisy + expert-DAgger ALL episodes (runs/spatial_skills_expert_local): held-out 0.172,
+  official 100 **58/100** (79 before): ramekin 5->7, cookie-box-next 8->10, but stove 10->3, drawer 5->1,
+  next_to_ramekin 8->4. In-run evals (new, evals.log) 1-10/20 all run. Read: two teachers (expert style vs human) on
+  states Verne already handled. Untested: A' = failures-only.
+- In-run evals: libero.stage2 launches scripts/eval_snapshots.py (LIBERO venv child) at each 2k snapshot, 2 official
+  inits per task seeded, lines echoed into job.log (VERNE_EVAL=0 off).
+- Arm B data (scripts/expert_demos.py, runs/expert_demos): expert from fresh random scenes, 50 clean + 50 DART
+  (N(0, 1.5 cm) on executed aims, clean labels) per task, ~92-100% kept. Decision (user): train B on NOISY only.
+  Suite libero_spatial_expert_noisy (libero.py: per-file kept() / is_val() rows, filtered before sizing the frames):
+  train = expert NOISY episodes 7000+ only (57k rows, 466 eps), held out = expert CLEAN 6000-6004 (5k rows; other
+  scenes: seeds i vs 10000 + i). No human demos.
+- Arm B (runs/spatial_skills_expert_noisy_local): held-out 0.075 (expert clean, not comparable). In-run evals /20:
+  3 3 7 11 10 18 18 20 20, final 16 (Arm A peaked 11). Official 100 (rollout.py): **92/100** (79 human + noisy,
+  58 Arm A): drawer 5 -> 10, on_ramekin 5 -> 10, next_to_plate 6 -> 9; failures 21 -> 8 (no_grasp 13 -> 3).
+  One consistent teacher beats mixing teachers. One seed. In-run evals cost ~25% training speed (13 vs 10.7 min).
+  Step 18000 snapshot official 100: **93/100** (final 92): no_grasp 5, dropped 2; per task within +-2 of final.
+  Re-filming the final's 8 failures (scripts/film_failures.py, same seeds): 3 of 8 succeed on replay -> episodes are
+  not bit-reproducible; failures are borderline, not systematic.

@@ -49,11 +49,25 @@ if SUITE == 'libero_90':
     NAMES = ('stove_knob', 'stove', 'moka_pot', 'frying_pan')  # the suite's words (a subset of to_npz's NAMES)
     TARGETS = ('stove',)  # names that are a put target in some skill: also asked as 'to_<name>' in stage 1
     POINTED = ()  # labels asked with a point (none: no point input)
-elif SUITE in ('libero_spatial', 'libero_spatial_noisy'):
+elif SUITE in ('libero_spatial', 'libero_spatial_noisy', 'libero_spatial_dagger', 'libero_spatial_expert'):
     # _noisy: + the noisy replays (experiments/libero/scripts/noisy_replays.py: one per training demo, a push and the
     # driver's recovery; their own tasks in d.tasks, episodes 1000+, never held out)
+    # _dagger (2026-11-21): + the noisy replays + DAgger round 1 (experiments/libero/scripts/dagger_collect.py: the
+    # policy's own runs labelled from the demos, proof-run filtered; episodes 3000+ / 4000+)
     FOLDERS = (REPO / 'data/libero/npz/libero_spatial',) + (
-        (REPO / 'data/libero/npz/libero_spatial_noisy',) if SUITE == 'libero_spatial_noisy' else ())
+        (REPO / 'data/libero/npz/libero_spatial_noisy',) if SUITE != 'libero_spatial' else ()) + (
+        (REPO / 'data/libero/npz/libero_spatial_dagger',) if SUITE == 'libero_spatial_dagger' else ()) + (
+        # _expert (2026-11-21): + expert-DAgger round 1 (scripts/expert_dagger_collect.py: the policy drives, the
+        # state-only scripted expert labels every step; episodes 5000+)
+        (REPO / 'data/libero/npz/libero_spatial_expert',) if SUITE == 'libero_spatial_expert' else ())
+    NAMES = ('plate', 'bowl')
+    TARGETS = ('plate',)
+    POINTED = ('bowl', 'other_bowl')
+elif SUITE == 'libero_spatial_expert_noisy':
+    # Arm B (2026-11-21): the scripted expert's own demos from fresh random scenes (scripts/expert_demos.py), trained
+    # on the NOISY ones only (DART pushes, clean labels; episodes 7000+); held out = its clean ones 6000-6004 (other
+    # scenes: clean seeds i, noisy 10000 + i). No human demos.
+    FOLDERS = (REPO / 'data/libero/npz/libero_spatial_expert_demos',)
     NAMES = ('plate', 'bowl')
     TARGETS = ('plate',)
     POINTED = ('bowl', 'other_bowl')
@@ -69,6 +83,18 @@ JITTER = 0.5  # the point's noise in training, patches (std per axis; the LLM's 
 VAL_EPISODES = 5  # of each task's 50 demos: episodes 0-4 held out (as the LIBERO VAE)
 
 
+def is_val(ep: np.ndarray) -> np.ndarray:  # held-out rows (measured, never trained)
+    if SUITE == 'libero_spatial_expert_noisy':
+        return (ep >= 6000) & (ep < 6000 + VAL_EPISODES)
+    return ep < VAL_EPISODES
+
+
+def kept(ep: np.ndarray) -> np.ndarray:  # rows this suite loads at all (decided before sizing the frames)
+    if SUITE == 'libero_spatial_expert_noisy':
+        return (ep >= 7000) | is_val(ep)
+    return np.ones(len(ep), bool)
+
+
 def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
     # VERNE_FRAMES_ON_CPU=1: frames stay in CPU memory (shared with the numpy array, no copy) and frames() moves
     # each batch (a small GPU: Spatial's 6 GB of frames don't fit the 4060)
@@ -79,7 +105,12 @@ def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
     parts = []
     paths = [p for f in FOLDERS for p in sorted(f.glob('*.npz'))]
     # frames straight into one preallocated array (no second full copy: Spatial + noisy replays are ~12 GB)
-    lens = [len(np.load(p)['episode']) if limit is None else limit for p in paths]
+    # rows per file: the suite's kept rows; limit: the first limit // 2 and last limit // 2 of them (so a quick check
+    # of a suite whose val episodes come first still has training rows)
+    def rows(ep):
+        idx = np.flatnonzero(kept(ep))
+        return idx if limit is None or len(idx) <= limit else np.r_[idx[:limit // 2], idx[len(idx) - limit // 2:]]
+    lens = [len(rows(np.load(p)['episode'])) for p in paths]
     frames_all = np.empty((sum(lens), 3, 128, 256), np.uint8)
     at = 0
     for t, path in enumerate(paths):
@@ -93,17 +124,18 @@ def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
         v, o, tg = (int(x) for x in z['tokens'])
         assert str(z['verbs'][v]) == VERBS[v], path
         tokens = np.array([v, NAMES.index(zn[o]) + 1, NAMES.index(zn[tg]) + 1 if tg else 0])
-        n = len(z['episode']) if limit is None else limit
-        frames_all[at:at + n, :, :, :128] = z['top'][:n].transpose(0, 3, 1, 2)  # [n, 3, 128, 256]: top | wrist
-        frames_all[at:at + n, :, :, 128:] = z['wrist'][:n].transpose(0, 3, 1, 2)
+        r = rows(z['episode'])
+        n = len(r)
+        frames_all[at:at + n, :, :, :128] = z['top'][r].transpose(0, 3, 1, 2)  # [n, 3, 128, 256]: top | wrist
+        frames_all[at:at + n, :, :, 128:] = z['wrist'][r].transpose(0, 3, 1, 2)
         at += n
-        state = np.concatenate([z['joints'][:n], z['gripper'][:n]], 1)
-        ep = z['episode'][:n]
-        part = dict(state=state, centre=pix[:n, cols] / 16, seen=seen[:n, cols],
+        state = np.concatenate([z['joints'][r], z['gripper'][r]], 1)
+        ep = z['episode'][r]
+        part = dict(state=state, centre=pix[r][:, cols] / 16, seen=seen[r][:, cols],
                     task=np.full(n, t), episode=ep, name=path.stem, skill=str(z['skill']), tokens=tokens)
         for k in ('hand_pos', 'hand_rot', 'goal_pos', 'goal_rot'):
-            part[k] = z[k][:n]
-        part['grip'] = z['action'][:n, 6]
+            part[k] = z[k][r]
+        part['grip'] = z['action'][r, 6]
         parts.append(part)
     keys = ('state', 'centre', 'seen', 'task', 'episode', 'hand_pos', 'hand_rot', 'goal_pos', 'goal_rot',
             'grip')
@@ -112,7 +144,7 @@ def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
     start = np.r_[True, (np.diff(cat['episode']) != 0) | (np.diff(cat['task']) != 0)]
     prev = np.arange(len(start)) - 1
     prev[start] = np.flatnonzero(start)
-    val = cat['episode'] < VAL_EPISODES
+    val = is_val(cat['episode'])
     state = torch.tensor(cat['state'], device=dev, dtype=torch.float32)
     tr = torch.tensor(~val, device=dev)
     # each row's demo: its last row (chunks are held there) and progress
@@ -410,6 +442,32 @@ def demo_batch(d: namespace, rows: Tensor, a_mean: Tensor, a_std: Tensor):
 
 
 SNAPSHOT_EVERY = 2000  # weights-only snapshots (ckpt/weights_step<N>.pt, 28 MB) to score the arm along the run
+# a short eval of each snapshot DURING the run (2026-11-21: DAgger round 1 went 79 -> 45/100 unseen until the end).
+# The LIBERO sim lives in its own venv (Python 3.11, robosuite 1.4), so it runs as a child process there, in the
+# background; its result lines land in RUN_DIR/evals.log and are echoed into this log. Spatial suites only; off with
+# VERNE_EVAL=0 or where that venv doesn't exist (Modal's image)
+EVAL_PY = REPO / 'envs/libero/.venv/bin/python'
+EVAL_N = int(os.environ.get('VERNE_EVAL_N', 2))  # official init states per task (x 10 tasks)
+
+
+def launch_eval(run_dir: Path, weights: Path):
+    import subprocess
+
+    if os.environ.get('VERNE_EVAL', '1') == '0' or not SUITE.startswith('libero_spatial') or not EVAL_PY.exists():
+        return None
+    env = {**os.environ, 'VERNE_LIBERO_SUITE': 'libero_spatial', 'MUJOCO_GL': 'egl', 'PYTHONUNBUFFERED': '1'}
+    return subprocess.Popen([str(EVAL_PY), str(REPO / 'experiments/libero/scripts/eval_snapshots.py'), str(run_dir),
+                             str(EVAL_N), '--file', str(weights)], env=env, stdout=subprocess.DEVNULL,
+                            stderr=open(run_dir / 'evals.err', 'a'), start_new_session=True)
+
+
+def echo_evals(run_dir: Path, seen: list) -> None:
+    # print the evals.log lines not printed yet
+    log = run_dir / 'evals.log'
+    if log.exists():
+        for line in log.read_text().splitlines()[len(seen):]:
+            print(f'eval  {line}', flush=True)
+            seen.append(line)
 FULL_EVERY = 5000  # full checkpoints (+ optimizer, ~85 MB) to resume / rewind
 
 
@@ -434,11 +492,13 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
     opt = torch.optim.AdamW(net.parameters(), lr=lr)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
+    eval_seen = []
     for step in range(start, steps + 1):
         lr_mod.checkpoint(ckpt, step, steps, FULL_EVERY, net, opt, step, rng, log)
         if ckpt is not None and 0 < step < steps and step % SNAPSHOT_EVERY == 0:
             ckpt.mkdir(parents=True, exist_ok=True)
             torch.save({k: v.cpu() for k, v in net.state_dict().items()}, ckpt / f'weights_step{step}.pt')
+            launch_eval(ckpt.parent, ckpt / f'weights_step{step}.pt')
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
         frame, state, ins, acts = demo_batch(d, torch.tensor(rng.choice(train_rows, B), device=dev), a_mean, a_std)
         prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
@@ -459,6 +519,8 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
                         'point_right': pv['right']})
             print(f'step {step:6d}   action train {la.item():.3f}  val {lv:.3f}   position {lp.item():.4f}   '
                   f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}', flush=True)
+            if ckpt is not None:
+                echo_evals(ckpt.parent, eval_seen)
     return {'weights': {k: v.cpu() for k, v in net.state_dict().items()}, 'log': log,
             'a_mean': a_mean.cpu(), 'a_std': a_std.cpu()}
 
@@ -487,6 +549,10 @@ def stage2_job(out: Path, init: Path, steps: int = 10000, seed: int = 0, readout
                  readout=readout)
     (out / 'log.json').write_text(json.dumps(run['log']))
     torch.save(run['weights'], out / 'weights.pt')
+    proc = launch_eval(out, out / 'weights.pt')  # the final weights: wait for it, so the log ends with it
+    if proc is not None:
+        proc.wait()
+        echo_evals(out, [])
     print(f'done: {out}\n------ FINISHED ------', flush=True)
 
 

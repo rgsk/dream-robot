@@ -50,13 +50,13 @@
     // 2026-11-20: the old scratch/ (2.3 GB) stays excluded, so new throwaway output goes to monthly
     // scratch_nov/, scratch_dec/, ... which ARE watched (explorer refreshes, open logs update); the
     // simulators' source clones + assets (robocasa: 12.6k folders) and notebook caches are excluded too
+    // 2026-11-21: no globs like **/experiments/**/ckpt/** here: they froze every open log under experiments/
+    // (excluding *.pt files saves no watches anyway; inotify watches folders)
     "files.watcherExclude": {
         "**/data/**": true,
         "**/.venv/**": true,
         "scratch/**": true,
         "envs/*/src/**": true,
         "cache/**": true,
-        "**/experiments/**/ckpt/**": true,
-        "**/experiments/**/*.pt": true,
     },
 }

@@ -1,0 +1,170 @@
+[
+ {
+  "round": 0,
+  "eval": {
+   "success": 18,
+   "of": 50,
+   "failures": {
+    "dropped": 10,
+    "missed_plate": 5,
+    "no_grasp": 17
+   }
+  }
+ },
+ {
+  "round": 1,
+  "collect": 0.671875,
+  "groups_used": 15,
+  "decisions": 2183,
+  "kl": 0.23977345800244787,
+  "clip_frac": 0.7144812306348425,
+  "pg": 0.3227946673635475,
+  "bc": 0.24441583014100138,
+  "seconds": 122
+ },
+ {
+  "round": 2,
+  "collect": 0.71875,
+  "groups_used": 15,
+  "decisions": 2118,
+  "kl": 0.2478017376777821,
+  "clip_frac": 0.6781798247107886,
+  "pg": 0.31278691145318344,
+  "bc": 0.24402890920190884,
+  "seconds": 121,
+  "eval": {
+   "success": 20,
+   "of": 50,
+   "failures": {
+    "dropped": 9,
+    "missed_plate": 10,
+    "no_grasp": 11
+   }
+  }
+ },
+ {
+  "round": 3,
+  "collect": 0.671875,
+  "groups_used": 16,
+  "decisions": 2337,
+  "kl": 0.24756431579589844,
+  "clip_frac": 0.6966411564625851,
+  "pg": 0.31676325997730503,
+  "bc": 0.23781453366993235,
+  "seconds": 123
+ },
+ {
+  "round": 4,
+  "collect": 0.671875,
+  "groups_used": 15,
+  "decisions": 2210,
+  "kl": 0.30061955760708814,
+  "clip_frac": 0.6964928057553957,
+  "pg": 0.32113679882353374,
+  "bc": 0.24353185301418784,
+  "seconds": 123,
+  "eval": {
+   "success": 24,
+   "of": 50,
+   "failures": {
+    "dropped": 4,
+    "missed_plate": 9,
+    "no_grasp": 12,
+    "wrong_bowl": 1
+   }
+  }
+ },
+ {
+  "round": 5,
+  "collect": 0.8046875,
+  "groups_used": 13,
+  "decisions": 1753,
+  "kl": 0.21693406924605368,
+  "clip_frac": 0.6730429294434461,
+  "pg": 0.30066414509307254,
+  "bc": 0.24246876578439366,
+  "seconds": 114
+ },
+ {
+  "round": 6,
+  "collect": 0.7734375,
+  "groups_used": 13,
+  "decisions": 1770,
+  "kl": 0.2138772260498356,
+  "clip_frac": 0.6680180183402052,
+  "pg": 0.3334505629667022,
+  "bc": 0.245443192016971,
+  "seconds": 116,
+  "eval": {
+   "success": 27,
+   "of": 50,
+   "failures": {
+    "dropped": 6,
+    "missed_plate": 6,
+    "no_grasp": 11
+   }
+  }
+ },
+ {
+  "round": 7,
+  "collect": 0.75,
+  "groups_used": 12,
+  "decisions": 1741,
+  "kl": 0.21125052527550164,
+  "clip_frac": 0.6731871913332458,
+  "pg": 0.31135292628933803,
+  "bc": 0.24612577526120966,
+  "seconds": 114
+ },
+ {
+  "round": 8,
+  "collect": 0.6484375,
+  "groups_used": 16,
+  "decisions": 2344,
+  "kl": 0.23138624956818665,
+  "clip_frac": 0.6611394557823129,
+  "pg": 0.32876291426316817,
+  "bc": 0.2413293910371203,
+  "seconds": 122,
+  "eval": {
+   "success": 33,
+   "of": 50,
+   "failures": {
+    "dropped": 2,
+    "missed_plate": 3,
+    "no_grasp": 12
+   }
+  }
+ },
+ {
+  "round": 9,
+  "collect": 0.703125,
+  "groups_used": 15,
+  "decisions": 2152,
+  "kl": 0.2296870408234773,
+  "clip_frac": 0.6775462962962963,
+  "pg": 0.29577141172356075,
+  "bc": 0.24151347561015024,
+  "seconds": 120
+ },
+ {
+  "round": 10,
+  "collect": 0.671875,
+  "groups_used": 15,
+  "decisions": 2202,
+  "kl": 0.3190446951683017,
+  "clip_frac": 0.7028985509405965,
+  "pg": 0.2994096137556261,
+  "bc": 0.23972317047309186,
+  "seconds": 125,
+  "eval": {
+   "success": 27,
+   "of": 50,
+   "failures": {
+    "dropped": 3,
+    "missed_plate": 7,
+    "no_grasp": 13
+   }
+  }
+ }
+]

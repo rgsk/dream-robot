@@ -284,3 +284,86 @@ def jobs(step: str, tasks: str, seeds: str = '0', workers: int = 8):
     pairs = [(step, t, int(s), workers) for t in tasks.split(',') for s in seeds.split(',')]
     for (_, t, s, _), _ in zip(pairs, job.starmap(pairs, return_exceptions=True)):
         print(f'{t} seed {s}: finished')
+
+
+# LIBERO's own sim on Modal (2026-11-21): envs/libero's environment as a second image (Python 3.11, hf-libero with
+# robosuite 1.4.0 / mujoco 3.8.1, torch 2.7.1, the versions installed locally), for jobs that run the sim AND a GPU
+# in one container (RL: rl_train.py). LIBERO's config is written at build (its import asks interactively when it's
+# missing) and its scene assets (~400 MB, Hugging Face) downloaded at build, so the job itself never needs the network.
+LIBERO_CONFIG = '/root/libero_config'
+# the LIBERO jobs' GPU, chosen at launch: LIBERO_GPU=L4 uv run modal run ... (the RL job is CPU-bound, the L40S sat at
+# ~20%: an L4, $0.80/h vs $1.95/h, if it renders)
+import os as _os
+
+LIBERO_GPU = [_os.environ['LIBERO_GPU']] if _os.environ.get('LIBERO_GPU') else RENDER_GPUS
+libero_image = (
+    modal.Image.debian_slim(python_version='3.11')
+    .apt_install('libegl1', 'libgl1', 'libglvnd0', 'ffmpeg', 'gcc')
+    .uv_pip_install('hf-libero==0.1.5', 'torch==2.7.1', 'robosuite==1.4.0', 'mujoco==3.8.1', 'numpy==2.4.6', 'h5py',
+                    'imageio[ffmpeg]', 'pillow', 'pyyaml', 'frozendict', 'einops', 'scipy')
+    .env({'LIBERO_CONFIG_PATH': LIBERO_CONFIG, 'MUJOCO_GL': 'egl', 'PYOPENGL_PLATFORM': 'egl', 'PYTHONUNBUFFERED': '1'})
+    .run_commands(
+        'python - <<PY\n'
+        'import os, sysconfig\n'
+        'pkg = os.path.join(sysconfig.get_paths()["purelib"], "libero", "libero")\n'
+        f'os.makedirs("{LIBERO_CONFIG}", exist_ok=True)\n'
+        f'open("{LIBERO_CONFIG}/config.yaml", "w").write(\n'
+        '    f"benchmark_root: {pkg}\\nbddl_files: {pkg}/bddl_files\\ninit_states: {pkg}/init_files\\n"\n'
+        f'    f"datasets: {R}/data/libero\\nassets: {{pkg}}/assets\\n")\n'
+        'PY',
+        'python -c "from libero.libero import get_assets_path; print(get_assets_path())"',
+    )
+    .env({'HF_HUB_OFFLINE': '1', 'PYTHONPATH': R, 'VERNE_LIBERO_SUITE': 'libero_spatial',
+          'LIBERO_DEMO_DIR': f'{R}/data/libero/starts/libero_spatial'})
+    .add_local_dir('dream_robot', f'{R}/dream_robot', ignore=['**/__pycache__'])
+    .add_local_dir('experiments/libero/scripts', f'{R}/experiments/libero/scripts', ignore=['**/__pycache__'])
+)
+
+
+@app.function(image=libero_image, gpu=LIBERO_GPU, volumes=LIBERO_VOLUMES, timeout=600)
+def libero_check(task: str = 'on_the_ramekin'):
+    # the LIBERO sim renders on the GPU and our policy loads: one ramekin start state, settle, 20 random steps
+    import sys
+    import time
+
+    import numpy as np
+
+    sys.path.insert(0, f'{R}/experiments/libero/scripts')
+    import rl_collect
+    import rollout
+
+    stem = next(t for t in rollout.TASKS if task in t)
+    import h5py
+    import to_npz
+
+    t = time.time()
+    with h5py.File(f'{rl_collect.DATA}/{stem}_demo.hdf5') as f:
+        env = to_npz.make_env(f, stem)
+        obs = env.set_init_state(f['data/demo_5/states'][0])
+    for _ in range(20):
+        obs, _, _, _ = env.step(np.r_[np.random.uniform(-0.3, 0.3, 6), -1.0])
+    print(f'env + 20 steps {time.time() - t:.1f} s; top {obs["agentview_image"].shape} mean {obs["agentview_image"].mean():.1f}')
+
+
+# cpu 16 + 16 sims (2026-11-21): collection is CPU-bound (the L40S sat at ~20%)
+@app.function(image=libero_image, gpu=LIBERO_GPU, volumes=LIBERO_VOLUMES, timeout=4 * 3600, cpu=16, memory=32768)
+def libero_rl(name: str = 'rl_ramekin_modal', init: str = 'spatial_skills_noisy_local/seed0', weights: str = 'weights.pt',
+              task: str = 'on_the_ramekin', rounds: int = 10, bc: float = 1.0, pg: float = 1.0, seed: int = 0,
+              lr: float = 3e-6, n_envs: int = 16):
+    # rl_train.py (group PPO on Verne's noisy sampler + the demo flow loss) from a run on the LIBERO runs Volume ->
+    # <name>/seed<k>/ (job.log-like stdout in the dashboard, log.json, meta.json, weights_round<N>.pt, films/).
+    # Pull: modal volume get --force dream-robot-libero-runs /<name> experiments/libero/runs/
+    import os
+    import sys
+    from pathlib import Path
+
+    os.environ.update(BC=str(bc), PG=str(pg), SEED=str(seed), LR=str(lr), N_ENVS=str(n_envs))  # before the import (rl_train reads them there)
+    sys.path.insert(0, f'{R}/experiments/libero/scripts')
+    os.chdir(R)
+    import rl_train
+
+    runs_dir = Path(f'{R}/experiments/libero/runs')
+    try:
+        rl_train.main(runs_dir / init, weights, task, runs_dir / name / f'seed{seed}', rounds)
+    finally:
+        libero_runs.commit()

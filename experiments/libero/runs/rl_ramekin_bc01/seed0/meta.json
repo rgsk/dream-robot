@@ -1,0 +1,17 @@
+{
+ "from": "experiments/libero/runs/spatial_skills_noisy_local/seed0/weights.pt",
+ "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+ "starts": 16,
+ "group": 8,
+ "sigma": 0.2,
+ "epochs": 2,
+ "B": 16,
+ "lr": 3e-06,
+ "clip": 0.2,
+ "bc": 0.1,
+ "bc_B": 16,
+ "seed": 0,
+ "pg": 1.0,
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "started": "2026-11-21 14:59:39"
+}

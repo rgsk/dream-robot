@@ -1,0 +1,5946 @@
+{
+ "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 156,
+    "carry": 24,
+    "close": 16,
+    "lift": 13,
+    "reopen": 11
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 96,
+   "labels": {
+    "approach": 39,
+    "carry": 31,
+    "close": 11,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 71,
+   "labels": {
+    "approach": 32,
+    "carry": 15,
+    "close": 7,
+    "descend": 1,
+    "lift": 12,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 43,
+    "carry": 16,
+    "close": 7,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 74,
+   "labels": {
+    "approach": 35,
+    "carry": 9,
+    "close": 8,
+    "lift": 13,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 10,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 117,
+    "carry": 40,
+    "close": 19,
+    "descend": 1,
+    "lift": 32,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 70,
+   "labels": {
+    "approach": 31,
+    "carry": 17,
+    "close": 6,
+    "lift": 12,
+    "lower": 3,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 76,
+   "labels": {
+    "approach": 37,
+    "carry": 13,
+    "close": 9,
+    "descend": 2,
+    "lift": 12,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 47,
+    "carry": 12,
+    "close": 9,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 75,
+   "labels": {
+    "approach": 33,
+    "carry": 13,
+    "close": 10,
+    "descend": 3,
+    "lift": 11,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 74,
+   "labels": {
+    "approach": 34,
+    "carry": 16,
+    "close": 9,
+    "descend": 3,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 69,
+   "labels": {
+    "approach": 32,
+    "carry": 14,
+    "close": 7,
+    "descend": 2,
+    "lift": 10,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 31,
+    "carry": 27,
+    "close": 12,
+    "lift": 11,
+    "lower": 5,
+    "release": 2
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 74,
+   "labels": {
+    "approach": 36,
+    "carry": 15,
+    "close": 10,
+    "lift": 10,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 41,
+    "carry": 25,
+    "close": 14,
+    "lift": 11,
+    "lower": 9,
+    "release": 2
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 71,
+   "labels": {
+    "approach": 32,
+    "carry": 4,
+    "close": 7,
+    "descend": 5,
+    "lift": 14,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 47,
+    "carry": 3,
+    "close": 16,
+    "lift": 22,
+    "reopen": 39
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 43,
+    "close": 82
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 75,
+   "labels": {
+    "approach": 31,
+    "carry": 11,
+    "close": 12,
+    "descend": 1,
+    "lift": 11,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 35,
+    "carry": 13,
+    "close": 11,
+    "descend": 3,
+    "lift": 13,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 25,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 141,
+    "carry": 30,
+    "close": 23,
+    "descend": 5,
+    "lift": 14,
+    "lower": 6,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 79,
+   "labels": {
+    "approach": 35,
+    "carry": 7,
+    "close": 9,
+    "descend": 2,
+    "lift": 14,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 27,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 37,
+    "close": 31,
+    "lift": 6,
+    "reopen": 146
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 78,
+   "labels": {
+    "approach": 34,
+    "carry": 12,
+    "close": 9,
+    "lift": 13,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 79,
+   "labels": {
+    "approach": 43,
+    "carry": 10,
+    "close": 7,
+    "lift": 13,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 42,
+    "close": 72
+   }
+  },
+  {
+   "demo": 31,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 95,
+    "carry": 25,
+    "close": 18,
+    "lift": 11,
+    "lower": 11,
+    "release": 20,
+    "reopen": 40
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 78,
+   "labels": {
+    "approach": 41,
+    "carry": 12,
+    "close": 7,
+    "lift": 13,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 43,
+    "carry": 11,
+    "close": 10,
+    "lift": 11,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 82,
+   "labels": {
+    "approach": 43,
+    "carry": 10,
+    "close": 7,
+    "lift": 11,
+    "lower": 10,
+    "release": 1
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 68,
+   "labels": {
+    "approach": 36,
+    "carry": 3,
+    "close": 9,
+    "lift": 11,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 36,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 131,
+    "carry": 42,
+    "close": 32,
+    "lift": 8,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 72,
+   "labels": {
+    "approach": 28,
+    "carry": 6,
+    "close": 25,
+    "lower": 12,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 75,
+   "labels": {
+    "approach": 31,
+    "carry": 14,
+    "close": 11,
+    "descend": 1,
+    "lift": 11,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 81,
+   "labels": {
+    "approach": 38,
+    "carry": 19,
+    "close": 10,
+    "lift": 12,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 77,
+   "labels": {
+    "approach": 39,
+    "carry": 5,
+    "close": 7,
+    "lift": 11,
+    "lower": 15
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 73,
+   "labels": {
+    "approach": 38,
+    "carry": 3,
+    "close": 10,
+    "lift": 12,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 74,
+   "labels": {
+    "approach": 37,
+    "carry": 12,
+    "close": 7,
+    "lift": 13,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 76,
+   "labels": {
+    "approach": 39,
+    "carry": 6,
+    "close": 7,
+    "lift": 11,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 69,
+   "labels": {
+    "approach": 34,
+    "carry": 5,
+    "close": 8,
+    "lift": 10,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 82,
+   "labels": {
+    "approach": 35,
+    "carry": 12,
+    "close": 24,
+    "lower": 10,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 77,
+   "labels": {
+    "approach": 36,
+    "close": 38,
+    "descend": 3
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 42,
+    "carry": 7,
+    "close": 11,
+    "lift": 10,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 39,
+    "carry": 16,
+    "close": 23,
+    "lower": 7,
+    "release": 2
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 68,
+   "labels": {
+    "approach": 32,
+    "carry": 10,
+    "close": 9,
+    "lift": 13,
+    "lower": 4
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 97,
+   "labels": {
+    "approach": 29,
+    "carry": 32,
+    "close": 12,
+    "descend": 9,
+    "lift": 15
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 48,
+    "carry": 20,
+    "close": 6,
+    "lift": 10,
+    "lower": 20
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 30,
+    "carry": 18,
+    "close": 7,
+    "descend": 3,
+    "lift": 13,
+    "lower": 18
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 43,
+    "carry": 27,
+    "close": 11,
+    "lift": 11,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 96,
+   "labels": {
+    "approach": 33,
+    "carry": 30,
+    "close": 7,
+    "descend": 5,
+    "lift": 13,
+    "lower": 7,
+    "release": 1
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 43,
+    "carry": 23,
+    "close": 7,
+    "descend": 4,
+    "lift": 15,
+    "lower": 15,
+    "release": 1
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 32,
+    "carry": 28,
+    "close": 10,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 45,
+    "carry": 25,
+    "close": 7,
+    "lift": 13,
+    "lower": 25
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 99,
+   "labels": {
+    "approach": 45,
+    "carry": 20,
+    "close": 11,
+    "lift": 11,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 96,
+   "labels": {
+    "approach": 30,
+    "carry": 18,
+    "close": 11,
+    "descend": 10,
+    "lift": 14,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 28,
+    "carry": 19,
+    "close": 10,
+    "descend": 8,
+    "lift": 14,
+    "lower": 12,
+    "release": 1
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 30,
+    "carry": 21,
+    "close": 9,
+    "descend": 4,
+    "lift": 11,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 29,
+    "carry": 33,
+    "close": 8,
+    "descend": 2,
+    "lift": 15
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 54,
+    "carry": 17,
+    "close": 6,
+    "lift": 12,
+    "lower": 11,
+    "release": 1
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 44,
+    "carry": 29,
+    "close": 7,
+    "lift": 16,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 93,
+   "labels": {
+    "approach": 38,
+    "carry": 22,
+    "close": 8,
+    "lift": 13,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 23,
+    "carry": 20,
+    "close": 11,
+    "descend": 11,
+    "lift": 12,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 41,
+    "carry": 23,
+    "close": 7,
+    "descend": 2,
+    "lift": 15,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 97,
+   "labels": {
+    "approach": 28,
+    "carry": 29,
+    "close": 13,
+    "descend": 9,
+    "lift": 14,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 48,
+    "carry": 40,
+    "close": 11,
+    "lift": 15
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 34,
+    "carry": 24,
+    "close": 7,
+    "descend": 4,
+    "lift": 15,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 33,
+    "carry": 7,
+    "close": 32,
+    "descend": 5,
+    "lower": 19,
+    "release": 5
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 91,
+   "labels": {
+    "approach": 37,
+    "carry": 28,
+    "close": 8,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 37,
+    "carry": 27,
+    "close": 7,
+    "lift": 14,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 29,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 76,
+    "carry": 1,
+    "close": 25,
+    "reopen": 118
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 40,
+    "carry": 26,
+    "close": 12,
+    "descend": 3,
+    "lift": 8,
+    "lower": 10,
+    "release": 2
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 38,
+    "carry": 32,
+    "close": 8,
+    "descend": 7,
+    "lift": 11,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 51,
+    "carry": 9,
+    "close": 40,
+    "descend": 4
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 36,
+    "carry": 22,
+    "close": 10,
+    "descend": 12,
+    "lift": 13,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 103,
+   "labels": {
+    "approach": 38,
+    "carry": 30,
+    "close": 12,
+    "lift": 13,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 146,
+   "labels": {
+    "approach": 61,
+    "carry": 21,
+    "close": 14,
+    "lift": 17,
+    "lower": 16,
+    "reopen": 17
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 39,
+    "carry": 24,
+    "close": 12,
+    "lift": 13,
+    "lower": 14,
+    "release": 3
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 23,
+    "carry": 20,
+    "close": 9,
+    "descend": 6,
+    "lift": 12,
+    "lower": 13,
+    "release": 1
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 97,
+   "labels": {
+    "approach": 25,
+    "carry": 16,
+    "close": 26,
+    "descend": 9,
+    "lower": 17,
+    "release": 4
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 40,
+    "carry": 24,
+    "close": 12,
+    "lift": 15,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 100,
+   "labels": {
+    "approach": 34,
+    "carry": 19,
+    "close": 7,
+    "descend": 6,
+    "lift": 11,
+    "lower": 22,
+    "release": 1
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 41,
+    "carry": 29,
+    "close": 7,
+    "lift": 17
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 93,
+   "labels": {
+    "approach": 38,
+    "carry": 21,
+    "close": 20,
+    "descend": 5,
+    "lift": 2,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 36,
+    "carry": 22,
+    "close": 18,
+    "descend": 4,
+    "lift": 13,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 22,
+    "carry": 18,
+    "close": 9,
+    "descend": 10,
+    "lift": 13,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 49,
+    "carry": 40,
+    "close": 14,
+    "lift": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 106,
+   "labels": {
+    "approach": 47,
+    "carry": 36,
+    "close": 7,
+    "lift": 13,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 47,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 40,
+    "carry": 2,
+    "close": 38,
+    "descend": 1,
+    "reopen": 139
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 54,
+    "carry": 29,
+    "close": 9,
+    "lift": 11,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 33,
+    "carry": 24,
+    "close": 14,
+    "descend": 4,
+    "lift": 14,
+    "lower": 13
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 144,
+   "labels": {
+    "approach": 49,
+    "carry": 65,
+    "close": 17,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 6,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 48,
+    "close": 13,
+    "lift": 3,
+    "reopen": 156
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 139,
+   "labels": {
+    "approach": 49,
+    "carry": 56,
+    "close": 11,
+    "lift": 13,
+    "lower": 7,
+    "release": 3
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 41,
+    "carry": 60,
+    "close": 13,
+    "descend": 3,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 9,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 129,
+    "reopen": 91
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 54,
+    "carry": 67,
+    "close": 7,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 136,
+   "labels": {
+    "approach": 51,
+    "carry": 61,
+    "close": 10,
+    "lift": 14
+   }
+  },
+  {
+   "demo": 12,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 75,
+    "close": 2,
+    "reopen": 143
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 53,
+    "carry": 46,
+    "close": 7,
+    "lift": 12,
+    "lower": 8,
+    "release": 4
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 42,
+    "carry": 53,
+    "close": 8,
+    "descend": 3,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 33,
+    "carry": 58,
+    "close": 14,
+    "descend": 7,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 133,
+   "labels": {
+    "approach": 49,
+    "carry": 62,
+    "close": 9,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 129,
+   "labels": {
+    "approach": 34,
+    "carry": 60,
+    "close": 12,
+    "descend": 7,
+    "lift": 16
+   }
+  },
+  {
+   "demo": 18,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 56,
+    "close": 13,
+    "reopen": 151
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 131,
+   "labels": {
+    "approach": 46,
+    "carry": 57,
+    "close": 15,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 20,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 72,
+    "reopen": 148
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 47,
+    "carry": 51,
+    "close": 16,
+    "descend": 3,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 22,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 52,
+    "close": 6,
+    "lift": 4,
+    "reopen": 158
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 40,
+    "carry": 56,
+    "close": 10,
+    "descend": 3,
+    "lift": 12,
+    "lower": 19
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 142,
+   "labels": {
+    "approach": 53,
+    "carry": 63,
+    "close": 7,
+    "lift": 13,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 126,
+   "labels": {
+    "approach": 48,
+    "carry": 56,
+    "close": 9,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 136,
+   "labels": {
+    "approach": 42,
+    "carry": 54,
+    "close": 15,
+    "descend": 4,
+    "lift": 12,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 117,
+   "labels": {
+    "approach": 50,
+    "carry": 44,
+    "close": 8,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 134,
+   "labels": {
+    "approach": 49,
+    "carry": 54,
+    "close": 18,
+    "lift": 11,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 146,
+   "labels": {
+    "approach": 55,
+    "carry": 55,
+    "close": 15,
+    "lift": 14,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 32,
+    "carry": 56,
+    "close": 17,
+    "descend": 6,
+    "lift": 12,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 50,
+    "carry": 51,
+    "close": 11,
+    "lift": 11,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 129,
+   "labels": {
+    "approach": 52,
+    "carry": 53,
+    "close": 13,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 136,
+   "labels": {
+    "approach": 50,
+    "carry": 51,
+    "close": 12,
+    "lift": 13,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 34,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 47,
+    "close": 17,
+    "reopen": 156
+   }
+  },
+  {
+   "demo": 35,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 41,
+    "close": 10,
+    "lift": 4,
+    "reopen": 165
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 139,
+   "labels": {
+    "approach": 54,
+    "carry": 55,
+    "close": 7,
+    "lift": 12,
+    "lower": 6,
+    "release": 5
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 137,
+   "labels": {
+    "approach": 56,
+    "carry": 49,
+    "close": 13,
+    "descend": 1,
+    "lift": 11,
+    "lower": 4,
+    "release": 3
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 44,
+    "carry": 62,
+    "close": 11,
+    "lift": 12,
+    "lower": 10,
+    "release": 1
+   }
+  },
+  {
+   "demo": 39,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 84,
+    "close": 10,
+    "reopen": 126
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 47,
+    "carry": 61,
+    "close": 12,
+    "descend": 2,
+    "lift": 11,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 41,
+    "carry": 51,
+    "close": 13,
+    "descend": 8,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 49,
+    "carry": 65,
+    "close": 7,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 56,
+    "carry": 55,
+    "close": 7,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 44,
+    "carry": 60,
+    "close": 16,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 128,
+   "labels": {
+    "approach": 55,
+    "carry": 53,
+    "close": 9,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 147,
+   "labels": {
+    "approach": 57,
+    "carry": 55,
+    "close": 7,
+    "lift": 13,
+    "lower": 1,
+    "release": 14
+   }
+  },
+  {
+   "demo": 47,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 79,
+    "close": 24,
+    "reopen": 117
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 141,
+   "labels": {
+    "approach": 50,
+    "carry": 67,
+    "close": 11,
+    "lift": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 121,
+   "labels": {
+    "approach": 41,
+    "carry": 55,
+    "close": 9,
+    "descend": 3,
+    "lift": 13
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 51,
+    "carry": 32,
+    "close": 13,
+    "descend": 1,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 43,
+    "carry": 20,
+    "close": 7,
+    "descend": 8,
+    "lift": 11,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 51,
+    "carry": 36,
+    "close": 15,
+    "lift": 9,
+    "lower": 4,
+    "release": 3
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 44,
+    "carry": 26,
+    "close": 14,
+    "descend": 8,
+    "lift": 10,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 103,
+   "labels": {
+    "approach": 51,
+    "carry": 23,
+    "close": 8,
+    "lift": 12,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 10,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 142,
+    "close": 8,
+    "lift": 3,
+    "reopen": 67
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 47,
+    "carry": 21,
+    "close": 7,
+    "descend": 6,
+    "lift": 13,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 126,
+   "labels": {
+    "approach": 72,
+    "carry": 28,
+    "close": 7,
+    "lift": 12,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 54,
+    "carry": 19,
+    "close": 7,
+    "lift": 11,
+    "lower": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 99,
+   "labels": {
+    "approach": 45,
+    "carry": 20,
+    "close": 7,
+    "descend": 9,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 41,
+    "carry": 25,
+    "close": 12,
+    "descend": 1,
+    "lift": 13,
+    "lower": 13,
+    "release": 2
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 53,
+    "carry": 28,
+    "close": 25,
+    "lift": 4,
+    "lower": 7,
+    "release": 1
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 46,
+    "carry": 22,
+    "close": 14,
+    "descend": 4,
+    "lift": 12,
+    "lower": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 55,
+    "carry": 22,
+    "close": 7,
+    "lift": 11,
+    "lower": 5,
+    "release": 1
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 51,
+    "carry": 24,
+    "close": 7,
+    "lift": 13,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 20,
+   "success": false,
+   "mode": "still_holding",
+   "steps": 220,
+   "labels": {
+    "approach": 130,
+    "close": 90
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 36,
+    "carry": 34,
+    "close": 15,
+    "descend": 15,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 117,
+   "labels": {
+    "approach": 59,
+    "carry": 31,
+    "close": 8,
+    "descend": 1,
+    "lift": 9,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 49,
+    "carry": 32,
+    "close": 8,
+    "lift": 12,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 117,
+   "labels": {
+    "approach": 55,
+    "carry": 27,
+    "close": 9,
+    "lift": 12,
+    "lower": 12,
+    "release": 2
+   }
+  },
+  {
+   "demo": 25,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 142,
+    "carry": 53,
+    "close": 15,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 46,
+    "carry": 25,
+    "close": 11,
+    "lift": 12,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 100,
+   "labels": {
+    "approach": 49,
+    "carry": 25,
+    "close": 6,
+    "descend": 3,
+    "lift": 10,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 28,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 149,
+    "carry": 30,
+    "close": 22,
+    "lift": 10,
+    "lower": 6,
+    "release": 3
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 56,
+    "carry": 34,
+    "close": 11,
+    "descend": 3,
+    "lift": 9,
+    "lower": 1,
+    "release": 1
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 100,
+   "labels": {
+    "approach": 41,
+    "carry": 24,
+    "close": 16,
+    "lift": 11,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 52,
+    "carry": 30,
+    "close": 9,
+    "lift": 10,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 110,
+   "labels": {
+    "approach": 40,
+    "carry": 22,
+    "close": 12,
+    "descend": 13,
+    "lift": 12,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 120,
+   "labels": {
+    "approach": 64,
+    "carry": 21,
+    "close": 12,
+    "lift": 12,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 64,
+    "carry": 23,
+    "close": 9,
+    "lift": 8,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 48,
+    "carry": 29,
+    "close": 9,
+    "lift": 13,
+    "lower": 7,
+    "release": 1
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 46,
+    "carry": 28,
+    "close": 13,
+    "descend": 1,
+    "lift": 12,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 49,
+    "carry": 19,
+    "close": 7,
+    "lift": 11,
+    "lower": 11,
+    "release": 1
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 48,
+    "carry": 24,
+    "close": 11,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 51,
+    "carry": 25,
+    "close": 12,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 51,
+    "carry": 26,
+    "close": 7,
+    "lift": 11,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 52,
+    "carry": 32,
+    "close": 14,
+    "lift": 12,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 42,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 136,
+    "carry": 27,
+    "close": 15,
+    "descend": 14,
+    "lift": 11,
+    "lower": 11,
+    "release": 6
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 38,
+    "carry": 20,
+    "close": 10,
+    "descend": 16,
+    "lift": 10,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 50,
+    "carry": 39,
+    "close": 10,
+    "lift": 10,
+    "release": 5
+   }
+  },
+  {
+   "demo": 45,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 73,
+    "close": 11,
+    "lift": 6,
+    "reopen": 130
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 54,
+    "carry": 32,
+    "close": 17,
+    "descend": 3,
+    "lift": 5,
+    "release": 5
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 66,
+    "carry": 18,
+    "close": 14,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 106,
+   "labels": {
+    "approach": 51,
+    "carry": 28,
+    "close": 10,
+    "descend": 2,
+    "lift": 10,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 61,
+    "carry": 19,
+    "close": 34,
+    "lower": 5
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 139,
+    "carry": 30,
+    "close": 26,
+    "descend": 12,
+    "lift": 11,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 143,
+   "labels": {
+    "approach": 54,
+    "carry": 66,
+    "close": 7,
+    "descend": 4,
+    "lift": 10,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 7,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 119,
+    "carry": 73,
+    "close": 14,
+    "lift": 14
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 99,
+   "labels": {
+    "approach": 55,
+    "carry": 24,
+    "close": 10,
+    "lift": 9,
+    "release": 1
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 53,
+    "carry": 10,
+    "close": 6,
+    "lift": 10,
+    "lower": 15
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 55,
+    "carry": 5,
+    "close": 7,
+    "lift": 18,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 51,
+    "carry": 17,
+    "close": 10,
+    "lift": 10,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 62,
+    "carry": 14,
+    "close": 7,
+    "lift": 11,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 51,
+    "carry": 18,
+    "close": 8,
+    "lift": 11,
+    "lower": 3,
+    "release": 1
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 47,
+    "carry": 16,
+    "close": 8,
+    "lift": 13,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 47,
+    "carry": 11,
+    "close": 14,
+    "lift": 12,
+    "lower": 10,
+    "release": 1
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 49,
+    "carry": 19,
+    "close": 7,
+    "descend": 2,
+    "lift": 13,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 103,
+   "labels": {
+    "approach": 51,
+    "carry": 25,
+    "close": 9,
+    "lift": 15,
+    "lower": 1,
+    "release": 2
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 151,
+   "labels": {
+    "approach": 69,
+    "carry": 9,
+    "close": 14,
+    "lift": 17,
+    "lower": 8,
+    "reopen": 34
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 57,
+    "carry": 19,
+    "close": 12,
+    "lift": 11,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 103,
+   "labels": {
+    "approach": 54,
+    "carry": 21,
+    "close": 21,
+    "lift": 1,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 21,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 157,
+    "carry": 32,
+    "close": 21,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 49,
+    "carry": 46,
+    "close": 9,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 23,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 104,
+    "carry": 31,
+    "close": 28,
+    "lift": 12,
+    "lower": 3,
+    "release": 5,
+    "reopen": 37
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 54,
+    "carry": 14,
+    "close": 30,
+    "lower": 2,
+    "release": 2
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 112,
+   "labels": {
+    "approach": 48,
+    "carry": 32,
+    "close": 10,
+    "descend": 4,
+    "lift": 13,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 53,
+    "carry": 40,
+    "close": 10,
+    "lift": 10,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 91,
+   "labels": {
+    "approach": 52,
+    "carry": 23,
+    "close": 7,
+    "lift": 9
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 48,
+    "carry": 21,
+    "close": 12,
+    "descend": 1,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 63,
+    "carry": 30,
+    "close": 7,
+    "lift": 13,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 44,
+    "carry": 16,
+    "close": 13,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 31,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 149,
+    "carry": 27,
+    "close": 30,
+    "lift": 10,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 99,
+   "labels": {
+    "approach": 54,
+    "carry": 12,
+    "close": 9,
+    "descend": 3,
+    "lift": 11,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 113,
+   "labels": {
+    "approach": 68,
+    "carry": 13,
+    "close": 7,
+    "lift": 13,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 34,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 58,
+    "carry": 137,
+    "close": 11,
+    "lift": 11,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 48,
+    "carry": 21,
+    "close": 14,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 110,
+   "labels": {
+    "approach": 56,
+    "carry": 22,
+    "close": 18,
+    "lift": 1,
+    "lower": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 51,
+    "carry": 44,
+    "close": 9,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 43,
+    "carry": 26,
+    "close": 10,
+    "descend": 2,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 91,
+   "labels": {
+    "approach": 55,
+    "carry": 18,
+    "close": 6,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 154,
+   "labels": {
+    "approach": 70,
+    "carry": 47,
+    "close": 11,
+    "lift": 10,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 56,
+    "carry": 8,
+    "close": 42,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 82,
+   "labels": {
+    "approach": 42,
+    "carry": 7,
+    "close": 11,
+    "descend": 2,
+    "lift": 11,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 49,
+    "carry": 31,
+    "close": 12,
+    "descend": 1,
+    "lift": 13,
+    "release": 13
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 53,
+    "carry": 17,
+    "close": 7,
+    "lift": 12,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 55,
+    "carry": 12,
+    "close": 11,
+    "lift": 10,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 50,
+    "carry": 17,
+    "close": 32,
+    "descend": 6
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 65,
+    "carry": 14,
+    "close": 8,
+    "lift": 12,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 62,
+    "carry": 19,
+    "close": 6,
+    "descend": 1,
+    "lift": 12,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 49,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 78,
+    "carry": 92,
+    "close": 23,
+    "lift": 12,
+    "lower": 15
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 52,
+    "carry": 19,
+    "close": 12,
+    "lift": 12,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 53,
+    "carry": 24,
+    "close": 7,
+    "descend": 5,
+    "lift": 12,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 60,
+    "carry": 51,
+    "close": 12,
+    "lift": 13,
+    "lower": 1,
+    "release": 3
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 56,
+    "carry": 28,
+    "close": 7,
+    "lift": 13,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 50,
+    "carry": 24,
+    "close": 9,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 59,
+    "carry": 21,
+    "close": 7,
+    "lift": 16,
+    "lower": 10,
+    "release": 3
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 45,
+    "carry": 28,
+    "close": 12,
+    "descend": 8,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 61,
+    "carry": 25,
+    "close": 7,
+    "lift": 13,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 107,
+   "labels": {
+    "approach": 52,
+    "carry": 20,
+    "close": 8,
+    "lift": 13,
+    "lower": 12,
+    "release": 2
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 61,
+    "carry": 34,
+    "close": 6,
+    "lift": 13,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 59,
+    "carry": 50,
+    "close": 12,
+    "lift": 13,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 47,
+    "carry": 30,
+    "close": 12,
+    "descend": 15,
+    "lift": 12,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 60,
+    "carry": 20,
+    "close": 11,
+    "lift": 12,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 53,
+    "carry": 25,
+    "close": 9,
+    "lift": 12,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 52,
+    "carry": 23,
+    "close": 11,
+    "descend": 10,
+    "lift": 12,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 50,
+    "carry": 19,
+    "close": 11,
+    "lift": 11,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 53,
+    "carry": 28,
+    "close": 10,
+    "descend": 5,
+    "lift": 10,
+    "lower": 7,
+    "release": 1
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 112,
+   "labels": {
+    "approach": 45,
+    "carry": 30,
+    "close": 13,
+    "descend": 7,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 23,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 142,
+    "carry": 35,
+    "close": 23,
+    "lift": 12,
+    "release": 2,
+    "reopen": 6
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 120,
+   "labels": {
+    "approach": 50,
+    "carry": 39,
+    "close": 12,
+    "descend": 7,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 25,
+   "success": false,
+   "mode": "still_holding",
+   "steps": 220,
+   "labels": {
+    "approach": 56,
+    "carry": 45,
+    "close": 106,
+    "descend": 1,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 48,
+    "carry": 22,
+    "close": 11,
+    "descend": 7,
+    "lift": 12,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 103,
+   "labels": {
+    "approach": 50,
+    "carry": 20,
+    "close": 7,
+    "descend": 5,
+    "lift": 10,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 54,
+    "carry": 26,
+    "close": 10,
+    "descend": 4,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 62,
+    "carry": 32,
+    "close": 12,
+    "lift": 13,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 55,
+    "carry": 29,
+    "close": 8,
+    "lift": 12
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 51,
+    "carry": 30,
+    "close": 10,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 32,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 59,
+    "carry": 12,
+    "close": 48,
+    "lower": 2,
+    "reopen": 99
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 115,
+   "labels": {
+    "approach": 58,
+    "carry": 30,
+    "close": 7,
+    "lift": 10,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 60,
+    "carry": 27,
+    "close": 7,
+    "lift": 11,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 35,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 156,
+    "carry": 35,
+    "close": 16,
+    "lift": 11,
+    "release": 2
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 110,
+   "labels": {
+    "approach": 50,
+    "carry": 34,
+    "close": 9,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 60,
+    "carry": 37,
+    "close": 11,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 49,
+    "carry": 37,
+    "close": 12,
+    "descend": 4,
+    "lift": 13,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 52,
+    "carry": 32,
+    "close": 24,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 48,
+    "carry": 34,
+    "close": 11,
+    "descend": 8,
+    "lift": 12,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 52,
+    "carry": 22,
+    "close": 13,
+    "descend": 1,
+    "lift": 13,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 47,
+    "carry": 28,
+    "close": 9,
+    "descend": 10,
+    "lift": 14
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 112,
+   "labels": {
+    "approach": 56,
+    "carry": 30,
+    "close": 8,
+    "lift": 13,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 106,
+   "labels": {
+    "approach": 55,
+    "carry": 18,
+    "close": 7,
+    "lift": 13,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 61,
+    "carry": 18,
+    "close": 7,
+    "lift": 10,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 57,
+    "carry": 19,
+    "close": 7,
+    "lift": 12,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 109,
+   "labels": {
+    "approach": 59,
+    "carry": 21,
+    "close": 8,
+    "lift": 11,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 64,
+    "carry": 29,
+    "close": 8,
+    "lift": 12,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 122,
+   "labels": {
+    "approach": 47,
+    "carry": 36,
+    "close": 14,
+    "descend": 8,
+    "lift": 12,
+    "lower": 5
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 38,
+    "carry": 13,
+    "close": 8,
+    "descend": 4,
+    "lift": 16,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 93,
+   "labels": {
+    "approach": 39,
+    "carry": 14,
+    "close": 9,
+    "descend": 3,
+    "lift": 9,
+    "lower": 19
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 51,
+    "carry": 23,
+    "close": 7,
+    "lift": 12,
+    "lower": 14,
+    "release": 1
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 42,
+    "carry": 10,
+    "close": 11,
+    "descend": 1,
+    "lift": 11,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 81,
+   "labels": {
+    "approach": 39,
+    "carry": 12,
+    "close": 12,
+    "descend": 2,
+    "lift": 11,
+    "lower": 4,
+    "release": 1
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 49,
+    "carry": 22,
+    "close": 7,
+    "lift": 13,
+    "lower": 9,
+    "release": 8
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 80,
+   "labels": {
+    "approach": 36,
+    "carry": 17,
+    "close": 10,
+    "descend": 4,
+    "lift": 11,
+    "lower": 1,
+    "release": 1
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 62,
+    "carry": 18,
+    "close": 9,
+    "lift": 11,
+    "lower": 18
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 47,
+    "carry": 14,
+    "close": 9,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 80,
+   "labels": {
+    "approach": 34,
+    "carry": 11,
+    "close": 10,
+    "descend": 7,
+    "lift": 11,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 79,
+   "labels": {
+    "approach": 38,
+    "carry": 10,
+    "close": 9,
+    "lift": 12,
+    "lower": 9,
+    "release": 1
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 33,
+    "carry": 9,
+    "close": 11,
+    "descend": 9,
+    "lift": 14,
+    "lower": 11,
+    "release": 1
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 46,
+    "carry": 5,
+    "close": 9,
+    "lift": 15,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 93,
+   "labels": {
+    "approach": 54,
+    "carry": 9,
+    "close": 7,
+    "lift": 11,
+    "lower": 10,
+    "release": 2
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 43,
+    "carry": 17,
+    "close": 11,
+    "descend": 2,
+    "lift": 12,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 45,
+    "carry": 14,
+    "close": 13,
+    "lift": 12,
+    "lower": 7,
+    "release": 4
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 108,
+   "labels": {
+    "approach": 59,
+    "carry": 25,
+    "close": 7,
+    "lift": 9,
+    "lower": 6,
+    "release": 2
+   }
+  },
+  {
+   "demo": 22,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 47,
+    "close": 7,
+    "lift": 4,
+    "reopen": 162
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 178,
+   "labels": {
+    "approach": 36,
+    "carry": 107,
+    "close": 11,
+    "descend": 11,
+    "lift": 12,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 49,
+    "carry": 20,
+    "close": 10,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 46,
+    "carry": 14,
+    "close": 7,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 99,
+   "labels": {
+    "approach": 40,
+    "carry": 15,
+    "close": 9,
+    "descend": 3,
+    "lift": 13,
+    "lower": 16,
+    "release": 3
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 36,
+    "carry": 22,
+    "close": 9,
+    "descend": 7,
+    "lift": 11,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 86,
+   "labels": {
+    "approach": 43,
+    "carry": 14,
+    "close": 6,
+    "lift": 12,
+    "lower": 10,
+    "release": 1
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 106,
+   "labels": {
+    "approach": 63,
+    "carry": 8,
+    "close": 7,
+    "lift": 10,
+    "lower": 17,
+    "release": 1
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 90,
+   "labels": {
+    "approach": 43,
+    "carry": 16,
+    "close": 9,
+    "lift": 9,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 31,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 56,
+    "close": 5,
+    "lift": 3,
+    "reopen": 156
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 80,
+   "labels": {
+    "approach": 39,
+    "carry": 11,
+    "close": 7,
+    "descend": 6,
+    "lift": 14,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 33,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 100,
+    "close": 13,
+    "descend": 10,
+    "lift": 4,
+    "reopen": 93
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 37,
+    "carry": 12,
+    "close": 10,
+    "descend": 3,
+    "lift": 12,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 35,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 58,
+    "close": 10,
+    "lift": 4,
+    "reopen": 148
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 44,
+    "carry": 22,
+    "close": 9,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 74,
+   "labels": {
+    "approach": 41,
+    "carry": 12,
+    "close": 6,
+    "lift": 10,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 93,
+   "labels": {
+    "approach": 39,
+    "carry": 10,
+    "close": 9,
+    "lift": 12,
+    "lower": 20,
+    "release": 3
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 86,
+   "labels": {
+    "approach": 40,
+    "carry": 15,
+    "close": 12,
+    "descend": 2,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 43,
+    "carry": 13,
+    "close": 13,
+    "lift": 10,
+    "lower": 18,
+    "release": 1
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 45,
+    "carry": 14,
+    "close": 13,
+    "descend": 1,
+    "lift": 11,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 79,
+   "labels": {
+    "approach": 40,
+    "close": 35,
+    "descend": 4
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 49,
+    "carry": 12,
+    "close": 8,
+    "lift": 13,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 42,
+    "carry": 22,
+    "close": 11,
+    "lift": 10,
+    "lower": 2,
+    "release": 1
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 101,
+   "labels": {
+    "approach": 51,
+    "carry": 27,
+    "close": 23
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 90,
+   "labels": {
+    "approach": 42,
+    "carry": 21,
+    "close": 8,
+    "descend": 6,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 82,
+   "labels": {
+    "approach": 43,
+    "carry": 11,
+    "close": 7,
+    "lift": 14,
+    "lower": 5,
+    "release": 2
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 46,
+    "carry": 29,
+    "close": 18,
+    "lift": 12,
+    "release": 6
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 45,
+    "carry": 8,
+    "close": 8,
+    "lift": 12,
+    "lower": 11
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 97,
+   "labels": {
+    "approach": 38,
+    "carry": 37,
+    "close": 7,
+    "lift": 15
+   }
+  },
+  {
+   "demo": 6,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 130,
+    "carry": 39,
+    "close": 34,
+    "descend": 2,
+    "lift": 12,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 7,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 99,
+    "carry": 86,
+    "close": 18,
+    "lift": 17
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 96,
+   "labels": {
+    "approach": 43,
+    "carry": 29,
+    "close": 6,
+    "lift": 14,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 30,
+    "carry": 20,
+    "close": 11,
+    "lift": 16,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 10,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 39,
+    "close": 14,
+    "lift": 9,
+    "reopen": 158
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 31,
+    "carry": 18,
+    "close": 8,
+    "lift": 12,
+    "lower": 13,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 12,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 95,
+    "carry": 21,
+    "close": 41,
+    "descend": 3,
+    "lift": 8,
+    "lower": 52
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 39,
+    "carry": 22,
+    "close": 10,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 122,
+   "labels": {
+    "approach": 34,
+    "carry": 59,
+    "close": 12,
+    "lift": 17
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 89,
+   "labels": {
+    "approach": 31,
+    "carry": 20,
+    "close": 10,
+    "lift": 15,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 16,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 126,
+    "carry": 49,
+    "close": 34,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 17,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 61,
+    "reopen": 159
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 98,
+   "labels": {
+    "approach": 32,
+    "carry": 31,
+    "close": 23,
+    "lift": 8,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 96,
+   "labels": {
+    "approach": 40,
+    "carry": 20,
+    "close": 8,
+    "lift": 13,
+    "lower": 14,
+    "release": 1
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 79,
+   "labels": {
+    "approach": 30,
+    "carry": 25,
+    "close": 7,
+    "lift": 12,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 21,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 152,
+    "carry": 22,
+    "close": 14,
+    "lift": 15,
+    "lower": 13,
+    "reopen": 4
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 32,
+    "carry": 24,
+    "close": 11,
+    "lift": 15,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 90,
+   "labels": {
+    "approach": 31,
+    "carry": 35,
+    "close": 8,
+    "lift": 16
+   }
+  },
+  {
+   "demo": 24,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 139,
+    "carry": 32,
+    "close": 18,
+    "descend": 3,
+    "lift": 16,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 86,
+   "labels": {
+    "approach": 31,
+    "carry": 15,
+    "close": 9,
+    "descend": 2,
+    "lift": 16,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 100,
+   "labels": {
+    "approach": 33,
+    "carry": 25,
+    "close": 8,
+    "descend": 2,
+    "lift": 23,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 94,
+   "labels": {
+    "approach": 36,
+    "carry": 22,
+    "close": 35,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 28,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 107,
+    "carry": 49,
+    "close": 14,
+    "descend": 2,
+    "lift": 15,
+    "lower": 11,
+    "reopen": 22
+   }
+  },
+  {
+   "demo": 29,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 68,
+    "close": 8,
+    "lift": 5,
+    "reopen": 139
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 32,
+    "carry": 20,
+    "close": 29,
+    "lower": 12,
+    "release": 2
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 39,
+    "close": 63
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 35,
+    "carry": 18,
+    "close": 8,
+    "descend": 2,
+    "lift": 15,
+    "lower": 9
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 42,
+    "carry": 30,
+    "close": 14,
+    "lift": 14,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 30,
+    "carry": 26,
+    "close": 6,
+    "lift": 15,
+    "lower": 4,
+    "reopen": 2
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 83,
+   "labels": {
+    "approach": 34,
+    "carry": 16,
+    "close": 7,
+    "lift": 12,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 95,
+   "labels": {
+    "approach": 35,
+    "carry": 16,
+    "close": 21,
+    "lift": 8,
+    "lower": 15
+   }
+  },
+  {
+   "demo": 37,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 99,
+    "carry": 61,
+    "close": 20,
+    "lift": 14,
+    "reopen": 26
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 87,
+   "labels": {
+    "approach": 28,
+    "carry": 34,
+    "close": 9,
+    "lift": 14,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 35,
+    "carry": 29,
+    "close": 7,
+    "lift": 14
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 102,
+   "labels": {
+    "approach": 32,
+    "carry": 33,
+    "close": 8,
+    "descend": 3,
+    "lift": 11,
+    "lower": 15
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 85,
+   "labels": {
+    "approach": 36,
+    "carry": 15,
+    "close": 7,
+    "lift": 17,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 88,
+   "labels": {
+    "approach": 35,
+    "carry": 18,
+    "close": 16,
+    "lift": 8,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 43,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 49,
+    "close": 12,
+    "lift": 8,
+    "reopen": 151
+   }
+  },
+  {
+   "demo": 44,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 85,
+    "close": 16,
+    "lift": 9,
+    "reopen": 110
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 91,
+   "labels": {
+    "approach": 38,
+    "carry": 22,
+    "close": 7,
+    "lift": 19,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 46,
+   "success": true,
+   "mode": "none",
+   "steps": 92,
+   "labels": {
+    "approach": 41,
+    "carry": 4,
+    "close": 37,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 47,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 74,
+    "carry": 88,
+    "close": 57,
+    "descend": 1
+   }
+  },
+  {
+   "demo": 48,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 43,
+    "reopen": 177
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 84,
+   "labels": {
+    "approach": 33,
+    "carry": 18,
+    "close": 8,
+    "lift": 14,
+    "lower": 11
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 132,
+   "labels": {
+    "approach": 31,
+    "carry": 55,
+    "close": 42,
+    "descend": 1,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 6,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 35,
+    "carry": 42,
+    "close": 25,
+    "lift": 9,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 32,
+    "carry": 55,
+    "close": 14,
+    "lift": 15
+   }
+  },
+  {
+   "demo": 8,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 33,
+    "carry": 46,
+    "close": 29,
+    "lift": 7,
+    "lower": 8
+   }
+  },
+  {
+   "demo": 9,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 24,
+    "carry": 49,
+    "close": 19,
+    "lift": 17,
+    "lower": 8,
+    "release": 2
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 134,
+   "labels": {
+    "approach": 29,
+    "carry": 39,
+    "close": 31,
+    "lift": 10,
+    "lower": 19,
+    "release": 6
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 31,
+    "close": 94,
+    "descend": 2
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 128,
+   "labels": {
+    "approach": 37,
+    "carry": 59,
+    "close": 14,
+    "lift": 15,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 34,
+    "carry": 48,
+    "close": 36,
+    "descend": 2,
+    "lower": 4,
+    "release": 1
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 40,
+    "carry": 35,
+    "close": 27,
+    "lift": 12,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 15,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 46,
+    "carry": 58,
+    "close": 24,
+    "lift": 7,
+    "lower": 2,
+    "release": 1
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 117,
+   "labels": {
+    "approach": 32,
+    "carry": 47,
+    "close": 12,
+    "lift": 12,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 132,
+   "labels": {
+    "approach": 30,
+    "carry": 52,
+    "close": 11,
+    "lift": 36,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 29,
+    "carry": 37,
+    "close": 29,
+    "lift": 12,
+    "lower": 17
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 131,
+   "labels": {
+    "approach": 41,
+    "carry": 39,
+    "close": 25,
+    "lift": 10,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 20,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 33,
+    "carry": 35,
+    "close": 12,
+    "lift": 13,
+    "lower": 12
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 114,
+   "labels": {
+    "approach": 31,
+    "carry": 52,
+    "close": 15,
+    "lift": 16
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 30,
+    "carry": 41,
+    "close": 31,
+    "lift": 4,
+    "lower": 17
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 121,
+   "labels": {
+    "approach": 32,
+    "carry": 41,
+    "close": 19,
+    "lift": 15,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 163,
+   "labels": {
+    "approach": 51,
+    "carry": 78,
+    "close": 18,
+    "lift": 16
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 32,
+    "carry": 56,
+    "close": 32,
+    "lift": 4,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 145,
+   "labels": {
+    "approach": 43,
+    "carry": 37,
+    "close": 37,
+    "lift": 7,
+    "lower": 20,
+    "release": 1
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 112,
+   "labels": {
+    "approach": 31,
+    "carry": 36,
+    "close": 34,
+    "descend": 1,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 116,
+   "labels": {
+    "approach": 33,
+    "carry": 40,
+    "close": 33,
+    "descend": 1,
+    "lift": 2,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 40,
+    "carry": 64,
+    "close": 22,
+    "descend": 2,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 132,
+   "labels": {
+    "approach": 31,
+    "carry": 27,
+    "close": 60,
+    "descend": 1,
+    "lower": 13
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 36,
+    "carry": 35,
+    "close": 34,
+    "descend": 3,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 32,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 42,
+    "carry": 38,
+    "close": 13,
+    "lift": 16,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 33,
+   "success": true,
+   "mode": "none",
+   "steps": 121,
+   "labels": {
+    "approach": 26,
+    "carry": 13,
+    "close": 58,
+    "descend": 1,
+    "lower": 22,
+    "release": 1
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 129,
+   "labels": {
+    "approach": 30,
+    "carry": 67,
+    "close": 19,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 35,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 72,
+    "carry": 3,
+    "close": 33,
+    "lift": 11,
+    "reopen": 101
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 129,
+   "labels": {
+    "approach": 33,
+    "carry": 39,
+    "close": 26,
+    "descend": 1,
+    "lift": 14,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 37,
+   "success": true,
+   "mode": "none",
+   "steps": 106,
+   "labels": {
+    "approach": 27,
+    "carry": 43,
+    "close": 12,
+    "lift": 14,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 29,
+    "carry": 37,
+    "close": 16,
+    "lift": 13,
+    "lower": 22,
+    "release": 2
+   }
+  },
+  {
+   "demo": 39,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 49,
+    "carry": 45,
+    "close": 41,
+    "reopen": 85
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 30,
+    "carry": 38,
+    "close": 31,
+    "lift": 14,
+    "lower": 27
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 113,
+   "labels": {
+    "approach": 28,
+    "carry": 47,
+    "close": 32,
+    "lift": 6
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 32,
+    "carry": 40,
+    "close": 36,
+    "lift": 8,
+    "lower": 14
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 121,
+   "labels": {
+    "approach": 25,
+    "carry": 58,
+    "close": 15,
+    "lift": 17,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 105,
+   "labels": {
+    "approach": 27,
+    "carry": 49,
+    "close": 7,
+    "lift": 17,
+    "lower": 5
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 38,
+    "carry": 43,
+    "close": 28,
+    "lift": 11,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 46,
+   "success": false,
+   "mode": "dropped",
+   "steps": 220,
+   "labels": {
+    "approach": 85,
+    "carry": 1,
+    "close": 82,
+    "descend": 2,
+    "reopen": 50
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 141,
+   "labels": {
+    "approach": 26,
+    "carry": 30,
+    "close": 64,
+    "descend": 2,
+    "lower": 18,
+    "release": 1
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 117,
+   "labels": {
+    "approach": 35,
+    "carry": 25,
+    "close": 41,
+    "lower": 16
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 27,
+    "carry": 50,
+    "close": 28,
+    "lift": 1,
+    "lower": 5
+   }
+  }
+ ],
+ "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": [
+  {
+   "demo": 5,
+   "success": true,
+   "mode": "none",
+   "steps": 140,
+   "labels": {
+    "approach": 50,
+    "carry": 66,
+    "close": 11,
+    "descend": 2,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 6,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 99,
+    "reopen": 121
+   }
+  },
+  {
+   "demo": 7,
+   "success": true,
+   "mode": "none",
+   "steps": 128,
+   "labels": {
+    "approach": 51,
+    "carry": 51,
+    "close": 7,
+    "descend": 3,
+    "lift": 11,
+    "lower": 4,
+    "release": 1
+   }
+  },
+  {
+   "demo": 8,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 110,
+    "carry": 30,
+    "close": 66,
+    "release": 13,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 9,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 47,
+    "reopen": 173
+   }
+  },
+  {
+   "demo": 10,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 48,
+    "carry": 62,
+    "close": 10,
+    "lift": 12,
+    "release": 6
+   }
+  },
+  {
+   "demo": 11,
+   "success": true,
+   "mode": "none",
+   "steps": 104,
+   "labels": {
+    "approach": 42,
+    "carry": 40,
+    "close": 7,
+    "lift": 9,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 12,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 44,
+    "carry": 49,
+    "close": 9,
+    "lift": 10,
+    "lower": 9,
+    "release": 2
+   }
+  },
+  {
+   "demo": 13,
+   "success": true,
+   "mode": "none",
+   "steps": 128,
+   "labels": {
+    "approach": 53,
+    "carry": 45,
+    "close": 7,
+    "lift": 10,
+    "lower": 7,
+    "release": 6
+   }
+  },
+  {
+   "demo": 14,
+   "success": true,
+   "mode": "none",
+   "steps": 110,
+   "labels": {
+    "approach": 41,
+    "carry": 44,
+    "close": 9,
+    "descend": 4,
+    "lift": 10,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 15,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 129,
+    "carry": 65,
+    "close": 13,
+    "lift": 12,
+    "reopen": 1
+   }
+  },
+  {
+   "demo": 16,
+   "success": true,
+   "mode": "none",
+   "steps": 122,
+   "labels": {
+    "approach": 49,
+    "carry": 53,
+    "close": 7,
+    "lift": 13
+   }
+  },
+  {
+   "demo": 17,
+   "success": true,
+   "mode": "none",
+   "steps": 129,
+   "labels": {
+    "approach": 47,
+    "close": 82
+   }
+  },
+  {
+   "demo": 18,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 56,
+    "carry": 40,
+    "close": 6,
+    "lift": 10,
+    "lower": 10,
+    "release": 1
+   }
+  },
+  {
+   "demo": 19,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 47,
+    "carry": 52,
+    "close": 6,
+    "lift": 12,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 20,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 120,
+    "reopen": 100
+   }
+  },
+  {
+   "demo": 21,
+   "success": true,
+   "mode": "none",
+   "steps": 128,
+   "labels": {
+    "approach": 58,
+    "carry": 48,
+    "close": 8,
+    "descend": 2,
+    "lift": 10,
+    "lower": 1,
+    "release": 1
+   }
+  },
+  {
+   "demo": 22,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 41,
+    "carry": 55,
+    "close": 6,
+    "descend": 3,
+    "lift": 10,
+    "lower": 4
+   }
+  },
+  {
+   "demo": 23,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 54,
+    "carry": 48,
+    "close": 7,
+    "lift": 14,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 24,
+   "success": true,
+   "mode": "none",
+   "steps": 136,
+   "labels": {
+    "approach": 54,
+    "carry": 50,
+    "close": 14,
+    "lift": 11,
+    "lower": 7
+   }
+  },
+  {
+   "demo": 25,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 46,
+    "carry": 59,
+    "close": 8,
+    "descend": 1,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 26,
+   "success": true,
+   "mode": "none",
+   "steps": 119,
+   "labels": {
+    "approach": 46,
+    "carry": 43,
+    "close": 10,
+    "lift": 10,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 27,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 47,
+    "carry": 48,
+    "close": 9,
+    "lift": 9,
+    "lower": 3,
+    "release": 9
+   }
+  },
+  {
+   "demo": 28,
+   "success": true,
+   "mode": "none",
+   "steps": 118,
+   "labels": {
+    "approach": 45,
+    "carry": 42,
+    "close": 9,
+    "lift": 12,
+    "lower": 10
+   }
+  },
+  {
+   "demo": 29,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 54,
+    "carry": 50,
+    "close": 7,
+    "lift": 10,
+    "lower": 3
+   }
+  },
+  {
+   "demo": 30,
+   "success": true,
+   "mode": "none",
+   "steps": 122,
+   "labels": {
+    "approach": 47,
+    "carry": 45,
+    "close": 21,
+    "lower": 8,
+    "release": 1
+   }
+  },
+  {
+   "demo": 31,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 46,
+    "carry": 54,
+    "close": 7,
+    "lift": 10,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 32,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 48,
+    "close": 7,
+    "descend": 8,
+    "lift": 1,
+    "reopen": 156
+   }
+  },
+  {
+   "demo": 33,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 122,
+    "close": 7,
+    "lift": 2,
+    "reopen": 89
+   }
+  },
+  {
+   "demo": 34,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 47,
+    "carry": 46,
+    "close": 7,
+    "lift": 11,
+    "lower": 11,
+    "release": 1
+   }
+  },
+  {
+   "demo": 35,
+   "success": true,
+   "mode": "none",
+   "steps": 111,
+   "labels": {
+    "approach": 40,
+    "carry": 47,
+    "close": 7,
+    "lift": 11,
+    "lower": 6
+   }
+  },
+  {
+   "demo": 36,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 50,
+    "carry": 41,
+    "close": 10,
+    "descend": 1,
+    "lift": 11,
+    "lower": 13,
+    "release": 1
+   }
+  },
+  {
+   "demo": 37,
+   "success": false,
+   "mode": "no_grasp",
+   "steps": 220,
+   "labels": {
+    "approach": 86,
+    "reopen": 134
+   }
+  },
+  {
+   "demo": 38,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 46,
+    "carry": 55,
+    "close": 6,
+    "lift": 11,
+    "lower": 4,
+    "release": 1
+   }
+  },
+  {
+   "demo": 39,
+   "success": true,
+   "mode": "none",
+   "steps": 127,
+   "labels": {
+    "approach": 55,
+    "carry": 52,
+    "close": 6,
+    "lift": 12,
+    "lower": 2
+   }
+  },
+  {
+   "demo": 40,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 50,
+    "carry": 47,
+    "close": 8,
+    "lift": 9,
+    "lower": 11
+   }
+  },
+  {
+   "demo": 41,
+   "success": true,
+   "mode": "none",
+   "steps": 138,
+   "labels": {
+    "approach": 48,
+    "carry": 51,
+    "close": 14,
+    "lift": 12,
+    "lower": 8,
+    "release": 5
+   }
+  },
+  {
+   "demo": 42,
+   "success": true,
+   "mode": "none",
+   "steps": 121,
+   "labels": {
+    "approach": 45,
+    "carry": 55,
+    "close": 12,
+    "lift": 9
+   }
+  },
+  {
+   "demo": 43,
+   "success": true,
+   "mode": "none",
+   "steps": 125,
+   "labels": {
+    "approach": 47,
+    "carry": 61,
+    "close": 7,
+    "lift": 10
+   }
+  },
+  {
+   "demo": 44,
+   "success": true,
+   "mode": "none",
+   "steps": 141,
+   "labels": {
+    "approach": 46,
+    "carry": 69,
+    "close": 8,
+    "lift": 10,
+    "release": 8
+   }
+  },
+  {
+   "demo": 45,
+   "success": true,
+   "mode": "none",
+   "steps": 123,
+   "labels": {
+    "approach": 53,
+    "carry": 45,
+    "close": 24,
+    "lower": 1
+   }
+  },
+  {
+   "demo": 46,
+   "success": false,
+   "mode": "missed_plate",
+   "steps": 220,
+   "labels": {
+    "approach": 134,
+    "carry": 61,
+    "close": 14,
+    "lift": 11
+   }
+  },
+  {
+   "demo": 47,
+   "success": true,
+   "mode": "none",
+   "steps": 137,
+   "labels": {
+    "approach": 57,
+    "carry": 39,
+    "close": 10,
+    "lift": 10,
+    "lower": 15,
+    "release": 6
+   }
+  },
+  {
+   "demo": 48,
+   "success": true,
+   "mode": "none",
+   "steps": 124,
+   "labels": {
+    "approach": 47,
+    "carry": 44,
+    "close": 8,
+    "lift": 10,
+    "lower": 15
+   }
+  },
+  {
+   "demo": 49,
+   "success": true,
+   "mode": "none",
+   "steps": 130,
+   "labels": {
+    "approach": 47,
+    "carry": 55,
+    "close": 10,
+    "lift": 8,
+    "release": 10
+   }
+  }
+ ]
+}
