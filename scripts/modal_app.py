@@ -37,7 +37,7 @@ if modal.is_local():
             check=True,
             stdout=f,
         )
-image = (
+base = (
     modal.Image.debian_slim(python_version='3.14')
     .apt_install(
         'libegl1', 'libgl1', 'libglvnd0', 'ffmpeg', 'gcc'
@@ -51,10 +51,23 @@ image = (
             'HF_HUB_OFFLINE': '1',
         }
     )
-    .add_local_dir('dream_robot', f'{R}/dream_robot', ignore=['**/__pycache__'])
-    .add_local_dir('experiments/libero/scripts', f'{R}/experiments/libero/scripts', ignore=['**/__pycache__'])
-    .add_local_file('scratch/modal_synced_from.json', f'{R}/synced_from.json')
 )
+
+
+def with_code(img):  # the code goes in last: an edit needs no rebuild
+    return (
+        img.add_local_dir('dream_robot', f'{R}/dream_robot', ignore=['**/__pycache__'])
+        .add_local_dir('experiments/libero/scripts', f'{R}/experiments/libero/scripts', ignore=['**/__pycache__'])
+        .add_local_file('scratch/modal_synced_from.json', f'{R}/synced_from.json')
+    )
+
+
+image = with_code(base)
+# LIBERO Verne training (2026-11-21): numpy 2.4.6 on top. The lock's numpy 2.2.6 (held by lerobot 0.5.1's <2.3) on
+# Modal's shared-library Python 3.14 'elides temporaries' into live locals: libero.load()'s
+# np.maximum(last - first, 1) wrote last - first INTO last -> wrong chunk targets, a_std ~3x, 0/100. Local uv Python is
+# static, where numpy never elides. numpy >= 2.3 doesn't elide on 3.14. LIBERO jobs don't import lerobot.
+libero_train_image = with_code(base.uv_pip_install('numpy==2.4.6'))
 # the first free one, in order (L40S ran out once, 2026-11-19); all are plenty for a 4.5M-param Verne
 GPUS = ['L40S', 'A100-40GB', 'A10', 'L4']
 # fast cards only, no slow fallback (2026-11-19: the A100 fallback ran ~3x slower than wanted)
@@ -163,7 +176,7 @@ def job(
         runs.commit()  # whatever finished, even if a later part failed
 
 
-@app.function(gpu=FAST_GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600)
+@app.function(image=libero_train_image, gpu=FAST_GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600)
 def libero_vae(name: str = 'vae', steps: int = 10000):
     # experiments/libero/scripts/train_vae.py into the LIBERO runs Volume at <name>/ (weights.pt, log.json,
     # recon.png, ckpt/); pull: modal volume get --force dream-robot-libero-runs /<name> experiments/libero/runs/
@@ -199,7 +212,34 @@ def pretrain(step: str, seed: int = 0):
         runs.commit()
 
 
-@app.function(gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=32768)  # small steps: an L40S is as fast (2026-11-20)
+@app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=900, memory=32768)
+def libero_stats_check(suite: str = 'libero_spatial', limit: int = 400):
+    # experiments/libero/scripts/stats_fingerprint.py here, to diff against the same script run locally
+    # (2026-11-21: Modal stage 2's action stats came out ~3x the local ones from byte-identical npz)
+    import os
+    import sys
+
+    sys.path.insert(0, R)
+    sys.path.insert(0, f'{R}/experiments/libero/scripts')
+    os.chdir(R)
+    os.environ['VERNE_LIBERO_SUITE'] = suite
+    import stats_fingerprint
+
+    os.environ['VERNE_FRAMES_ON_CPU'] = '1'
+    stats_fingerprint.main(limit or None)
+
+
+@app.function(image=libero_train_image, timeout=300)
+def searchsorted_check():
+    import sys
+
+    sys.path.insert(0, f'{R}/experiments/libero/scripts')
+    import searchsorted_check
+
+    searchsorted_check.main()
+
+
+@app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=32768)  # small steps: an L40S is as fast (2026-11-20)
 def libero_position(name: str = 'position_spread', steps: int = 5000, seed: int = 0, readout: str = 'spread', suite: str = 'libero_90'):
     # LIBERO stage 1 (verne/libero.py: a name -> that object's centre per camera, spread, pixels) into the LIBERO
     # runs Volume at <name>/seed<k>/ (log.json, weights.pt, ckpt/, position.png). Training only: H100 is fine
@@ -218,7 +258,7 @@ def libero_position(name: str = 'position_spread', steps: int = 5000, seed: int 
         libero_runs.commit()
 
 
-@app.function(gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=32768)  # small steps: an L40S is as fast (2026-11-20)
+@app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=32768)  # small steps: an L40S is as fast (2026-11-20)
 def libero_skills(name: str = 'skills_spread', init: str = 'position_spread/seed0', steps: int = 20000, seed: int = 0,
                   readout: str = 'spread', suite: str = 'libero_90'):
     # LIBERO stage 2 (verne/libero.py: skill words + option-B actions, position loss on) from a stage-1 run on the

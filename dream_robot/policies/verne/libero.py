@@ -63,6 +63,14 @@ elif SUITE in ('libero_spatial', 'libero_spatial_noisy', 'libero_spatial_dagger'
     NAMES = ('plate', 'bowl')
     TARGETS = ('plate',)
     POINTED = ('bowl', 'other_bowl')
+elif SUITE == 'libero_spatial_human_expert_noisy':
+    # Arm C baseline (2026-11-21): both teachers, no source word: human clean + noisy replays + the expert's noisy
+    # demos (7000+); held out = human 0-4 and expert clean 6000-6004
+    FOLDERS = (REPO / 'data/libero/npz/libero_spatial', REPO / 'data/libero/npz/libero_spatial_noisy',
+               REPO / 'data/libero/npz/libero_spatial_expert_demos')
+    NAMES = ('plate', 'bowl')
+    TARGETS = ('plate',)
+    POINTED = ('bowl', 'other_bowl')
 elif SUITE == 'libero_spatial_expert_noisy':
     # Arm B (2026-11-21): the scripted expert's own demos from fresh random scenes (scripts/expert_demos.py), trained
     # on the NOISY ones only (DART pushes, clean labels; episodes 7000+); held out = its clean ones 6000-6004 (other
@@ -84,14 +92,17 @@ VAL_EPISODES = 5  # of each task's 50 demos: episodes 0-4 held out (as the LIBER
 
 
 def is_val(ep: np.ndarray) -> np.ndarray:  # held-out rows (measured, never trained)
+    expert = (ep >= 6000) & (ep < 6000 + VAL_EPISODES)
     if SUITE == 'libero_spatial_expert_noisy':
-        return (ep >= 6000) & (ep < 6000 + VAL_EPISODES)
+        return expert
+    if SUITE == 'libero_spatial_human_expert_noisy':
+        return expert | (ep < VAL_EPISODES)
     return ep < VAL_EPISODES
 
 
 def kept(ep: np.ndarray) -> np.ndarray:  # rows this suite loads at all (decided before sizing the frames)
-    if SUITE == 'libero_spatial_expert_noisy':
-        return (ep >= 7000) | is_val(ep)
+    if SUITE in ('libero_spatial_expert_noisy', 'libero_spatial_human_expert_noisy'):  # expert clean: val only
+        return (ep < 6000) | (ep >= 7000) | is_val(ep)
     return np.ones(len(ep), bool)
 
 

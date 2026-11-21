@@ -272,3 +272,14 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   Step 18000 snapshot official 100: **93/100** (final 92): no_grasp 5, dropped 2; per task within +-2 of final.
   Re-filming the final's 8 failures (scripts/film_failures.py, same seeds): 3 of 8 succeed on replay -> episodes are
   not bit-reproducible; failures are borderline, not systematic.
+- Arm C baseline (runs/spatial_skills_human_expert_noisy_local; suite libero_spatial_human_expert_noisy, no source
+  word): human clean + noisy replays + expert noisy. In-run /20: 4 2 4 5 6 8 13 10 18, final 16. Official 100:
+  **84/100** (79 human + noisy, 92 expert only). Drawer stays 5 (expert alone 10), next_to_plate 9, on_ramekin 9.
+  Mixing helps human (+5) but costs vs expert alone (-8): the teachers conflict. Next: + source word.
+- **Modal LIBERO bug FOUND + fixed** (stats_fingerprint.py, searchsorted_check.py; modal_app libero_stats_check):
+  load()'s `progress = ... np.maximum(last - first, 1)` wrote last - first INTO `last` on Modal. numpy 2.2.6 (held by
+  lerobot 0.5.1's <2.3) 'elides temporaries' by refcount; on Python 3.14 a local can look like a temporary. Local uv
+  Python is static (no libpython.so) -> numpy never elides; Modal's is shared -> it does (pinning 3.14.5 didn't help).
+  Fix: libero_train_image = numpy 2.4.6 for the LIBERO functions only. Full-data fingerprint now matches local
+  (last, targets, a_std; only reduction-order bits differ). Modal LIBERO stage 2 trustworthy again. The noisy-replay
+  and expert-demos folders still need uploading to the data Volume.
