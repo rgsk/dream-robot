@@ -31,3 +31,19 @@ it, the first cheap step. Not started unless marked.
 - **First step (eval only):** step 22 spread model, reset with one cube already in a box, prompt the other
   cube's clause. If it fails, mid-task starts in the demos come first; if it works, go to (b).
 - Later: the clause list comes from an LLM in one go (same policy input), then the planner with retries.
+
+## Action format: raw per-step deltas vs aim poses (proposed 2026-11-23)
+
+- **What:** predict the dataset's own actions (OSC deltas, each from the live hand) instead of aim poses
+  relative to the chunk start. Same data, same model; rollout executes the deltas directly.
+- **Why:** every published baseline (DP, π0, GR00T) uses raw deltas. Says how much of our number is the action
+  format vs the point vs the data. Expect no gain: deltas run open loop inside a chunk (LIBERO replay: aim poses
+  37/40 vs recorded commands 36/40, path 2-10x closer).
+- **When:** after the RoboCasa baseline, with the other recipe ablations (no point, human vs MimicGen).
+
+## Clean actions vs velocity (proposed 2026-11-23)
+
+- **What:** the flow-matching head predicts the clean action chunk (x-prediction) instead of the velocity.
+- **Why:** x-prediction won big on pixel frames (dream mse 0.0038 vs v-pred 0.021); for actions (16 x 11
+  numbers) UWMxx already scored the same as velocity (32/40). Expect no gain; run only if cheap.
+- **When:** with the other ablations, if we decide to.
