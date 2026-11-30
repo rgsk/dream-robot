@@ -1,0 +1,21 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 20000,
+ "seed": 0,
+ "datasets": [
+  "/home/rahul/Documents/codes/ml/dream-robot/data/robocasa365/npz/PickPlaceCounterToCabinet_pretrain_human.npz"
+ ],
+ "masks": [
+  "/home/rahul/Documents/codes/ml/dream-robot/data/robocasa365/npz/PickPlaceCounterToCabinet_pretrain_human_masks.npz"
+ ],
+ "objects": [
+  "obj",
+  "distr_counter",
+  "distr_cab"
+ ],
+ "locations": [
+  "place"
+ ],
+ "limit": null,
+ "started": "2026-11-30 18:13:17"
+}

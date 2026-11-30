@@ -59,7 +59,11 @@ def rollout(env, runner, ep, seed: int, max_steps: int, film: list | None) -> tu
     RC.reset_to(env, xml, meta, states[0])
     first = render(env)
     centre, vis = labels(env, place)
-    runner.reset(first, centre, vis)
+    if getattr(runner, 'outline', False):  # the outline variant: obj's first-frame outline too
+        import masks_npz as MN
+        runner.reset(first, centre, vis, MN.masks(env, TN.item_bodies(env))[0])
+    else:
+        runner.reset(first, centre, vis)
     torch.manual_seed(seed)
     now = first
     for t in range(max_steps):
@@ -82,7 +86,12 @@ def score(run: Path, w: Path, seeds: int = 2, n_target: int = 10, max_steps: int
 
     from dream_robot.policies.verne import kitchen as K
 
-    runner = K.Runner(run, weights=w)
+    if json.loads((run / 'meta.json').read_text()).get('variant') == 'outline':
+        from dream_robot.policies.verne import kitchen_outline as O
+        runner = O.Runner(run, weights=w)
+        runner.outline = True
+    else:
+        runner = K.Runner(run, weights=w)
     out = run / 'films' / w.stem
     parts = []
     for name, ds, ids, n_seeds in (

@@ -40,3 +40,19 @@
 - Check (scratch_nov/robocasa/sim_vs_npz.py): the eval's images, joints, hand match the training row exactly; the
   first chunk is sensible (aims within 1-6 cm of the demo's). So no plumbing bug: it drifts off the demo path and
   can't recover. 107 human demos, each a new kitchen, are too few (as LIBERO human-only, before the expert demos).
+
+## Step 5 · stage 1: outlines (2026-11-30, kitchen_outline.stage1_job; runs/stage1_outline/seed0)
+- Idea: give / predict the object's SHAPE, not a point (does shape help grasping? stage 2 later, after expert demos).
+- Outlines from the sim's segmentation render (scripts/masks_npz.py): per row, object, camera a 32 x 32 grid of
+  4 px cells, visible surface only. Objects obj, distr_counter, distr_cab; place stays a point; cab dropped; no
+  random camera dropping (all first-frame marks given, as stage 2 will).
+- 20k steps, ~13 min (4060). Held-out IoU 0.33 (flat from 12k; train loss still falling = memorising, as points).
+  obj IoU L/R/W 0.22/0.24/0.39; distr_cab (still) 0.66/0.54; obj centre err 1.00/0.52/0.96 patches (point run
+  0.61/0.76/1.36). Wrist outlines of the held object good; small side-camera objects often missed or misplaced.
+- place point err 0.94/0.81 vs point run 0.21/0.23: much worse. Open: why (fewer place examples? no cab twin?).
+
+## Step 6 · stage 2 on the outline model (2026-11-30, kitchen_outline.stage2_job; runs/stage2_put_outline/seed0)
+- As step 4, but slot A = obj's first-frame outline, slot B = place point. 20k steps; eval scripts/eval_snapshots.py
+  (picks the outline Runner from meta.json 'variant').
+- Success (pretrain held-out 5 + target 5): 5k 0/10, 10k 0/10, 15k 0/10, final 1/10 (target 1/5). Point run: 1/10,
+  0, 0, 0. Same as points = both ~0 on 107 human demos; no read on shape until the expert demos.
