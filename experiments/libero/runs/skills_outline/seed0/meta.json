@@ -1,0 +1,26 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 20000,
+ "seed": 0,
+ "init": "experiments/libero/runs/position_outline/seed0",
+ "suite": "libero_90",
+ "position": 1.0,
+ "readout": "outline",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "stove_knob",
+  "stove",
+  "moka_pot",
+  "frying_pan",
+  "to_stove_knob",
+  "to_stove",
+  "to_moka_pot",
+  "to_frying_pan"
+ ],
+ "actions": "option B: aiming hand poses relative to the chunk start + grip + progress",
+ "snapshot_every": 2000,
+ "full_every": 5000,
+ "started": "2026-11-30 19:25:49"
+}

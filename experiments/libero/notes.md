@@ -306,3 +306,23 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   Stove **30/40** (alone 70/80 at 20 each): turn_on 10, moka 7, pan 6, turn_off 7.
 - Read: sharing one policy cost both sides at the same 20k steps. Per step Spatial now sees 23 rows (alone 32), stove 9
   (alone 32): each task gets fewer updates. One seed, 10 eps per stove skill.
+
+## Outline stage 1 on the stove skills (2026-11-30, libero_outline.py; runs/position_outline/seed0)
+- Question: does stage 1 drawing the named thing's OUTLINE (not its centre) give a better stage 2 (words only)?
+  Baseline = position_free + skills_free: 70/80.
+- Outlines from the demos' saved states, segmentation render (scripts/masks_npz.py -> data/libero/masks/): knob =
+  button, stove = burner, moka / pan = whole object (pan with handle). LIBERO's robosuite seg render overflows
+  under numpy 2: decoded in int32 in the script.
+- 5k steps, ~2 min (4060). Held-out IoU 0.83 (top/wrist: knob 0.73/0.69, stove 0.98/0.76, moka 0.88/0.80, pan
+  0.93/0.85); outline centre err 0.18 patches (point run 0.12, slightly different target). outline.png: shapes
+  incl. the pan handle drawn right in both cameras.
+- Stage 2 words only, outline loss on (runs/skills_outline/seed0, 20k local ~15 min): held-out action 0.23 (5k) ->
+  0.45 (18k), memorising like free points. Rollouts 20/skill: **10k 66/80** (point free 67): turn_on 20, moka 15,
+  pan 13, turn_off 18. **20k 74/80** (point free 70): turn_on 20, moka **19** (17), pan 17 (17), turn_off **18** (16).
+  One seed: +4 is within noise; not worse, maybe better. Outline head here is LOCAL (per patch, like 'spread'), not
+  free. Next: free outline readout (FREE_K bottleneck, 4.2M head) and/or seeds.
+- FREE outline readout (runs/position_outline_free + skills_outline_free, FREE_K 32 bottleneck, 4.2M head): stage 1
+  IoU 0.82, centre err 0.15 (local 0.18). Rollouts: **10k 62/80** (moka 7), **20k 67/80**: turn_on 20, moka 14,
+  pan 18, turn_off 15.
+- All at 20k, one seed each: point free 70, outline local 74, outline free 67. Spread 7 = noise level; outline is
+  no worse than points, no clear gain either; the pan (the shape case) 17/17/18. Real read needs seeds 1-2.

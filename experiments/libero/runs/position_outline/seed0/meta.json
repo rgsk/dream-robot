@@ -1,0 +1,22 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 5000,
+ "seed": 0,
+ "readout": "outline",
+ "suite": "libero_90",
+ "masks": "/home/rahul/Documents/codes/ml/dream-robot/data/libero/masks",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "stove_knob",
+  "stove",
+  "moka_pot",
+  "frying_pan",
+  "to_stove_knob",
+  "to_stove",
+  "to_moka_pot",
+  "to_frying_pan"
+ ],
+ "started": "2026-11-30 19:18:52"
+}

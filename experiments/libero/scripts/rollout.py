@@ -193,7 +193,8 @@ def main(run: Path, weights: str, episodes: int = 20, films: int = 2, target: st
 
     st = {k: v.cuda() for k, v in torch.load(run / 'stats.pt').items()}
     net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
-    net.load_state_dict(torch.load(run / weights))
+    # an outline-variant run (verne/libero_outline.py) also holds its stage-1 outline head: unused here
+    net.load_state_dict({k: v for k, v in torch.load(run / weights).items() if not k.startswith('outline_out.')})
     tag = Path(weights).stem + ('' if target == 'bowl' else f'_{target}')
     film_dir = REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{tag}'
     film_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,12 @@
+10k  KITCHEN_SCENE3_turn_on_the_stove: 20/20  (steps of successes: [98, 117, 92, 78, 82, 92, 90, 99, 85, 99, 91, 98, 84, 92, 88, 98, 96, 91, 112, 102])  failures {}
+10k  KITCHEN_SCENE3_put_the_moka_pot_on_the_stove: 7/20  (steps of successes: [150, 136, 147, 204, 159, 153, 134])  failures {'fail': 13}
+10k  KITCHEN_SCENE3_put_the_frying_pan_on_the_stove: 17/20  (steps of successes: [227, 186, 176, 190, 185, 204, 192, 189, 176, 206, 213, 198, 210, 221, 197, 266, 190])  failures {'fail': 3}
+10k  KITCHEN_SCENE8_turn_off_the_stove: 18/20  (steps of successes: [301, 154, 177, 181, 119, 173, 229, 151, 133, 383, 235, 393, 147, 125, 132, 159, 160, 126])  failures {'fail': 2}
+10k  total 62/80 = 77.5%   failures {'fail': 18}
+10k  films: /home/rahul/Documents/codes/ml/dream-robot/scratch_nov/libero/rollouts/skills_outline_free_seed0_weights_step10000
+20k  KITCHEN_SCENE3_turn_on_the_stove: 20/20  (steps of successes: [81, 96, 85, 70, 73, 79, 80, 93, 84, 78, 76, 87, 85, 83, 87, 85, 90, 78, 78, 92])  failures {}
+20k  KITCHEN_SCENE3_put_the_moka_pot_on_the_stove: 14/20  (steps of successes: [157, 139, 135, 137, 133, 143, 147, 159, 130, 159, 151, 158, 152, 175])  failures {'fail': 6}
+20k  KITCHEN_SCENE3_put_the_frying_pan_on_the_stove: 18/20  (steps of successes: [224, 167, 173, 305, 164, 198, 179, 160, 206, 178, 207, 187, 186, 188, 187, 171, 150, 200])  failures {'fail': 2}
+20k  KITCHEN_SCENE8_turn_off_the_stove: 15/20  (steps of successes: [170, 210, 208, 201, 156, 168, 220, 149, 147, 179, 143, 159, 138, 145, 124])  failures {'fail': 5}
+20k  total 67/80 = 83.8%   failures {'fail': 13}
+20k  films: /home/rahul/Documents/codes/ml/dream-robot/scratch_nov/libero/rollouts/skills_outline_free_seed0_weights
