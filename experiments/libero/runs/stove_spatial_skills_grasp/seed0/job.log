@@ -1,0 +1,32 @@
+200040 rows (14374 held out) from 34 files; grasp-labelled 81296 train
+batch rows per group [9, 12, 11] of [28075, 57044, 100547] rows
+step      0   action train 2.011  val 2.542   position 0.0589   pointing err 0.59 right 0.879   grasp 5.9 cm (mean guess 13.4), 14.2 steps  [drawer 7.0  bowl 5.8  moka 6.9  pan 4.7]
+step   1000   action train 0.322  val 0.356   position 0.1435   pointing err 0.29 right 0.962   grasp 3.1 cm (mean guess 13.4), 9.4 steps  [drawer 3.0  bowl 3.0  moka 4.2  pan 3.2]
+step   2000   action train 0.302  val 0.337   position 0.1706   pointing err 0.34 right 0.948   grasp 2.9 cm (mean guess 13.4), 8.3 steps  [drawer 2.7  bowl 2.8  moka 3.3  pan 3.9]
+step   3000   action train 0.271  val 0.279   position 0.0943   pointing err 0.28 right 0.967   grasp 2.7 cm (mean guess 13.4), 9.3 steps  [drawer 2.6  bowl 2.7  moka 3.1  pan 2.6]
+step   4000   action train 0.234  val 0.275   position 0.1178   pointing err 0.26 right 0.970   grasp 2.9 cm (mean guess 13.4), 8.9 steps  [drawer 2.1  bowl 2.9  moka 3.4  pan 3.5]
+step   5000   action train 0.245  val 0.246   position 0.1291   pointing err 0.22 right 0.976   grasp 3.2 cm (mean guess 13.4), 9.0 steps  [drawer 2.6  bowl 3.2  moka 4.1  pan 3.2]
+step   6000   action train 0.217  val 0.247   position 0.1004   pointing err 0.22 right 0.975   grasp 2.8 cm (mean guess 13.4), 9.0 steps  [drawer 3.5  bowl 2.7  moka 3.0  pan 2.8]
+step   7000   action train 0.232  val 0.288   position 0.0994   pointing err 0.22 right 0.974   grasp 2.5 cm (mean guess 13.4), 9.6 steps  [drawer 2.0  bowl 2.5  moka 3.0  pan 3.0]
+step   8000   action train 0.223  val 0.219   position 0.0729   pointing err 0.23 right 0.972   grasp 2.7 cm (mean guess 13.4), 9.1 steps  [drawer 1.9  bowl 2.7  moka 3.3  pan 2.7]
+eval  weights_step5000.pt 0/20 {'dropped': 4, 'no_grasp': 14, 'missed_plate': 2, 'stove': '3/8'} (134 s)
+step   9000   action train 0.206  val 0.220   position 0.0620   pointing err 0.21 right 0.971   grasp 2.4 cm (mean guess 13.4), 8.6 steps  [drawer 2.2  bowl 2.4  moka 3.1  pan 2.5]
+step  10000   action train 0.238  val 0.208   position 0.0447   pointing err 0.17 right 0.973   grasp 2.3 cm (mean guess 13.4), 9.5 steps  [drawer 1.6  bowl 2.3  moka 3.1  pan 2.5]
+step  11000   action train 0.156  val 0.215   position 0.0465   pointing err 0.17 right 0.977   grasp 2.5 cm (mean guess 13.4), 9.6 steps  [drawer 1.9  bowl 2.5  moka 3.4  pan 2.3]
+step  12000   action train 0.231  val 0.197   position 0.0716   pointing err 0.18 right 0.978   grasp 2.3 cm (mean guess 13.4), 9.8 steps  [drawer 1.7  bowl 2.3  moka 3.0  pan 2.3]
+step  13000   action train 0.207  val 0.215   position 0.0520   pointing err 0.14 right 0.982   grasp 2.3 cm (mean guess 13.4), 8.9 steps  [drawer 1.4  bowl 2.3  moka 3.0  pan 2.3]
+eval  weights_step10000.pt 3/20 {'missed_plate': 4, 'no_grasp': 12, 'dropped': 1, 'stove': '4/8'} (128 s)
+step  14000   action train 0.150  val 0.197   position 0.0521   pointing err 0.13 right 0.980   grasp 2.2 cm (mean guess 13.4), 9.0 steps  [drawer 1.6  bowl 2.2  moka 2.9  pan 2.3]
+step  15000   action train 0.222  val 0.194   position 0.0193   pointing err 0.12 right 0.983   grasp 2.2 cm (mean guess 13.4), 9.1 steps  [drawer 1.5  bowl 2.2  moka 2.8  pan 2.3]
+step  16000   action train 0.176  val 0.185   position 0.1623   pointing err 0.11 right 0.983   grasp 2.2 cm (mean guess 13.4), 9.4 steps  [drawer 1.5  bowl 2.2  moka 2.8  pan 2.3]
+step  17000   action train 0.197  val 0.181   position 0.0345   pointing err 0.10 right 0.986   grasp 2.1 cm (mean guess 13.4), 9.3 steps  [drawer 1.3  bowl 2.1  moka 2.9  pan 2.2]
+step  18000   action train 0.172  val 0.180   position 0.0128   pointing err 0.10 right 0.986   grasp 2.1 cm (mean guess 13.4), 9.2 steps  [drawer 1.4  bowl 2.1  moka 2.9  pan 2.3]
+eval  weights_step15000.pt 14/20 {'missed_plate': 1, 'no_grasp': 4, 'dropped': 1, 'stove': '6/8'} (119 s)
+step  19000   action train 0.167  val 0.165   position 0.0217   pointing err 0.10 right 0.988   grasp 2.1 cm (mean guess 13.4), 9.1 steps  [drawer 1.4  bowl 2.1  moka 2.9  pan 2.2]
+step  20000   action train 0.160  val 0.173   position 0.0278   pointing err 0.10 right 0.988   grasp 2.1 cm (mean guess 13.4), 9.2 steps  [drawer 1.4  bowl 2.1  moka 2.9  pan 2.2]
+eval  weights_step5000.pt 0/20 {'dropped': 4, 'no_grasp': 14, 'missed_plate': 2, 'stove': '3/8'} (134 s)
+eval  weights_step10000.pt 3/20 {'missed_plate': 4, 'no_grasp': 12, 'dropped': 1, 'stove': '4/8'} (128 s)
+eval  weights_step15000.pt 14/20 {'missed_plate': 1, 'no_grasp': 4, 'dropped': 1, 'stove': '6/8'} (119 s)
+eval  weights.pt 15/20 {'still_holding': 1, 'no_grasp': 2, 'dropped': 1, 'missed_plate': 1, 'stove': '8/8'} (85 s)
+done: experiments/libero/runs/stove_spatial_skills_grasp/seed0
+------ FINISHED ------

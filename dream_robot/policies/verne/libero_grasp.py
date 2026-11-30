@@ -1,0 +1,246 @@
+"""LIBERO grasp-target component (2026-11-30): stage 1 learns WHERE the fingers will close, next to the point.
+
+The combined stove + Spatial run (runs/stove_spatial_skills_5050_local, 109/140) fails Spatial mostly at the grasp:
+no_grasp 15 of 21 (drawer: hand stops above the rim; ramekin: closes off-centre). Pointing says which bowl; nothing
+says where on it, or how high, to close. So a second component, pretrained in stage 1 with the point (the action head
+does not read a feature that forms after it), kept on in stage 2.
+
+**Label** (free from the demos): a row whose gripper is open, and the demo's next close (open -> close command) at
+row c, same demo:
+
+    offset = R_now^T (p_c − p_now)      (the hand's position at the close, in the hand's frame now; metres)
+    steps  = c − now
+
+Rows already closed, or with no close ahead, get no label. Targets in std units of the
+training rows (4 numbers).
+
+**Head** ('free', as the point's winning readout): per camera one linear layer on its 64 tokens flattened (of the
+tokens entering the last video layer) -> 4 numbers; the two cameras' outputs summed. Inputs as stage 2's demo rows:
+frame, [previous, now] joints + fingers (+ the point for Spatial), the skill words.
+
+    grasp loss = ‖grasp(frame, state, skill) − target‖² / 4      (std units)
+
+Stage 1: point loss (libero.py, free) + grasp loss, 64 + 64 rows a step. Stage 2: libero.stage2 + the grasp loss.
+
+Near variant (2026-11-30, after the first run: a constant ~2 cm error at every distance, so within 8 steps of the close
+only a little better than "close here", and steps useless there): near=N labels only frames within N steps of the
+close (pointing covers the far part); hidden=H puts a two-layer head (per camera linear -> H, summed, GELU, -> 4) in
+place of the linear one, so it can combine distance and speed (steps ≈ distance / speed).
+"""
+
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+from . import libero as L
+from . import lr as lr_mod
+from .model import CAMERAS, D_VIDEO, Verne
+
+HEADS = ('outline_out.', 'grasp_out')  # grasp_out., grasp_out2.  # training-only heads: rollouts drop them
+
+
+class GraspVerne(Verne):
+    def __init__(self, hidden: int = 0):
+        super().__init__(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels')
+        self.grasp_out = nn.ModuleList([nn.Linear(64 * D_VIDEO, hidden or 4) for _ in CAMERAS])
+        if hidden:
+            self.grasp_out2 = nn.Sequential(nn.GELU(), nn.Linear(hidden, 4))
+        self.hidden = hidden
+
+    def grasp(self, frame, state, ins):
+        # -> [B, 4] std units: offset (x, y, z in the hand frame), steps to the close
+        x = self.video_side(frame, state, ins)[1].view(len(frame), 8, 16, D_VIDEO)
+        h = sum(self.grasp_out[i](x[:, :, cols].flatten(1)).float() for i, cols in enumerate(CAMERAS.values()))
+        return self.grasp_out2(h) if self.hidden else h
+
+
+def grasp_labels(d, near: int = 0):
+    # -> d.g_raw [N, 4] (offset m, steps), d.g_has [N] bool, d.g_mean / d.g_std (training rows), d.g_rows (train),
+    # d.g_val_rows (held out)
+    grip = d.grip.cpu().numpy()
+    first, last = d.first.cpu().numpy(), d.last.cpu().numpy()
+    n = len(grip)
+    i = np.arange(n)
+    closes = np.flatnonzero((grip > 0) & (i != first) & (np.r_[1.0, grip[:-1]] <= 0))
+    k = np.searchsorted(closes, i)
+    c = closes[np.minimum(k, len(closes) - 1)]
+    has = (grip <= 0) & (k < len(closes)) & (c <= last)
+    if near:
+        has &= (c - i) <= near
+    c = np.where(has, c, i)
+    ct = torch.tensor(c, device=d.state.device)
+    it = torch.tensor(i, device=d.state.device)
+    rel = (d.hand_rot[it].transpose(-1, -2) @ (d.hand_pos[ct] - d.hand_pos[it])[..., None])[..., 0]
+    d.g_raw = torch.cat([rel, (ct - it).float()[:, None]], 1)
+    d.g_has = has
+    tr = has & ~d.val
+    d.g_mean, d.g_std = d.g_raw[torch.tensor(tr)].mean(0), d.g_raw[torch.tensor(tr)].std(0).clamp(min=1e-6)
+    d.g_rows, d.g_val_rows = np.flatnonzero(tr), np.flatnonzero(has & d.val)
+    return d
+
+
+def grasp_inputs(d, rows):
+    # stage 2's demo inputs (frame, state with the point where the task points, skill words), no action targets
+    task = torch.as_tensor(d.task[rows.cpu().numpy()], device=rows.device)
+    point = None
+    if L.POINT:
+        obj = d.task_words[task][:, len(L.VERBS):len(L.VERBS) + len(L.NAMES)].argmax(1)
+        point = L.points(d, rows, obj) * d.task_point[task][:, None]
+    return L.frames(d, rows), L.states(d, rows, point), d.task_words[task]
+
+
+def grasp_batch(d, rows):
+    # (frame, state, words, target in std units): the gathering, outside any compiled step
+    return (*grasp_inputs(d, rows), (d.g_raw[rows] - d.g_mean) / d.g_std)
+
+
+def grasp_loss_of(net, f, s, ins, target):
+    with torch.autocast('cuda', dtype=torch.bfloat16):
+        pred = net.grasp(f, s, ins)
+    return ((pred.float() - target) ** 2).mean()
+
+
+def grasp_loss(net, d, rows):
+    return grasp_loss_of(net, *grasp_batch(d, rows))
+
+
+def skill_group(d, rows):
+    # per row: 'drawer' (Spatial's drawer task), 'bowl' (the other Spatial tasks), 'moka', 'pan'
+    names = np.array(d.tasks)[d.task[rows]]
+    return np.where(np.char.find(names.astype(str), 'drawer') >= 0, 'drawer',
+                    np.where(np.char.find(names.astype(str), 'moka') >= 0, 'moka',
+                             np.where(np.char.find(names.astype(str), 'frying_pan') >= 0, 'pan', 'bowl')))
+
+
+@torch.no_grad()
+def grasp_val(net, d, every: int = 10) -> dict:
+    # held-out labelled rows: offset error (cm, the 3D distance) and steps error (|Δ|), overall and per group; and
+    # the same for guessing the training mean (what a head that learned nothing scores)
+    net.eval()
+    rows = d.g_val_rows[::every]
+    preds = []
+    for i in range(0, len(rows), 256):
+        r = torch.tensor(rows[i:i + 256], device=d.state.device)
+        f, s, ins = grasp_inputs(d, r)
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            preds.append(net.grasp(f, s, ins).float() * d.g_std + d.g_mean)
+    net.train()
+    pred, true = torch.cat(preds), d.g_raw[torch.tensor(rows, device=d.state.device)]
+    cm = ((pred[:, :3] - true[:, :3]).norm(dim=1) * 100).cpu().numpy()
+    st = (pred[:, 3] - true[:, 3]).abs().cpu().numpy()
+    cm0 = ((d.g_mean[:3] - true[:, :3]).norm(dim=1) * 100).cpu().numpy()
+    out = {'grasp_cm': float(cm.mean()), 'grasp_steps': float(st.mean()), 'mean_guess_cm': float(cm0.mean())}
+    # by distance to the close: within 8 steps, where the grasp is decided; 'here' = the "close where you are" guess
+    togo = true[:, 3].cpu().numpy()
+    here = (true[:, :3].norm(dim=1) * 100).cpu().numpy()
+    for lo, hi in ((0, 8), (8, 16)):
+        m = (togo >= lo) & (togo < hi)
+        if m.any():
+            out[f'near{lo}_cm'], out[f'near{lo}_here_cm'] = float(cm[m].mean()), float(here[m].mean())
+            out[f'near{lo}_steps'] = float(st[m].mean())
+    g = skill_group(d, rows)
+    for name in ('drawer', 'bowl', 'moka', 'pan'):
+        if (g == name).any():
+            out[f'cm_{name}'] = float(cm[g == name].mean())
+    return out
+
+
+def show(v: dict) -> str:
+    groups = '  '.join(f'{k[3:]} {v[k]:.1f}' for k in v if k.startswith('cm_'))
+    near = '  '.join(f'{lo}-{lo + 8}: {v[f"near{lo}_cm"]:.1f} cm (here {v[f"near{lo}_here_cm"]:.1f}) '
+                     f'{v[f"near{lo}_steps"]:.1f} st' for lo in (0, 8) if f'near{lo}_cm' in v)
+    return (f'grasp {v["grasp_cm"]:.1f} cm (mean guess {v["mean_guess_cm"]:.1f}), {v["grasp_steps"]:.1f} steps  '
+            f'[{groups}]  [{near}]')
+
+
+def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int = 0, ckpt=None,
+           hidden: int = 0) -> dict:
+    # libero.stage1 (free readout) + the grasp loss on gB labelled demo rows a step
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    dev = d.state.device
+    train_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
+    net = GraspVerne(hidden).to(dev)
+    opt = L.optimizer(net, lr)
+    start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
+    t_last = time.time()
+
+    def step_terms(net, pin, gin):  # one compiled graph with VERNE_COMPILE=1 (libero.py)
+        return L.position_loss_of(net, *pin, 'free'), grasp_loss_of(net, *gin)
+
+    terms = L.compiled(step_terms)
+    for step in range(start, steps + 1):
+        lr_mod.checkpoint(ckpt, step, steps, 1000, net, opt, step, rng, log)
+        lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
+        rows = torch.tensor(rng.choice(train_rows, B), device=dev)
+        names, as_target = L.queries(d, rows, rng)
+        lp, lg = terms(net, L.position_inputs(d, rows, names, as_target),
+                       grasp_batch(d, torch.tensor(rng.choice(d.g_rows, gB), device=dev)))
+        opt.zero_grad()
+        (lp + lg).backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), lr_mod.CLIP)
+        opt.step()
+        if step % 500 == 0:
+            v = L.val_numbers(net, d, readout='free')
+            g = grasp_val(net, d)
+            log.append({'step': step, 'position': lp.item(), 'grasp': lg.item()} | v | g)
+            print(f'step {step:5d}  position {lp.item():.4f} grasp {lg.item():.4f}   pointing err {v["err"]:.2f} '
+                  f'right {v["right"]:.3f}   {show(g)}   ({time.time() - t_last:.0f} s)', flush=True)
+            t_last = time.time()
+    return {'weights': {k: v.cpu() for k, v in net.state_dict().items()}, 'log': log}
+
+
+def stage1_job(out: Path, steps: int = 5000, seed: int = 0, near: int = 0, hidden: int = 0) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    if not (out / 'meta.json').exists():
+        (out / 'meta.json').write_text(json.dumps({
+            'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'readout': 'free', 'grasp': 'free',
+            'near': near, 'hidden': hidden, 'compile': L.COMPILE,
+            'suite': L.SUITE, 'words': L.WORDS, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
+    d = grasp_labels(L.load(), near)
+    print(f'{len(d.val)} rows ({int(d.val.sum())} held out); grasp-labelled {len(d.g_rows)} train, '
+          f'{len(d.g_val_rows)} held out; label mean {d.g_mean.tolist()} std {d.g_std.tolist()}', flush=True)
+    run = stage1(d, steps, seed=seed, ckpt=out / 'ckpt', hidden=hidden)
+    (out / 'log.json').write_text(json.dumps(run['log']))
+    torch.save(run['weights'], out / 'weights.pt')
+    print(f'done: {out}\n------ FINISHED ------', flush=True)
+
+
+def stage2_job(out: Path, init: Path, steps: int = 20000, seed: int = 0, gB: int = 64, near: int = 0,
+               hidden: int = 0) -> None:
+    # libero.stage2_job + the grasp loss (weight 1, gB rows a step), the grasp numbers logged every 1000 steps
+    out.mkdir(parents=True, exist_ok=True)
+    if not (out / 'meta.json').exists():
+        (out / 'meta.json').write_text(json.dumps({
+            'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'suite': L.SUITE,
+            'position': 1.0, 'grasp': 1.0, 'readout': 'free', 'near': near, 'hidden': hidden, 'compile': L.COMPILE,
+            'actions': 'option B: aiming hand poses relative to the chunk start + grip + progress', 'words': L.WORDS,
+            'snapshot_every': L.SNAPSHOT_EVERY, 'full_every': L.FULL_EVERY,
+            'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
+    d = grasp_labels(L.load(), near)
+    print(f'{len(d.val)} rows ({int(d.val.sum())} held out) from {len(d.tasks)} files; grasp-labelled '
+          f'{len(d.g_rows)} train', flush=True)
+
+    def save_stats(a_mean, a_std):
+        torch.save({'a_mean': a_mean.cpu(), 'a_std': a_std.cpu(), 's_mean': d.s_mean.cpu(), 's_std': d.s_std.cpu()},
+                   out / 'stats.pt')
+
+    extra = (lambda rng: grasp_batch(d, torch.tensor(rng.choice(d.g_rows, gB), device=d.state.device)), grasp_loss_of)
+
+    def extra_val(net):
+        g = grasp_val(net, d, every=20)
+        return g, show(g)
+
+    run = L.stage2(d, torch.load(init / 'weights.pt'), steps, seed=seed, ckpt=out / 'ckpt', on_stats=save_stats,
+                   readout='free', make_net=lambda: GraspVerne(hidden), extra=extra, extra_val=extra_val)
+    (out / 'log.json').write_text(json.dumps(run['log']))
+    torch.save(run['weights'], out / 'weights.pt')
+    proc = L.launch_eval(out, out / 'weights.pt')
+    if proc is not None:
+        proc.wait()
+        L.echo_evals(out, [])
+    print(f'done: {out}\n------ FINISHED ------', flush=True)

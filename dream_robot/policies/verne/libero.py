@@ -291,15 +291,37 @@ def free_loss(pred: Tensor, target: Tensor, seen: Tensor) -> Tensor:
     return (per_cam * s).sum() / s.sum().clamp(min=1)
 
 
-def position_loss(net: Verne, d: namespace, rows: Tensor, labels: Tensor, as_target: Tensor, readout: str) -> Tensor:
-    # stage 1's loss for one batch of (row, label) queries, readout 'spread' or 'free'
-    f, st, ins = frames(d, rows), states(d, rows, points(d, rows, labels)), label_words(labels, as_target)
-    target, seen = d.centre[rows, labels], d.seen[rows, labels]
+def position_inputs(d: namespace, rows: Tensor, labels: Tensor, as_target: Tensor) -> tuple:
+    # one batch of (row, label) queries -> (frame, state, words, target, seen): the gathering, outside any compiled step
+    return (frames(d, rows), states(d, rows, points(d, rows, labels)), label_words(labels, as_target),
+            d.centre[rows, labels], d.seen[rows, labels])
+
+
+def position_loss_of(net: Verne, f: Tensor, st: Tensor, ins: Tensor, target: Tensor, seen: Tensor, readout: str) -> Tensor:
     with torch.autocast('cuda', dtype=torch.bfloat16):
         out = net.position_weights(f, st, ins) if readout == 'spread' else net.position(f, st, ins, 'free')
     if readout == 'spread':
         return spread_loss(out.float(), target, seen)
     return free_loss(out.float().view(-1, 2, 2), target, seen)
+
+
+def position_loss(net: Verne, d: namespace, rows: Tensor, labels: Tensor, as_target: Tensor, readout: str) -> Tensor:
+    # stage 1's loss for one batch of (row, label) queries, readout 'spread' or 'free'
+    return position_loss_of(net, *position_inputs(d, rows, labels, as_target), readout)
+
+
+# VERNE_COMPILE=1 (2026-12-01): stage 2's step (action + position + extra losses, forward and loss) as one compiled
+# graph replayed as a CUDA graph, as train.py step 21a; fused AdamW. The 4.5M-param model is launch-bound: on Modal
+# the L40S sat at ~24%, 63 s / 1000 steps vs ~50 on the local 4060. The batch gathering stays outside the graph.
+COMPILE = os.environ.get('VERNE_COMPILE', '0') == '1'
+
+
+def compiled(fn):
+    return torch.compile(fn, mode='reduce-overhead') if COMPILE else fn
+
+
+def optimizer(net, lr: float):
+    return torch.optim.AdamW(net.parameters(), lr=lr, fused=COMPILE)
 
 
 def predict(net: Verne, d: namespace, rows: Tensor, labels: Tensor, as_target: Tensor,
@@ -499,14 +521,17 @@ FULL_EVERY = 5000  # full checkpoints (+ optimizer, ~85 MB) to resume / rewind
 
 
 def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, position: float = 1.0, lr: float = 3e-4,
-           seed: int = 0, ckpt: Path | None = None, on_stats=None, readout: str = 'spread') -> dict:
+           seed: int = 0, ckpt: Path | None = None, on_stats=None, readout: str = 'spread', make_net=None,
+           extra=None, extra_val=None) -> dict:
     # stage 2 (module docstring) from stage 1's weights `init` (the video side; the action side starts fresh, as
     # train.py) -> {'weights', 'log': per 1000 steps (step, action train, action val, position train, pointing val),
-    # 'a_mean', 'a_std'}
+    # 'a_mean', 'a_std'}. A component variant (libero_grasp.py): make_net builds its Verne subclass, extra = (inputs(rng)
+    # -> a tuple of tensors, loss(net, *inputs)): one more loss added each step (weight 1; inputs gathered outside the
+    # compiled step), extra_val(net) -> (numbers for the log, a line to print) every 1000 steps
     torch.manual_seed(seed)
     rng, val_rng = np.random.default_rng(seed), np.random.default_rng(1000 + seed)
     dev = d.state.device
-    net = Verne(n_words=len(WORDS), state_dim=STATE, frames='pixels').to(dev)
+    net = (make_net() if make_net else Verne(n_words=len(WORDS), state_dim=STATE, frames='pixels')).to(dev)
     fresh = ('action', 'time_in', 'time_out')
     missing, unexpected = net.load_state_dict({k: v for k, v in init.items() if not k.startswith(fresh)}, strict=False)
     assert not unexpected and all(k.startswith(fresh) for k in missing), (missing, unexpected)
@@ -529,9 +554,20 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     point_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
     val_rows = np.flatnonzero(d.val)
     val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
-    opt = torch.optim.AdamW(net.parameters(), lr=lr)
+    opt = optimizer(net, lr)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
     eval_seen = []
+
+    def step_terms(net, frame, state, ins, acts, pin, xin):
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            la = action_loss(net, frame, state, ins, acts)
+        lp = position_loss_of(net, *pin, readout)
+        lx = extra[1](net, *xin) if extra else None
+        return la, lp, lx
+
+    terms = compiled(step_terms)
+    import time
+    t_last = time.time()
     for step in range(start, steps + 1):
         lr_mod.checkpoint(ckpt, step, steps, FULL_EVERY, net, opt, step, rng, log)
         if ckpt is not None and 0 < step < steps and step % SNAPSHOT_EVERY == 0:
@@ -543,10 +579,11 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
         frame, state, ins, acts = demo_batch(d, torch.tensor(batch, device=dev), a_mean, a_std)
         prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
         names, as_target = queries(d, prow, rng)
-        with torch.autocast('cuda', dtype=torch.bfloat16):
-            la = action_loss(net, frame, state, ins, acts)
-        lp = position_loss(net, d, prow, names, as_target, readout)
+        la, lp, lx = terms(net, frame, state, ins, acts, position_inputs(d, prow, names, as_target),
+                           extra[0](rng) if extra else None)
         total = la + position * lp
+        if lx is not None:
+            total = total + lx
         opt.zero_grad()
         total.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), lr_mod.CLIP)
@@ -557,8 +594,12 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
             pv = val_numbers(net, d, every=20, readout=readout)
             log.append({'step': step, 'train': la.item(), 'val': lv, 'position': lp.item(), 'point_err': pv['err'],
                         'point_right': pv['right']})
+            xv, xline = extra_val(net) if extra_val else ({}, '')
+            log[-1] |= xv | ({'extra': lx.item()} if lx is not None else {})
             print(f'step {step:6d}   action train {la.item():.3f}  val {lv:.3f}   position {lp.item():.4f}   '
-                  f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}', flush=True)
+                  f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}   {xline}   ({time.time() - t_last:.0f} s)',
+                  flush=True)
+            t_last = time.time()
             if ckpt is not None:
                 echo_evals(ckpt.parent, eval_seen)
     return {'weights': {k: v.cpu() for k, v in net.state_dict().items()}, 'log': log,
@@ -575,6 +616,7 @@ def stage2_job(out: Path, init: Path, steps: int = 10000, seed: int = 0, readout
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'suite': SUITE, 'position': 1.0,
+            'compile': COMPILE,
             'readout': readout,
             'actions': 'option B: aiming hand poses relative to the chunk start + grip + progress', 'words': WORDS,
             'snapshot_every': SNAPSHOT_EVERY, 'full_every': FULL_EVERY,

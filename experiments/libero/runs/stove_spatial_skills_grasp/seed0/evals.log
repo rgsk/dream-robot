@@ -1,0 +1,4 @@
+weights_step5000.pt 0/20 {'dropped': 4, 'no_grasp': 14, 'missed_plate': 2, 'stove': '3/8'} (134 s)
+weights_step10000.pt 3/20 {'missed_plate': 4, 'no_grasp': 12, 'dropped': 1, 'stove': '4/8'} (128 s)
+weights_step15000.pt 14/20 {'missed_plate': 1, 'no_grasp': 4, 'dropped': 1, 'stove': '6/8'} (119 s)
+weights.pt 15/20 {'still_holding': 1, 'no_grasp': 2, 'dropped': 1, 'missed_plate': 1, 'stove': '8/8'} (85 s)

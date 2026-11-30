@@ -26,7 +26,8 @@ def score(run: Path, w: Path, n: int, stats) -> tuple[int, int, dict]:
     from dream_robot.policies.verne.model import Verne
 
     net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
-    net.load_state_dict(torch.load(w, map_location='cuda'))
+    net.load_state_dict({k: v for k, v in torch.load(w, map_location='cuda').items()
+                         if not k.startswith(('outline_out.', 'grasp_out'))})
     ok, total, modes = 0, 0, {}
     for stem in R.SPATIAL:
         col = rl_collect.Collector(stem, n_envs=min(n, int(os.environ['N_ENVS'])))

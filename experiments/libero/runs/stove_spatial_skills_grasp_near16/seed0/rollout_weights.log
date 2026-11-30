@@ -1,0 +1,50 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-PcTXB5GwmOA9NRrWo6CbRN
+✓ Created objects.
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/scripts/modal_app.py
+├── ✓ Uploaded scratch/modal_synced_from.json
+├── ✓ Uploaded 
+│   /home/rahul/Documents/codes/ml/dream-robot/experiments/libero/scripts
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/dream_robot
+├── ✓ Created Function check.
+├── ✓ Created Function job.
+├── ✓ Created Function pretrain.
+├── ✓ Created Function position.
+├── ✓ Created Function clips.
+├── ✓ Created Function libero_vae.
+├── ✓ Created Function libero_stats_check.
+├── ✓ Created Function searchsorted_check.
+├── ✓ Created Function libero_position.
+├── ✓ Created Function libero_skills.
+├── ✓ Created Function libero_grasp_position.
+├── ✓ Created Function libero_grasp_skills.
+├── ✓ Created Function libero_grasp_skills_gpu.
+├── ✓ Created Function libero_check.
+├── ✓ Created Function libero_rl.
+└── ✓ Created Function libero_rollout.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /usr/local/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+KITCHEN_SCENE3_turn_on_the_stove: 10/10  (steps of successes: [81, 94, 72, 79, 80, 82, 86, 92, 78, 77])  failures {}
+KITCHEN_SCENE3_put_the_moka_pot_on_the_stove: 9/10  (steps of successes: [136, 153, 130, 137, 137, 151, 169, 146, 143])  failures {'no_grasp': 1}
+KITCHEN_SCENE3_put_the_frying_pan_on_the_stove: 4/10  (steps of successes: [197, 171, 193, 219])  failures {'no_grasp': 2, 'dropped': 3, 'still_holding': 1}
+KITCHEN_SCENE8_turn_off_the_stove: 9/10  (steps of successes: [257, 312, 161, 154, 125, 362, 145, 283, 140])  failures {'turned_partly': 1}
+Warning: make sure gym is installed if you want to use the GymWrapper.
+pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate: 7/10  (steps of successes: [63, 120, 92, 154, 87, 189, 92])  failures {'missed_plate': 1, 'still_holding': 1, 'no_grasp': 1}
+pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate: 10/10  (steps of successes: [106, 95, 92, 102, 92, 176, 101, 125, 100, 101])  failures {}
+pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate: 6/10  (steps of successes: [142, 155, 119, 140, 129, 135])  failures {'missed_plate': 1, 'no_grasp': 3}
+pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate: 8/10  (steps of successes: [107, 117, 114, 114, 197, 128, 109, 101])  failures {'no_grasp': 2}
+pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate: 10/10  (steps of successes: [81, 90, 205, 109, 106, 120, 93, 110, 94, 109])  failures {}
+pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate: 8/10  (steps of successes: [100, 123, 113, 126, 116, 127, 101, 108])  failures {'no_grasp': 2}
+pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate: 7/10  (steps of successes: [88, 85, 104, 86, 91, 97, 94])  failures {'no_grasp': 2, 'dropped': 1}
+pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate: 7/10  (steps of successes: [72, 89, 76, 76, 90, 78, 79])  failures {'dropped': 1, 'no_grasp': 1, 'missed_plate': 1}
+pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate: 10/10  (steps of successes: [111, 107, 136, 114, 113, 123, 115, 129, 116, 125])  failures {}
+pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate: 9/10  (steps of successes: [134, 134, 153, 150, 147, 141, 144, 135, 148])  failures {'no_grasp': 1}
+total 114/140 = 81.4%   failures {'no_grasp': 15, 'dropped': 5, 'still_holding': 2, 'turned_partly': 1, 'missed_plate': 3}
+films: /root/dream-robot/experiments/libero/runs/stove_spatial_skills_grasp_near16/seed0/films_weights
+------ FINISHED ------
+[modal-client] 2026-12-01T01:00:22+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-PcTXB5GwmOA9NRrWo6CbRN

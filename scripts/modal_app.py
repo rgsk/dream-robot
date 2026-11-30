@@ -279,6 +279,83 @@ def libero_skills(name: str = 'skills_spread', init: str = 'position_spread/seed
         libero_runs.commit()
 
 
+# grasp component (2026-11-30, verne/libero_grasp.py): stage 1 point + grasp, stage 2 + grasp loss. The combined suite
+# loads ~20 GB of frames: kept in host memory (VERNE_FRAMES_ON_CPU=1, as on the 4060), so memory 64 GB.
+# near: only frames within `near` steps of the close carry a grasp label (0 = every open frame, the first run's);
+# hidden: a two-layer grasp head of that width (0 = linear, the first run's).
+@app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
+def libero_grasp_position(name: str = 'stove_spatial_grasp_free', steps: int = 5000, seed: int = 0, near: int = 0,
+                          hidden: int = 0, suite: str = 'stove_spatial_5050'):
+    # -> <name>/seed<k>/ on the LIBERO runs Volume (job log in the dashboard, log.json, weights.pt, ckpt/)
+    import os
+    from pathlib import Path
+
+    os.environ.update(VERNE_LIBERO_SUITE=suite, VERNE_FRAMES_ON_CPU='1')  # before the import (libero.py reads them)
+    import sys
+
+    sys.path.insert(0, R)
+    os.chdir(R)
+    from dream_robot.policies.verne import libero_grasp
+
+    try:
+        libero_grasp.stage1_job(Path(f'{R}/experiments/libero/runs/{name}/seed{seed}'), steps, seed, near=near, hidden=hidden)
+    finally:
+        libero_runs.commit()
+
+
+@app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
+def libero_grasp_skills(name: str = 'stove_spatial_skills_grasp', init: str = 'stove_spatial_grasp_free/seed0',
+                        steps: int = 20000, seed: int = 0, near: int = 0, hidden: int = 0,
+                        suite: str = 'stove_spatial_5050'):
+    # -> <name>/seed<k>/ (log.json, weights.pt, stats.pt, ckpt/ with weights_step<N>.pt every 5000). No in-run evals
+    # here (no LIBERO venv in this image): score with libero_rollout after
+    import os
+    from pathlib import Path
+
+    os.environ.update(VERNE_LIBERO_SUITE=suite, VERNE_FRAMES_ON_CPU='1', VERNE_SNAPSHOT_EVERY='5000')
+    import sys
+
+    sys.path.insert(0, R)
+    os.chdir(R)
+    from dream_robot.policies.verne import libero_grasp
+
+
+    runs_dir = Path(f'{R}/experiments/libero/runs')
+    try:
+        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden)
+    finally:
+        libero_runs.commit()
+
+
+BIG_GPUS = ['A100-40GB', 'L40S', 'A100-80GB']  # >= 40 GB: the combined suite's frames fit on the card
+
+
+@app.function(image=libero_train_image, gpu=BIG_GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
+def libero_grasp_skills_gpu(name: str = 'stove_spatial_skills_grasp', init: str = 'stove_spatial_grasp_free/seed0',
+                        steps: int = 20000, seed: int = 0, near: int = 0, hidden: int = 0,
+                        suite: str = 'stove_spatial_5050'):
+    # as libero_grasp_skills, but the ~20 GB of frames on the GPU (2026-12-01: on the A100 with frames in host memory
+    # the GPU sat at ~35%, 2.3 GB used, ~1.6 min / 1000 steps vs ~0.85 on the local 4060). Big cards only.
+    # -> <name>/seed<k>/ (log.json, weights.pt, stats.pt, ckpt/ with weights_step<N>.pt every 5000). No in-run evals
+    # here (no LIBERO venv in this image): score with libero_rollout after
+    import os
+    from pathlib import Path
+
+    os.environ.update(VERNE_LIBERO_SUITE=suite, VERNE_FRAMES_ON_CPU='0', VERNE_SNAPSHOT_EVERY='5000')
+    import sys
+
+    sys.path.insert(0, R)
+    os.chdir(R)
+    from dream_robot.policies.verne import libero_grasp
+
+
+    runs_dir = Path(f'{R}/experiments/libero/runs')
+    try:
+        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden)
+    finally:
+        libero_runs.commit()
+
+
 @app.function(gpu=GPUS, volumes=VOLUMES, timeout=4 * 3600, memory=32768)
 def position(step: str, seed: int = 0, readout: str = 'patch', steps: int = 5000, frames: str = 'latent'):
     # run.py's position_job (step 22 stage 1: the named cube's centre per camera; probes, position.png). frames
@@ -405,5 +482,26 @@ def libero_rl(name: str = 'rl_ramekin_modal', init: str = 'spatial_skills_noisy_
     runs_dir = Path(f'{R}/experiments/libero/runs')
     try:
         rl_train.main(runs_dir / init, weights, task, runs_dir / name / f'seed{seed}', rounds)
+    finally:
+        libero_runs.commit()
+
+
+@app.function(image=libero_image, gpu=LIBERO_GPU, volumes=LIBERO_VOLUMES, timeout=4 * 3600)
+def libero_rollout(run: str = 'stove_spatial_skills_grasp/seed0', weights: str = 'weights.pt', episodes: int = 10,
+                   films: int = 2, suite: str = 'stove_spatial_5050'):
+    # rollout.py on a run of the LIBERO runs Volume (LIBERO's official start states, `episodes` per task) ->
+    # <run>/rollouts_<weights stem>.json + films in <run>/films_<weights stem>/ (VERNE_FILM_DIR). Pull the run folder.
+    import os
+    import sys
+    from pathlib import Path
+
+    run_dir = Path(f'{R}/experiments/libero/runs/{run}')
+    os.environ.update(VERNE_LIBERO_SUITE=suite, VERNE_FILM_DIR=str(run_dir / f'films_{Path(weights).stem}'))
+    sys.path.insert(0, f'{R}/experiments/libero/scripts')
+    os.chdir(R)
+    import rollout
+
+    try:
+        rollout.main(run_dir, weights, episodes, films)
     finally:
         libero_runs.commit()

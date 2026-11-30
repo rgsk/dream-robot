@@ -1,0 +1,31 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 20000,
+ "seed": 0,
+ "init": "experiments/libero/runs/stove_spatial_grasp_free/seed0",
+ "suite": "stove_spatial_5050",
+ "position": 1.0,
+ "grasp": 1.0,
+ "readout": "free",
+ "actions": "option B: aiming hand poses relative to the chunk start + grip + progress",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "stove_knob",
+  "stove",
+  "moka_pot",
+  "frying_pan",
+  "plate",
+  "bowl",
+  "to_stove_knob",
+  "to_stove",
+  "to_moka_pot",
+  "to_frying_pan",
+  "to_plate",
+  "to_bowl"
+ ],
+ "snapshot_every": 5000,
+ "full_every": 5000,
+ "started": "2026-11-30 23:27:14"
+}

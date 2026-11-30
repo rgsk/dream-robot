@@ -1,0 +1,50 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-9H9FWVXrbLQt2toWgnitVh
+✓ Created objects.
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/scripts/modal_app.py
+├── ✓ Uploaded scratch/modal_synced_from.json
+├── ✓ Uploaded 
+│   /home/rahul/Documents/codes/ml/dream-robot/experiments/libero/scripts
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/dream_robot
+├── ✓ Created Function check.
+├── ✓ Created Function job.
+├── ✓ Created Function pretrain.
+├── ✓ Created Function position.
+├── ✓ Created Function clips.
+├── ✓ Created Function libero_vae.
+├── ✓ Created Function libero_stats_check.
+├── ✓ Created Function searchsorted_check.
+├── ✓ Created Function libero_position.
+├── ✓ Created Function libero_skills.
+├── ✓ Created Function libero_grasp_position.
+├── ✓ Created Function libero_grasp_skills.
+├── ✓ Created Function libero_check.
+├── ✓ Created Function libero_rl.
+└── ✓ Created Function libero_rollout.
+200040 rows (14374 held out) from 34 files; grasp-labelled 25647 train
+batch rows per group [9, 12, 11] of [28075, 57044, 100547] rows
+step      0   action train 2.006  val 2.410   position 0.0600   pointing err 0.58 right 0.878   grasp 3.3 cm (mean guess 4.3), 3.1 steps  [drawer 2.9  bowl 3.3  moka 2.6  pan 3.2]  [0-8: 3.3 cm (here 2.5) 2.5 st  8-16: 3.2 cm (here 9.0) 3.6 st]
+step   1000   action train 0.336  val 0.361   position 0.1930   pointing err 0.31 right 0.960   grasp 1.7 cm (mean guess 4.3), 2.1 steps  [drawer 1.3  bowl 1.8  moka 1.4  pan 1.5]  [0-8: 1.7 cm (here 2.5) 2.0 st  8-16: 1.8 cm (here 9.0) 2.2 st]
+step   2000   action train 0.245  val 0.280   position 0.2601   pointing err 0.37 right 0.943   grasp 2.0 cm (mean guess 4.3), 2.1 steps  [drawer 1.2  bowl 2.1  moka 2.1  pan 1.9]  [0-8: 2.2 cm (here 2.5) 2.0 st  8-16: 1.9 cm (here 9.0) 2.1 st]
+step   3000   action train 0.299  val 0.268   position 0.1723   pointing err 0.31 right 0.961   grasp 1.5 cm (mean guess 4.3), 2.3 steps  [drawer 1.0  bowl 1.6  moka 1.4  pan 1.7]  [0-8: 1.6 cm (here 2.5) 2.2 st  8-16: 1.4 cm (here 9.0) 2.4 st]
+step   4000   action train 0.231  val 0.274   position 0.1177   pointing err 0.27 right 0.970   grasp 1.8 cm (mean guess 4.3), 2.4 steps  [drawer 1.1  bowl 1.9  moka 1.6  pan 1.8]  [0-8: 1.9 cm (here 2.5) 2.4 st  8-16: 1.7 cm (here 9.0) 2.3 st]
+step   5000   action train 0.169  val 0.251   position 0.1016   pointing err 0.26 right 0.963   grasp 1.6 cm (mean guess 4.3), 2.3 steps  [drawer 1.1  bowl 1.7  moka 1.5  pan 1.6]  [0-8: 1.6 cm (here 2.5) 2.5 st  8-16: 1.6 cm (here 9.0) 2.1 st]
+step   6000   action train 0.295  val 0.246   position 0.1381   pointing err 0.23 right 0.974   grasp 1.6 cm (mean guess 4.3), 2.3 steps  [drawer 1.0  bowl 1.7  moka 1.4  pan 1.9]  [0-8: 1.6 cm (here 2.5) 2.1 st  8-16: 1.6 cm (here 9.0) 2.4 st]
+step   7000   action train 0.233  val 0.268   position 0.1423   pointing err 0.23 right 0.970   grasp 1.6 cm (mean guess 4.3), 2.5 steps  [drawer 1.2  bowl 1.7  moka 1.5  pan 1.8]  [0-8: 1.7 cm (here 2.5) 2.5 st  8-16: 1.6 cm (here 9.0) 2.4 st]
+step   8000   action train 0.204  val 0.232   position 0.0804   pointing err 0.22 right 0.971   grasp 1.6 cm (mean guess 4.3), 2.2 steps  [drawer 1.1  bowl 1.7  moka 1.0  pan 1.9]  [0-8: 1.7 cm (here 2.5) 2.0 st  8-16: 1.5 cm (here 9.0) 2.3 st]
+step   9000   action train 0.226  val 0.229   position 0.0734   pointing err 0.20 right 0.973   grasp 1.6 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.4  pan 2.0]  [0-8: 1.6 cm (here 2.5) 2.2 st  8-16: 1.6 cm (here 9.0) 2.4 st]
+step  10000   action train 0.191  val 0.225   position 0.0651   pointing err 0.18 right 0.978   grasp 1.6 cm (mean guess 4.3), 2.2 steps  [drawer 1.1  bowl 1.6  moka 1.2  pan 1.8]  [0-8: 1.6 cm (here 2.5) 2.1 st  8-16: 1.5 cm (here 9.0) 2.3 st]
+step  11000   action train 0.161  val 0.198   position 0.0514   pointing err 0.19 right 0.974   grasp 1.6 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.2  pan 1.9]  [0-8: 1.5 cm (here 2.5) 2.4 st  8-16: 1.5 cm (here 9.0) 2.2 st]
+step  12000   action train 0.194  val 0.186   position 0.0438   pointing err 0.16 right 0.977   grasp 1.6 cm (mean guess 4.3), 2.2 steps  [drawer 1.1  bowl 1.7  moka 1.4  pan 1.9]  [0-8: 1.7 cm (here 2.5) 2.0 st  8-16: 1.6 cm (here 9.0) 2.2 st]
+step  13000   action train 0.191  val 0.208   position 0.0653   pointing err 0.16 right 0.977   grasp 1.5 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.1  pan 1.7]  [0-8: 1.5 cm (here 2.5) 2.4 st  8-16: 1.5 cm (here 9.0) 2.3 st]
+step  14000   action train 0.222  val 0.204   position 0.0342   pointing err 0.15 right 0.978   grasp 1.6 cm (mean guess 4.3), 2.3 steps  [drawer 1.1  bowl 1.6  moka 1.2  pan 1.7]  [0-8: 1.6 cm (here 2.5) 2.2 st  8-16: 1.5 cm (here 9.0) 2.3 st]
+step  15000   action train 0.242  val 0.195   position 0.0283   pointing err 0.13 right 0.976   grasp 1.6 cm (mean guess 4.3), 2.3 steps  [drawer 1.0  bowl 1.6  moka 1.2  pan 1.9]  [0-8: 1.6 cm (here 2.5) 2.2 st  8-16: 1.5 cm (here 9.0) 2.4 st]
+step  16000   action train 0.135  val 0.215   position 0.0467   pointing err 0.12 right 0.980   grasp 1.6 cm (mean guess 4.3), 2.4 steps  [drawer 1.1  bowl 1.6  moka 1.2  pan 1.8]  [0-8: 1.6 cm (here 2.5) 2.2 st  8-16: 1.5 cm (here 9.0) 2.4 st]
+step  17000   action train 0.153  val 0.189   position 0.1447   pointing err 0.11 right 0.981   grasp 1.5 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.2  pan 1.8]  [0-8: 1.5 cm (here 2.5) 2.3 st  8-16: 1.6 cm (here 9.0) 2.4 st]
+step  18000   action train 0.202  val 0.189   position 0.0128   pointing err 0.11 right 0.981   grasp 1.6 cm (mean guess 4.3), 2.3 steps  [drawer 1.0  bowl 1.6  moka 1.2  pan 1.9]  [0-8: 1.6 cm (here 2.5) 2.3 st  8-16: 1.5 cm (here 9.0) 2.3 st]
+step  19000   action train 0.155  val 0.173   position 0.0291   pointing err 0.10 right 0.983   grasp 1.6 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.2  pan 1.9]  [0-8: 1.6 cm (here 2.5) 2.3 st  8-16: 1.5 cm (here 9.0) 2.4 st]
+step  20000   action train 0.145  val 0.166   position 0.0096   pointing err 0.10 right 0.981   grasp 1.5 cm (mean guess 4.3), 2.4 steps  [drawer 1.0  bowl 1.6  moka 1.1  pan 1.8]  [0-8: 1.5 cm (here 2.5) 2.3 st  8-16: 1.5 cm (here 9.0) 2.4 st]
+done: /root/dream-robot/experiments/libero/runs/stove_spatial_skills_grasp_near16/seed0
+------ FINISHED ------
+✓ App completed. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-9H9FWVXrbLQt2toWgnitVh

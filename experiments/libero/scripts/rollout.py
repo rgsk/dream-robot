@@ -57,10 +57,14 @@ def bench(task: str) -> str:  # LIBERO's folder for the task's bddl and init sta
     return 'libero_90' if task in STOVE else 'libero_spatial'
 
 
+TASK = None  # use() sets it
+
+
 def use(task: str) -> None:
     # per-task limits: stove 400 steps (20 s; longest demo 283), no point; Spatial 220 (the published protocol's;
     # longest demo 197) and the bowl POINT (bowl_1's body in the settled first frame's top camera)
-    global MAX_STEPS, POINT_BODY
+    global MAX_STEPS, POINT_BODY, TASK
+    TASK = task
     MAX_STEPS, POINT_BODY = (400, None) if task in STOVE else (220, 'akita_black_bowl_1_main')
 
 
@@ -110,6 +114,37 @@ def failure_mode(env, z0: dict, zmax: dict) -> str:
     return 'missed_plate' if near else 'dropped'
 
 
+# stove skills (2026-11-30): the held object for 'put', the knob for 'turn_on' / 'turn_off'
+HELD = {'KITCHEN_SCENE3_put_the_moka_pot_on_the_stove': 'moka_pot_1_main',
+        'KITCHEN_SCENE3_put_the_frying_pan_on_the_stove': 'chefmate_8_frypan_1_main'}
+def stove_track(env) -> dict:
+    # per step: the held object's height (put) or the knob joint + the hand's distance to the knob (turn)
+    if TASK in HELD:
+        return {'z': body_pos(env, HELD[TASK])[2]}
+    sim = env.env.sim
+    q = float(sim.data.qpos[sim.model.get_joint_qpos_addr('flat_stove_1_button')])
+    return {'q': q, 'd': float(np.linalg.norm(hand(env)[0] - body_pos(env, 'flat_stove_1_button')))}
+
+
+def stove_failure(env, first: dict, track: list) -> str:
+    # put: object never lifted 3 cm -> no_grasp; still 3 cm up at the end -> still_holding; down within 10 cm (xy) of
+    # the burner -> missed_stove; elsewhere -> dropped. turn: knob joint moved < 0.05 -> untouched if the hand never
+    # came within 4 cm of the knob, else touched_not_turned; moved but no success -> turned_partly
+    if TASK in HELD:
+        z0, zs = first['z'], [t['z'] for t in track]
+        if max(zs) - z0 < 0.03:
+            return 'no_grasp'
+        if zs[-1] - z0 >= 0.03:
+            return 'still_holding'
+        p = body_pos(env, HELD[TASK])
+        near = np.linalg.norm((p - body_pos(env, 'flat_stove_1_burner'))[:2]) < 0.10
+        return 'missed_stove' if near else 'dropped'
+    moved = max(abs(t['q'] - first['q']) for t in track)
+    if moved >= 0.05:
+        return 'turned_partly'
+    return 'touched_not_turned' if min(t['d'] for t in track) < 0.04 else 'untouched'
+
+
 def sim_point(env) -> tuple[float, float]:
     # bowl_1's body centre in the upright 128 px top camera (to_npz's own projection), (row, col)
     sys.path.insert(0, str(REPO / 'experiments/libero/scripts'))
@@ -155,6 +190,8 @@ def episode(net, st, env, init_state, ins, seed: int, film: list | None) -> tupl
     bowls = ('akita_black_bowl_1_main', 'akita_black_bowl_2_main') if POINT_BODY else ()
     z0 = {b: body_pos(env, b)[2] for b in bowls}
     zmax = dict(z0)
+    stove = not bowls and TASK in STOVE
+    first, track = (stove_track(env), []) if stove else (None, None)
     pt = None if point is None else L.point_input(torch.tensor([point], dtype=torch.float32).cuda() / 16)
     for t in range(MAX_STEPS):
         if not plan:
@@ -177,9 +214,11 @@ def episode(net, st, env, init_state, ins, seed: int, film: list | None) -> tupl
         prev, (canvas, state) = state, observe(obs)
         for b in bowls:
             zmax[b] = max(zmax[b], body_pos(env, b)[2])
+        if stove:
+            track.append(stove_track(env))
         if (done and TARGET == 'bowl') or solved(env):
             return True, t + 1, point, 'none'
-    mode = failure_mode(env, z0, zmax) if bowls else 'fail'
+    mode = failure_mode(env, z0, zmax) if bowls else stove_failure(env, first, track) if stove else 'fail'
     if TARGET == 'other' and on_plate(env, 'akita_black_bowl_1'):
         return False, -1, point, mode  # steps -1: the task's own bowl ended on the plate (wrong bowl)
     return False, MAX_STEPS, point, mode
@@ -194,9 +233,10 @@ def main(run: Path, weights: str, episodes: int = 20, films: int = 2, target: st
     st = {k: v.cuda() for k, v in torch.load(run / 'stats.pt').items()}
     net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
     # an outline-variant run (verne/libero_outline.py) also holds its stage-1 outline head: unused here
-    net.load_state_dict({k: v for k, v in torch.load(run / weights).items() if not k.startswith('outline_out.')})
+    net.load_state_dict({k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out'))})
     tag = Path(weights).stem + ('' if target == 'bowl' else f'_{target}')
-    film_dir = REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{tag}'
+    film_dir = Path(os.environ['VERNE_FILM_DIR']) if os.environ.get('VERNE_FILM_DIR') else \
+        REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{tag}'  # Modal: into the run folder
     film_dir.mkdir(parents=True, exist_ok=True)
     out = {}
     for task, tokens in TASKS.items():

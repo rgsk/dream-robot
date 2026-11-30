@@ -326,3 +326,46 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   pan 18, turn_off 15.
 - All at 20k, one seed each: point free 70, outline local 74, outline free 67. Spread 7 = noise level; outline is
   no worse than points, no clear gain either; the pan (the shape case) 17/17/18. Real read needs seeds 1-2.
+
+## Stove failure types in the combined run (2026-11-30, `stove_spatial_skills_5050_local/seed0`, weights.pt)
+- rollout.py now labels stove failures: put -> no_grasp / still_holding / missed_stove / dropped; knob -> untouched /
+  touched_not_turned / turned_partly. film_failures.py takes a task filter and calls use(task) (it ran stove at 220 steps before).
+- Re-filmed the 10 stove failures: 4 succeed on replay (borderline). The 6 left: pan no_grasp 2 + dropped 1, moka no_grasp 2, turn_off turned_partly 1.
+- Films: the put failures pick the WRONG object or switch skill. Pan ep0 goes to the moka pot and tips it; pan ep3 moves
+  between moka and pan; moka ep2 presses the knob (stove turns red) instead of fetching the pot. Stove skills get no point.
+- Read: the stove failures are about which object to take, not grasping. Spatial's 15 no_grasp are the grasp component.
+
+## Grasp-target component (2026-11-30, `stove_spatial_grasp_free` -> `stove_spatial_skills_grasp`, libero_grasp.py)
+- Stage 1 adds a grasp head: offset to where the hand closes (in the hand frame) + steps until the close, labelled
+  on every open frame. 'free' linear readout, then kept on in stage 2. Otherwise as the 109/140 base.
+- Stage 1 (5k): grasp 2.3 cm (mean guess 13.4), steps 8.7; pointing 97.4% (base 97.7). In stage 2 it held 2.2 cm, pointing 98.3%.
+- By distance to the close (scratch_nov/libero/grasp/near_far.py): 0-8 steps 1.9 cm while 3.0 cm remains (only a
+  little better than "close here"); moka / pan near the close are WORSE than that; 32+ steps 2.8 of 27 cm. Steps
+  0-8: off 6.3. A constant ~2 cm error, so the loss was mostly spent on far frames.
+- Official, 10 per task: **109/140** (= base). Spatial 75 (79), no_grasp 17 (15), drawer 7 (4); stove 34/40 (30).
+  In-run 20-episode evals lagged the base (0, 3, 14, 15 vs 2, 12, 14, 16).
+- Read: the component isn't good near the close, where grasps fail, so this neither confirms nor refutes. Next = labels only
+  within 16 steps of the close + a two-layer head (Modal).
+
+## Grasp near 16 (2026-12-01, `stove_spatial_grasp_near16_free` -> `stove_spatial_skills_grasp_near16`, run B)
+- Grasp labels only within 16 steps of the close, linear head. Stage 1 (local, 5k): 0-8 steps 1.6 cm while 3.0 cm
+  remains (first run 1.9), steps off 2.0 (6.3); 8-16 steps 1.8 cm (9.0 remains); pointing 97.2%. Training fits about 0.5 cm:
+  part of the 1.6 cm is where the human chose to grip the rim.
+- Stage 2 on Modal (20k): seed 0 on an A100 with frames in host memory (~1.6 min / 1000 steps), seed 1 on an L40S with frames
+  on the GPU (63 s / 1000; local 4060 ~50). End of stage 2: 0-8 steps 1.5 cm (2.5 remains), pointing 98.1%.
+- Official, 10 per task (seed 0 rolled out on Modal, seed 1 locally):
+  | | base s0 | near16 s0 | near16 s1 |
+  | total | 109 | **114** | **116** |
+  | Spatial | 79 | 82 | 83 |
+  | Spatial no_grasp | 15 | 12 | 10 |
+  | drawer | 4 | 6 | 7 |
+  | stove | 30 | 32 | 33 |
+- Read: both seeds beat the base on every row and no_grasp falls. Each gain is small (10 eps/task), but the two seeds
+  agree. The grasp component worked once it was accurate near the close (all-frames run: 109, no gain).
+- Seed 0's 26 failures re-filmed locally (film_failures.py): 8 succeed on replay. Spatial no_grasp (8 of them): right bowl, but the grip
+  is off: drawer x3 closes and lifts away with the bowl still in the drawer; ramekin / cookie box: the rim tilts or slides out.
+  Pan no_grasp x3: goes to the MOKA POT (no point for stove skills). Pan dropped / still_holding, turn_off hovers over the
+  burner, missed_plate x3 releases at the plate's edge.
+  Next levers: a point for the stove skills, a sharper grasp spot (two-layer head, run A), destination pointing.
+- VERNE_COMPILE=1 (stage 2 and grasp stage 1 steps compiled as CUDA graphs, fused AdamW; off by default): local 4060,
+  3000 steps of stage 2 + grasp: 160 s -> 129 s including compile, same loss curves. Not yet timed on Modal.

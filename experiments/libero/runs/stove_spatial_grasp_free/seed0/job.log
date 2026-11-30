@@ -1,0 +1,14 @@
+200040 rows (14374 held out); grasp-labelled 81296 train, 5688 held out; label mean [0.012501445598900318, 0.03458378463983536, 0.12372520565986633, 29.714353561401367] std [0.08973220735788345, 0.08678184449672699, 0.07846198976039886, 21.305438995361328]
+step     0  position 51.4335 grasp 1.3739   pointing err 2.66 right 0.408   grasp 53.5 cm (mean guess 13.4), 64.1 steps  [drawer 46.1  bowl 56.2  moka 45.5  pan 45.3]
+step   500  position 0.5912 grasp 0.1691   pointing err 0.64 right 0.899   grasp 4.1 cm (mean guess 13.4), 8.6 steps  [drawer 3.6  bowl 4.1  moka 3.8  pan 5.0]
+step  1000  position 0.4358 grasp 0.1680   pointing err 0.50 right 0.934   grasp 3.6 cm (mean guess 13.4), 8.2 steps  [drawer 3.2  bowl 3.4  moka 4.4  pan 5.2]
+step  1500  position 0.2618 grasp 0.0620   pointing err 0.37 right 0.950   grasp 3.3 cm (mean guess 13.4), 7.9 steps  [drawer 3.1  bowl 3.1  moka 4.8  pan 3.6]
+step  2000  position 0.1917 grasp 0.0529   pointing err 0.32 right 0.954   grasp 2.9 cm (mean guess 13.4), 8.8 steps  [drawer 2.4  bowl 3.0  moka 3.1  pan 3.2]
+step  2500  position 0.1251 grasp 0.0422   pointing err 0.31 right 0.961   grasp 2.9 cm (mean guess 13.4), 8.3 steps  [drawer 2.5  bowl 2.9  moka 3.5  pan 2.7]
+step  3000  position 0.2223 grasp 0.0426   pointing err 0.23 right 0.966   grasp 2.5 cm (mean guess 13.4), 9.5 steps  [drawer 1.8  bowl 2.5  moka 3.0  pan 3.0]
+step  3500  position 0.0673 grasp 0.0350   pointing err 0.21 right 0.973   grasp 2.5 cm (mean guess 13.4), 8.4 steps  [drawer 1.9  bowl 2.5  moka 2.9  pan 2.6]
+step  4000  position 0.1093 grasp 0.0302   pointing err 0.19 right 0.973   grasp 2.4 cm (mean guess 13.4), 8.4 steps  [drawer 2.0  bowl 2.3  moka 2.9  pan 2.6]
+step  4500  position 0.0985 grasp 0.0287   pointing err 0.17 right 0.973   grasp 2.3 cm (mean guess 13.4), 8.8 steps  [drawer 1.9  bowl 2.3  moka 2.9  pan 2.5]
+step  5000  position 0.0787 grasp 0.0237   pointing err 0.16 right 0.974   grasp 2.3 cm (mean guess 13.4), 8.7 steps  [drawer 1.8  bowl 2.3  moka 2.9  pan 2.6]
+done: experiments/libero/runs/stove_spatial_grasp_free/seed0
+------ FINISHED ------
