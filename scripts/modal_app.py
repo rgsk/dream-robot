@@ -285,7 +285,7 @@ def libero_skills(name: str = 'skills_spread', init: str = 'position_spread/seed
 # hidden: a two-layer grasp head of that width (0 = linear, the first run's).
 @app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
 def libero_grasp_position(name: str = 'stove_spatial_grasp_free', steps: int = 5000, seed: int = 0, near: int = 0,
-                          hidden: int = 0, suite: str = 'stove_spatial_5050'):
+                          hidden: int = 0, suite: str = 'stove_spatial_5050', source: str = 'all'):
     # -> <name>/seed<k>/ on the LIBERO runs Volume (job log in the dashboard, log.json, weights.pt, ckpt/)
     import os
     from pathlib import Path
@@ -298,7 +298,7 @@ def libero_grasp_position(name: str = 'stove_spatial_grasp_free', steps: int = 5
     from dream_robot.policies.verne import libero_grasp
 
     try:
-        libero_grasp.stage1_job(Path(f'{R}/experiments/libero/runs/{name}/seed{seed}'), steps, seed, near=near, hidden=hidden)
+        libero_grasp.stage1_job(Path(f'{R}/experiments/libero/runs/{name}/seed{seed}'), steps, seed, near=near, hidden=hidden, source=source)
     finally:
         libero_runs.commit()
 
@@ -306,7 +306,7 @@ def libero_grasp_position(name: str = 'stove_spatial_grasp_free', steps: int = 5
 @app.function(image=libero_train_image, gpu=GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
 def libero_grasp_skills(name: str = 'stove_spatial_skills_grasp', init: str = 'stove_spatial_grasp_free/seed0',
                         steps: int = 20000, seed: int = 0, near: int = 0, hidden: int = 0,
-                        suite: str = 'stove_spatial_5050'):
+                        suite: str = 'stove_spatial_5050', source: str = 'all'):
     # -> <name>/seed<k>/ (log.json, weights.pt, stats.pt, ckpt/ with weights_step<N>.pt every 5000). No in-run evals
     # here (no LIBERO venv in this image): score with libero_rollout after
     import os
@@ -322,7 +322,7 @@ def libero_grasp_skills(name: str = 'stove_spatial_skills_grasp', init: str = 's
 
     runs_dir = Path(f'{R}/experiments/libero/runs')
     try:
-        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden)
+        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden, source=source)
     finally:
         libero_runs.commit()
 
@@ -333,7 +333,7 @@ BIG_GPUS = ['A100-40GB', 'L40S', 'A100-80GB']  # >= 40 GB: the combined suite's 
 @app.function(image=libero_train_image, gpu=BIG_GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
 def libero_grasp_skills_gpu(name: str = 'stove_spatial_skills_grasp', init: str = 'stove_spatial_grasp_free/seed0',
                         steps: int = 20000, seed: int = 0, near: int = 0, hidden: int = 0,
-                        suite: str = 'stove_spatial_5050'):
+                        suite: str = 'stove_spatial_5050', source: str = 'all'):
     # as libero_grasp_skills, but the ~20 GB of frames on the GPU (2026-12-01: on the A100 with frames in host memory
     # the GPU sat at ~35%, 2.3 GB used, ~1.6 min / 1000 steps vs ~0.85 on the local 4060). Big cards only.
     # -> <name>/seed<k>/ (log.json, weights.pt, stats.pt, ckpt/ with weights_step<N>.pt every 5000). No in-run evals
@@ -351,7 +351,7 @@ def libero_grasp_skills_gpu(name: str = 'stove_spatial_skills_grasp', init: str 
 
     runs_dir = Path(f'{R}/experiments/libero/runs')
     try:
-        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden)
+        libero_grasp.stage2_job(runs_dir / name / f'seed{seed}', runs_dir / init, steps, seed, near=near, hidden=hidden, source=source)
     finally:
         libero_runs.commit()
 

@@ -26,6 +26,8 @@ experiments/**/*.log
 # a run.py job log is short (losses, scores, probe): it is the run's readable record
 !experiments/verne/runs/**/job.log
 experiments/**/*.pid
+# in-run eval stderr (robosuite / EGL warnings): noise, never the record
+experiments/**/evals.err
 checkpoints/
 *.pt
 *.ckpt

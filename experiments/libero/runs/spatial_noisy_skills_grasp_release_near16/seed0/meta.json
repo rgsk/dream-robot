@@ -1,0 +1,28 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 20000,
+ "seed": 0,
+ "init": "experiments/libero/runs/spatial_noisy_grasp_release_near16_free/seed0",
+ "suite": "libero_spatial_noisy",
+ "position": 1.0,
+ "grasp": 1.0,
+ "readout": "free",
+ "near": 16,
+ "hidden": 0,
+ "source": "all",
+ "release": true,
+ "compile": false,
+ "actions": "option B: aiming hand poses relative to the chunk start + grip + progress",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "plate",
+  "bowl",
+  "to_plate",
+  "to_bowl"
+ ],
+ "snapshot_every": 5000,
+ "full_every": 5000,
+ "started": "2026-12-01 01:41:05"
+}

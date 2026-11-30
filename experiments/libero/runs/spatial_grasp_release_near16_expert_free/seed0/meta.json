@@ -1,0 +1,23 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 5000,
+ "seed": 0,
+ "readout": "free",
+ "grasp": "free",
+ "near": 16,
+ "hidden": 0,
+ "source": "expert",
+ "release": true,
+ "compile": false,
+ "suite": "libero_spatial_human_expert_noisy_5050",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "plate",
+  "bowl",
+  "to_plate",
+  "to_bowl"
+ ],
+ "started": "2026-12-01 02:15:28"
+}

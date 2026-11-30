@@ -369,3 +369,30 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   Next levers: a point for the stove skills, a sharper grasp spot (two-layer head, run A), destination pointing.
 - VERNE_COMPILE=1 (stage 2 and grasp stage 1 steps compiled as CUDA graphs, fused AdamW; off by default): local 4060,
   3000 steps of stage 2 + grasp: 160 s -> 129 s including compile, same loss curves. Not yet timed on Modal.
+
+## Grasp + release components on human-only data (2026-12-01, `spatial_noisy_grasp_release_near16_free` -> `spatial_noisy_skills_grasp_release_near16`)
+- Base: spatial_skills_noisy_local 79/100 (human + noisy replays; no_grasp 13: drawer 5, ramekin 4; missed_plate 7).
+- New release head (libero_grasp.py, release=True): the mirror of the grasp head. Held rows within 16 steps of the
+  open -> the offset to where the hand will open + the steps until then. Linear readout, stage 1 with point + grasp.
+- Stage 1 (5k, local ~5 min): grasp last 8 steps 2.3 cm (3.5 to go); release last 8 steps 1.8 cm vs 1.3 to go
+  (WORSE than "open here"), 8-16 steps 2.2 vs 6.7; pointing 94.9%. Grasp training loss ~mm vs held-out 2.6 cm: overfit.
+- Stage 2 (20k local ~22 min): in-run /20: 7, 10, 14, 13. End: grasp 0-8 2.1 cm (4.0 to go), release 0-8 1.8 (1.4).
+- Official, 10 per task: **75/100** (79). Without the ramekin 74/90 = base 74/90; no_grasp 14 (13), missed_plate 6 (7).
+  on_ramekin **1/10** (5): all 9 fail again on replay; films: fingers land off-centre on the raised bowl's rim and tip
+  it off the ramekin (6 no_grasp), or hold it tilted and miss the plate (3).
+- Read: on human-only labels neither component got accurate where the failures happen, so no gain (as the thesis
+  predicts). The ramekin drop may be one seed, or the grasp target pulling toward the average grip height. Spatial
+  50/50 stage 1 (spatial_grasp_near16_free, same day): expert grips 1.0 cm in the last 8 steps vs human 2.1 -> expert-only labels next.
+
+## Expert-only data + grasp head (2026-12-01, `spatial_expert_grasp_near16_free` -> `spatial_expert_skills_grasp_near16`)
+- Release head dropped on expert data: the expert's demos never open (episode ends at success, bowl still gripped);
+  its only "opens" are re-grasps after a miss -> a release head trained there learns the wrong event (the 50/50 run
+  spatial_grasp_release_near16_expert_free has that flaw: grasp 0.7 cm on expert / 2.8 human, unused).
+- Stage 1 (expert noisy demos only, point + grasp near 16, 5k local): grasp last 8 steps **0.6 cm** (3.2 to go),
+  8-16 steps 0.7 (8.3); pointing 99.8%. The sharpest component yet: one consistent teacher.
+- Stage 2 (as the 92 base: 20k, init from the new stage 1): in-run /20: 7, 14, 19, final 20 (base 16 at the end).
+  End: grasp 0-8 0.5 cm, steps 1.3; pointing 99.9%.
+- Official, 10 per task: **96/100** (base 92, its best checkpoint 93). 8 tasks 10/10; failures between_plate_and_ramekin
+  3 (no_grasp 2, dropped 1) + next_to_plate 1 (no_grasp). missed_plate 2 -> 0. One seed.
+- Read (today's three grasp runs): the gain follows how accurate the component is near the close: ~2 cm none, 1.5 cm
+  +5-7, 0.5 cm +4 on a 92 base. Next: seed 1; the 'between' task's failures.

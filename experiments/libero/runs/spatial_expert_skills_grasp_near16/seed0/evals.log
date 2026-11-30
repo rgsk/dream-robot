@@ -1,0 +1,4 @@
+weights_step5000.pt 7/20 {'no_grasp': 12, 'still_holding': 1} (87 s)
+weights_step10000.pt 14/20 {'no_grasp': 3, 'dropped': 1, 'still_holding': 1, 'missed_plate': 1} (85 s)
+weights_step15000.pt 19/20 {'dropped': 1} (84 s)
+weights.pt 20/20 {} (60 s)

@@ -1,0 +1,17 @@
+62190 rows (5146 held out); grasp-labelled 8716 train, 800 held out; label mean [0.0013905081432312727, -0.0024573521222919226, 0.05075927823781967, 8.444355010986328] std [0.012900503352284431, 0.011875409632921219, 0.02995418943464756, 4.627513885498047]
+release-labelled 1692 train, 0 held out
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pathlib import Path; from dream_robot.policies.verne import libero_grasp as G; G.stage1_job(Path('experiments/libero/runs/spatial_expert_grasp_release_near16_free/seed0'), 5000, 0, near=16, hidden=0, source='all', release=True)
+                                                                                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/codes/ml/dream-robot/dream_robot/policies/verne/libero_grasp.py", line 262, in stage1_job
+    run = stage1(d, steps, seed=seed, ckpt=out / 'ckpt', hidden=hidden, release=release)
+  File "/home/rahul/Documents/codes/ml/dream-robot/dream_robot/policies/verne/libero_grasp.py", line 239, in stage1
+    r = grasp_val(net, d, k='r') if release else {}
+        ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/rahul/Documents/codes/ml/dream-robot/.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/rahul/Documents/codes/ml/dream-robot/dream_robot/policies/verne/libero_grasp.py", line 173, in grasp_val
+    pred, true = torch.cat(preds), getattr(d, f'{k}_raw')[torch.tensor(rows, device=d.state.device)]
+                 ~~~~~~~~~^^^^^^^
+ValueError: torch.cat(): expected a non-empty list of Tensors
