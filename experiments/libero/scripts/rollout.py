@@ -94,8 +94,10 @@ def load_policy(run: Path, weights: str):
         from dream_robot.policies.verne import libero_grasp as G
         gm = json.loads((run / 'grasp_model.json').read_text())
         # VERNE_GRASP_THRESHOLD: score at another gate threshold (> 1: the grasp input never on)
-        GRASP = G.GraspInput(REPO / gm['run'], float(os.environ.get('VERNE_GRASP_THRESHOLD', gm.get('threshold', 0.5))))
-        net = G.GraspInputVerne().cuda().eval()
+        th = float(os.environ.get('VERNE_GRASP_THRESHOLD', gm.get('threshold', 0.5)))
+        comp = gm.get('kind') == 'components'  # + the live points (bowl, plate) and visibility
+        GRASP = (G.ComponentInput if comp else G.GraspInput)(REPO / gm['run'], th)
+        net = G.GraspInputVerne(G.COMP_IN if comp else G.GRASP_IN).cuda().eval()
     else:
         GRASP = None
         net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
@@ -254,7 +256,8 @@ def main(run: Path, weights: str, episodes: int = 20, films: int = 2, target: st
     # an outline-variant run (verne/libero_outline.py) also holds its stage-1 outline head: unused here
     net = load_policy(run, weights)
     tag = Path(weights).stem + ('' if target == 'bowl' else f'_{target}') + \
-        (f'_th{os.environ["VERNE_GRASP_THRESHOLD"]}' if os.environ.get('VERNE_GRASP_THRESHOLD') else '')
+        (f'_th{os.environ["VERNE_GRASP_THRESHOLD"]}' if os.environ.get('VERNE_GRASP_THRESHOLD') else '') + \
+        (f'_off{os.environ["VERNE_COMPONENTS_OFF"].replace(",", "_")}' if os.environ.get('VERNE_COMPONENTS_OFF') else '')
     film_dir = Path(os.environ['VERNE_FILM_DIR']) if os.environ.get('VERNE_FILM_DIR') else \
         REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{tag}'  # Modal: into the run folder
     film_dir.mkdir(parents=True, exist_ok=True)

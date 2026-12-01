@@ -429,3 +429,17 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   The input drives the final descent + close ("go" signal), not only the spot.
 - Gate threshold 0.2 (same weights): **82/100** (0.3: 83), per task within 1 of 0.3, no_grasp 10 (9). The threshold
   barely matters: the remaining no_grasps are not gate misses.
+
+## Components as inputs (2026-12-01, `spatial_noisy_component_model` -> `spatial_noisy_skills_components`)
+- Component model (frozen): the grasp model + a visibility output per camera for the asked object (BCE on the seen
+  labels). Held-out: pointing 95.0% right, offset last 8 steps 0.9 cm, gate 97.6% (recall 91%), visible top 100% /
+  wrist 97.0%. Compiled: 16 s / 500 steps (23 uncompiled).
+- Policy: state + 16 = bowl + plate x top + wrist x [row, col, visible] (zeros when not visible) + grasp [offset, gate].
+  Training feeds the model's OWN precomputed outputs (points, visibility, gate; offset = the demo's own close + noise).
+  Train vs held-out outputs: bowl err 0.19/0.22 vs 0.21/0.27 patches (top/wrist), plate 0.06/0.17 vs 0.08/0.23: no
+  memorisation gap. 20k compiled at ~20 s / 1000 steps.
+- Official, 10 per task: **90/100** vs grasp input 83, base 79. no_grasp 7, dropped 2, missed_plate **1** (6 / 7);
+  ramekin 6/10 (3), 7 tasks 9/10, 3 tasks 10/10. One seed.
+- Input-off checks (same weights, VERNE_COMPONENTS_OFF): plate points off **9/100** (missed_plate 45, still_holding 20,
+  no_grasp 14, dropped 12); bowl points off **16/100** (no_grasp 76). The policy depends on both live points: the plate
+  point drives the place / release, the live bowl point the grasp (the start point + grasp input alone no longer suffice).
