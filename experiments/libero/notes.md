@@ -512,3 +512,14 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   on_ramekin 3/10. So input wiring is NOT the whole story: this run differs from the 90 / 91 runs (both sides,
   ramekin 6/10) by its init (the component model's trunk instead of the point-only stage 1) and the grasp side loss.
   Suspect: starting the policy from the component model's weights. One seed each throughout.
+
+## The 94 recipe, seed 1 (2026-12-01, local, 4060)
+- Recipe: outline + grasp inputs (frozen outline component model) to both patches and actions; policy init = point-only
+  stage 1; stage-2 pointing loss on; data = human + noisy replays (libero_spatial_noisy).
+- Component model seed 1 (`spatial_noisy_outline_model_10k/seed1`, 10k): IoU 0.74 / 0.71 (seed 0 0.75 / 0.71), gate
+  acc 97.5% recall 89%. Policy seed 1 (`spatial_noisy_skills_outline/seed1`, 20k): val 0.250 (seed 0 0.229).
+- Official, 10 per task: **94/100** (seed 0 94). no_grasp 5, dropped 1, missed_plate 0; ramekin 7/10, next_to_plate
+  8, drawer 9, 7 tasks 10/10. Two seeds: 94, 94 (points as inputs: 90, 91).
+- Bug fixed on the way: stage2_components_job overwrote its `outline` loss weight with the model's kind, so an outline
+  model forced the policy's outline head + loss on (init load failed). Seed 0 predates it; the other outline runs
+  passed outline=1.0 explicitly, so their records stand. Eval outside a chain needs VERNE_LIBERO_SUITE set.

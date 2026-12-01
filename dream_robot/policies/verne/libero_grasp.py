@@ -812,9 +812,9 @@ def stage2_components_job(out: Path, init: Path, model: Path, steps: int = 20000
     # grasp_aux: the policy's own grasp loss weight (offset to the average spot near the close + gate, as the component
     # model's; init a stage 1 that has those heads, e.g. the outline component model itself, heads kept)
     out.mkdir(parents=True, exist_ok=True)
-    outline = torch.load(Path(model) / 'grasp_stats.pt').get('outline', False)
-    n_in = OUTLINE_IN if outline else COMP_IN
-    kind = 'outline' if outline else 'components'
+    is_outline = torch.load(Path(model) / 'grasp_stats.pt').get('outline', False)  # the MODEL's kind (not the loss weight)
+    n_in = OUTLINE_IN if is_outline else COMP_IN
+    kind = 'outline' if is_outline else 'components'
     (out / 'grasp_model.json').write_text(json.dumps({'run': str(model), 'threshold': threshold, 'kind': kind,
                                                       'action_only': action_only}))
     if not (out / 'meta.json').exists():
