@@ -1,0 +1,27 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 10000,
+ "seed": 0,
+ "readout": "free",
+ "grasp": "free",
+ "near": 16,
+ "hidden": 0,
+ "source": "all",
+ "release": false,
+ "spot": "mean",
+ "gate": true,
+ "seen": false,
+ "outline": true,
+ "compile": true,
+ "suite": "libero_spatial_noisy",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "plate",
+  "bowl",
+  "to_plate",
+  "to_bowl"
+ ],
+ "started": "2026-12-01 17:17:20"
+}

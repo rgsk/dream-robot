@@ -1,0 +1,28 @@
+components precomputed for 106868 rows (44 s)
+outline components train: bowl top IoU 0.702   bowl wrist IoU 0.809   plate top IoU 0.900   plate wrist IoU 0.715   gate acc 0.997
+outline components held-out: bowl top IoU 0.659   bowl wrist IoU 0.788   plate top IoU 0.878   plate wrist IoU 0.699   gate acc 0.969
+batch rows per group [32] of [100547] rows
+step      0   action train 2.086  val 2.150   position 0.0965   pointing err 0.92 right 0.835      (2 s)
+step   1000   action train 0.358  val 0.334   position 0.2087   pointing err 0.30 right 0.940      (21 s)
+step   2000   action train 0.309  val 0.316   position 0.1648   pointing err 0.28 right 0.938      (20 s)
+step   3000   action train 0.528  val 0.280   position 0.0919   pointing err 0.26 right 0.950      (20 s)
+step   4000   action train 0.246  val 0.271   position 0.1117   pointing err 0.27 right 0.940      (20 s)
+step   5000   action train 0.275  val 0.249   position 0.2321   pointing err 0.26 right 0.946      (20 s)
+step   6000   action train 0.284  val 0.258   position 0.1211   pointing err 0.23 right 0.948      (20 s)
+step   7000   action train 0.242  val 0.261   position 0.0750   pointing err 0.20 right 0.953      (20 s)
+step   8000   action train 0.320  val 0.237   position 0.1193   pointing err 0.22 right 0.951      (20 s)
+step   9000   action train 0.246  val 0.258   position 0.0542   pointing err 0.20 right 0.956      (20 s)
+step  10000   action train 0.205  val 0.269   position 0.0432   pointing err 0.18 right 0.962      (21 s)
+step  11000   action train 0.242  val 0.239   position 0.1531   pointing err 0.16 right 0.959      (22 s)
+step  12000   action train 0.209  val 0.238   position 0.0344   pointing err 0.16 right 0.962      (22 s)
+step  13000   action train 0.235  val 0.203   position 0.0989   pointing err 0.15 right 0.958      (22 s)
+step  14000   action train 0.305  val 0.210   position 0.0649   pointing err 0.13 right 0.965      (22 s)
+step  15000   action train 0.236  val 0.241   position 0.4080   pointing err 0.13 right 0.959      (22 s)
+step  16000   action train 0.186  val 0.235   position 0.0469   pointing err 0.11 right 0.966      (22 s)
+step  17000   action train 0.250  val 0.210   position 0.0321   pointing err 0.10 right 0.970      (21 s)
+step  18000   action train 0.194  val 0.220   position 0.0099   pointing err 0.10 right 0.966      (22 s)
+step  19000   action train 0.211  val 0.229   position 0.0219   pointing err 0.10 right 0.970      (22 s)
+step  20000   action train 0.210  val 0.229   position 0.3440   pointing err 0.10 right 0.971      (22 s)
+done: experiments/libero/runs/spatial_noisy_skills_outline/seed0
+------ FINISHED ------
+CHAIN_DONE

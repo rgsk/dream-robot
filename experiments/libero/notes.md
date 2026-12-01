@@ -446,3 +446,69 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
 - Seed 1 (Modal training, scripts/modal_app.py::libero_components, ~9 s / 1000 steps on the card compiled; eval
   local): **91/100** (seed 0: 90). no_grasp 4, missed_plate 3, dropped 2; ramekin 6/10 again (both seeds), drawer 8.
   Component model seed 1 matches seed 0 (held-out bowl err 0.20/0.27 patches, gate 97.2%). Two seeds: 90.5.
+
+## Outlines in place of points (2026-12-01, `spatial_noisy_outline_model_10k` -> `spatial_noisy_skills_outline`)
+- Labels: masks_npz.py on the 10 Spatial tasks (bowl, other_bowl, plate; human demos only, ~1 min for all), summed to
+  8 x 8 per camera (fraction of each patch). At 8 x 8 a top-camera bowl touches ~4 patches, none half-covered (71% of
+  frames): the top outline is a soft blob; the shape lives in the wrist view (~16 patches). Metric: soft IoU.
+- Component model: outline head (per camera linear 64 tokens -> 64 logits, BCE on fractions) replaces the pointing loss;
+  + average-spot grasp offset + gate. 5k: IoU top 0.72 / wrist 0.67, still rising -> 10k: 0.75 / 0.71, centre err
+  0.18 / 0.36 patches; offset last 8 steps 0.9 cm; gate 96.8% (recall 85% vs 91% with points). Films of the outlines
+  (scratch_dec/masks/outlines_pred.png): right bowl every time, wrist shapes close, faint on small edge objects.
+- Precompute check: held-out soft IoU bowl top 0.66 / wrist 0.79, plate 0.88 / 0.70; gate 99.7% on training rows vs
+  96.9% held-out (the gate's training-row outputs are too good: a small train/test gap).
+- Policy: state + 260 (bowl, plate outlines x top, wrist + grasp offset + gate), else as the 90 runs (point-only
+  stage 1 init, stage-2 pointing loss still on), 20k compiled local.
+- Official, 10 per task: **94/100** (points: 90, 91). no_grasp 4, dropped 2, missed_plate **0**; 7 tasks 10/10;
+  ramekin 6/10 again (all three runs), drawer 9, next_to_plate 9. One seed.
+- Pointing loss off in stage 2 (`spatial_noisy_skills_outline_nopoint`, position=0, same init + inputs; trained on
+  Modal A10, ~14 s / 1000 steps, ~5 min): **87/100** vs 94 with it on. no_grasp 9 (4), dropped 4 (2), missed_plate 0;
+  ramekin 4/10, drawer 8. Action val 0.236 vs 0.229. One seed each, but the loss is all at the grip: the policy's own
+  pointing still helps the grasp even with the outlines fed in.
+- Outline-only POLICY stage 1 (`spatial_outline_only`, outline loss only, 10k, ~2 min): IoU top 0.85 / wrist 0.79,
+  centre err 0.11 / 0.24 (sharper than the component model's 0.75 / 0.71: no grasp heads sharing the trunk). Not used
+  yet: the user asked why the policy needs object training at all when the components feed it.
+- NO policy stage 1 (`spatial_noisy_skills_outline_noinit`: video side untrained, position 0, same 260 inputs, 20k):
+  action val 0.235 (94-run 0.229), official **85/100**. no_grasp 10, dropped 4, missed_plate 1; ramekin 3/10.
+  vs pointing stage 1 + pointing loss 94, pointing loss off 87. The components carry placing (missed_plate ~0 in all);
+  the GRIP still wants the policy's own object-trained video features. One seed each.
+- libero.stage2: position 0 now skips the pointing batch entirely (faster) and drops the pointing columns from the log.
+- Outline only in the policy's PATCHES + grasp input (`spatial_noisy_skills_outline_aux_grasp`: init the outline-only
+  stage 1 with its head, stage-2 outline loss weight 1, no pointing; only input = grasp offset + gate, true values in
+  training, the outline component model's grasp heads at rollout, gate > 0.3): outline IoU held 0.83 / 0.79 through
+  stage 2; action val 0.266 (highest of the day). Official **86/100**: 9 tasks 86/90 (94-run 88/90, 83-run 80/90;
+  drawer 10/10, first time), but on_ramekin **0/10** (no_grasp 7, wrong_bowl 3: goes to the other bowl). One seed.
+- Outlines EVERYWHERE, no pointing (`spatial_noisy_skills_outline_full`: outline-only stage 1 + stage-2 outline loss +
+  outline and grasp inputs from the component model; = the 94 run with pointing -> outlines): own outline IoU held
+  0.83 / 0.79, action val 0.258. Official **88/100**: the 9 other tasks 87/90 (94-run 88/90), drawer 8, 7 tasks 10/10;
+  on_ramekin **1/10** (no_grasp 6, dropped 3; 94-run 6/10). Outline inputs fixed the wrong-bowl (0) but not the
+  ramekin grip. Note: the inputs also enter the VIDEO side's state token, so in action batches the patches can copy the
+  fed outline; the stage-2 outline loss is computed with the inputs zeroed. Next: inputs to the action side only.
+- Inputs to the ACTION side only (`spatial_noisy_skills_outline_action_only`, else as the 88 run; video side verified
+  blind to the 260 inputs): action val 0.257, own outline IoU 0.83 / 0.79 (same as 88). Official **83/100**: 9 others
+  81/90 (88-run 87/90), no_grasp 14; on_ramekin 2/10 (no_grasp 8). One seed: the video side reading the inputs was
+  helping, mostly the grip.
+- Grasp-pretrained patches (`spatial_noisy_skills_outline_grasp_aux`: init the outline component model's own weights,
+  heads kept; stage-2 side losses outline + grasp offset + gate; inputs action side only): action val **0.217** (lowest
+  of the day), own outline 0.77 / 0.75, own grasp 0.9 cm, gate 96.5%; ~40 s / 1000 steps (3 side batches). Official
+  **86/100** (same setup without grasp pretraining: 83): no_grasp 8 (14), missed_plate 3, still_holding 2, dropped 1;
+  on_ramekin 3/10, wooden_cabinet 7. One seed.
+- Day's outline table (seed 0, one each): pointing 94 | outline everywhere 88 | outline in patches + grasp input 86 |
+  grasp-pretrained patches, action-side inputs 86 | no policy stage 1 85 | action-side inputs 83. Spread ~6 below the
+  pointing run; the ramekin (1-6/10) is most of it. Seeds needed before reading 83-88 differences.
+- Ramekin: pointing (94-run) vs outline-everywhere (88-run), all 10 episodes replayed with the hand-minus-bowl offset at
+  the first close (scratch_dec/ramekin_compare/replay.py; replays not exact: 8/10 vs 1/10). Pointing closes at
+  [2.7, -2.2, 2.8] cm (sd 1.7 / 1.9 / 0.5), bowl tilt max median 18 deg (resting 13.7 on the ramekin), 1.5 closes;
+  outline closes at [5.3, -1.5, 2.5] (+2.6 cm in x: beyond the bowl), tilt 52 deg, 3.2 closes (re-tries). Human demos
+  [1.8, -4.7, 3.8]. Wrist films: pointing's hand is right over the near rim (bowl fills the view); outline's bowl sits
+  small at the bottom edge: the fingers close on the far edge from beyond and tip the raised bowl off.
+- The 86 run with outline -> POINTING everywhere (`spatial_noisy_skills_points_grasp_aux`: init the points component
+  model's own weights, side losses pointing + grasp + gate, 16 inputs action side only): own pointing 96.4% (0.11
+  patches), grasp 0.9 cm, action val 0.242. Official **84/100** (predicted ~90, ramekin 5-7): 9 others 82/90, no_grasp
+  11, missed_plate 4; on_ramekin **2/10**. Pointing in the patches did NOT bring the ramekin back here: the common
+  factor of the low runs is the inputs on the action side only (83, 86, 84) vs both sides (88, 90, 91, 94).
+- Same with inputs on BOTH sides (`spatial_noisy_skills_points_grasp_aux_both`): training numbers = the 84 run's
+  (val 0.234, pointing 96.3%, grasp 0.9 cm). Official **86/100**: 9 others 83/90, no_grasp 8, missed_plate 5;
+  on_ramekin 3/10. So input wiring is NOT the whole story: this run differs from the 90 / 91 runs (both sides,
+  ramekin 6/10) by its init (the component model's trunk instead of the point-only stage 1) and the grasp side loss.
+  Suspect: starting the policy from the component model's weights. One seed each throughout.

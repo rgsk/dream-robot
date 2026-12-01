@@ -563,7 +563,7 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     def step_terms(net, frame, state, ins, acts, pin, xin):
         with torch.autocast('cuda', dtype=torch.bfloat16):
             la = action_loss(net, frame, state, ins, acts)
-        lp = position_loss_of(net, *pin, readout)
+        lp = position_loss_of(net, *pin, readout) if pin is not None else None  # position 0: no pointing batch at all
         lx = extra[1](net, *xin) if extra else None
         return la, lp, lx
 
@@ -579,11 +579,13 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
         batch = np.concatenate([rng.choice(g, k) for g, k in zip(groups, counts)])
         frame, state, ins, acts = batch_fn(d, torch.tensor(batch, device=dev), a_mean, a_std)
-        prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
-        names, as_target = queries(d, prow, rng)
-        la, lp, lx = terms(net, frame, state, ins, acts, position_inputs(d, prow, names, as_target),
-                           extra[0](rng) if extra else None)
-        total = la + position * lp
+        pin = None
+        if position:
+            prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
+            names, as_target = queries(d, prow, rng)
+            pin = position_inputs(d, prow, names, as_target)
+        la, lp, lx = terms(net, frame, state, ins, acts, pin, extra[0](rng) if extra else None)
+        total = la + position * lp if lp is not None else la
         if lx is not None:
             total = total + lx
         opt.zero_grad()
@@ -593,14 +595,17 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
         if step % 1000 == 0:
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
                 lv = float(np.mean([action_loss(net, *v).item() for v in val]))
-            pv = val_numbers(net, d, every=20, readout=readout)
-            log.append({'step': step, 'train': la.item(), 'val': lv, 'position': lp.item(), 'point_err': pv['err'],
-                        'point_right': pv['right']})
+            log.append({'step': step, 'train': la.item(), 'val': lv})
+            pline = ''
+            if position:  # pointing columns only when the pointing loss is on
+                pv = val_numbers(net, d, every=20, readout=readout)
+                log[-1] |= {'position': lp.item(), 'point_err': pv['err'], 'point_right': pv['right']}
+                pline = f'position {lp.item():.4f}   pointing err {pv["err"]:.2f} right {pv["right"]:.3f}   '
+
             xv, xline = extra_val(net) if extra_val else ({}, '')
             log[-1] |= xv | ({'extra': lx.item()} if lx is not None else {})
-            print(f'step {step:6d}   action train {la.item():.3f}  val {lv:.3f}   position {lp.item():.4f}   '
-                  f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}   {xline}   ({time.time() - t_last:.0f} s)',
-                  flush=True)
+            print(f'step {step:6d}   action train {la.item():.3f}  val {lv:.3f}   {pline}{xline}   '
+                  f'({time.time() - t_last:.0f} s)', flush=True)
             t_last = time.time()
             if ckpt is not None:
                 echo_evals(ckpt.parent, eval_seen)

@@ -64,6 +64,13 @@ batches). Policy input (COMP_IN = 16): per object (bowl, plate) per camera (top,
 (zeros when visibility < 0.5), then the grasp input [offset / 5 cm, gate]. Training feeds the frozen model's OWN
 outputs (precomputed once over all rows) for the points, visibility and gate; the offset stays the demo's own close
 (+ noise), so it explains the actions. Bowl query: 'bowl' + the start point; plate query: 'plate', no point.
+
+Outlines in place of points (2026-12-01, after components 90 / 91): the component model draws each object's OUTLINE
+instead of pointing at it, and the policy reads the outline exactly as it read the points (in the state). Labels:
+experiments/libero/scripts/masks_npz.py (32 x 32 cells per camera, human demos only), summed to the 8 x 8 patch grid:
+per patch the fraction showing the object. Head (outline=True): per camera one linear layer on its 64 tokens flattened
+-> 64 logits (as pos_free), BCE against the fractions, on stage 1's pointing queries (human rows); no pointing loss.
+Policy input (OUTLINE_IN = 260): bowl, plate x top, wrist x 64 probabilities, then the grasp input.
 """
 
 import json
@@ -83,11 +90,13 @@ HEADS = ('outline_out.', 'grasp_out')  # grasp_out., grasp_out2.  # training-onl
 
 
 class GraspVerne(Verne):
-    def __init__(self, hidden: int = 0, release: bool = False, n_out: int = 4, seen: bool = False):
+    def __init__(self, hidden: int = 0, release: bool = False, n_out: int = 4, seen: bool = False, outline: bool = False):
         # n_out: the label numbers (4: offset + steps; 3: spot='mean') + 1 with the gate; seen: the visibility head
         super().__init__(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels')
         if seen:
             self.pos_seen = nn.ModuleList([nn.Linear(64 * D_VIDEO, 1) for _ in CAMERAS])
+        if outline:  # not 'outline_out' (rollout.py drops that name from policy weights): 'outline8'
+            self.outline8 = nn.ModuleList([nn.Linear(64 * D_VIDEO, 64) for _ in CAMERAS])
         self.grasp_out = nn.ModuleList([nn.Linear(64 * D_VIDEO, hidden or n_out) for _ in CAMERAS])
         if hidden:
             self.grasp_out2 = nn.Sequential(nn.GELU(), nn.Linear(hidden, n_out))
@@ -106,6 +115,11 @@ class GraspVerne(Verne):
         flat = [x[:, :, cols].flatten(1) for cols in CAMERAS.values()]
         pos = torch.cat([self.pos_free[i](f).float() for i, f in enumerate(flat)], 1)
         return pos, torch.cat([self.pos_seen[i](f).float() for i, f in enumerate(flat)], 1)
+
+    def outline(self, frame, state, ins):
+        # the named object's outline: logits [B, 2 cams, 64] (8 x 8 patches, row-major), per patch "shows the object"
+        x = self.video_side(frame, state, ins)[1].view(len(frame), 8, 16, D_VIDEO)
+        return torch.stack([self.outline8[i](x[:, :, cols].flatten(1)).float() for i, cols in enumerate(CAMERAS.values())], 1)
 
     def grasp(self, frame, state, ins):
         # -> [B, 4] std units: offset (x, y, z in the hand frame), steps to the close ([B, 3], no steps: spot='mean')
@@ -305,6 +319,72 @@ def show(v: dict, name: str = 'grasp') -> str:
             f'[{groups}]  [{near}]{teach}')
 
 
+def outline_labels(d):
+    # d.mask8 [N, LABELS, 2, 64] float16: per patch the fraction showing each label (human rows, masks_npz.py), zeros
+    # elsewhere; d.o_rows / d.o_val_rows: rows with masks (train / held out)
+    n = len(d.val)
+    d.mask8 = torch.zeros(n, len(L.LABELS), 2, 64, dtype=torch.float16)
+    has = np.zeros(n, bool)
+    for t, name in enumerate(d.tasks):
+        rows = np.flatnonzero(d.task == t)
+        path = L.REPO / f'data/libero/masks/{name}.npz'
+        if not path.exists() or d.episode[rows].max() >= 1000:  # noisy replays: no sim states, no masks
+            continue
+        z = np.load(path)
+        names = [str(x) for x in z['names']]
+        m = z['masks'][:, [names.index(k) for k in L.LABELS]]  # [R, LABELS, 2, 32, 32] 0-16
+        assert len(m) == len(rows), name
+        m = m.reshape(len(m), len(L.LABELS), 2, 8, 4, 8, 4).sum((4, 6)) / 256  # -> 8 x 8 patch fractions
+        d.mask8[rows] = torch.tensor(m.reshape(len(m), len(L.LABELS), 2, 64), dtype=torch.float16)
+        has[rows] = True
+    d.mask8 = d.mask8.to(d.state.device)
+    d.o_rows = np.flatnonzero(has & ~d.val & d.seen.any((1, 2)).cpu().numpy())
+    d.o_val_rows = np.flatnonzero(has & d.val & d.seen.any((1, 2)).cpu().numpy())
+    return d
+
+
+def outline_inputs(d, rows, rng):
+    # stage 1's pointing queries on rows with masks -> (frame, state, words, target [B, 2, 64])
+    labels, as_target = L.queries(d, rows, rng)
+    return (L.frames(d, rows), L.states(d, rows, L.points(d, rows, labels)), L.label_words(labels, as_target),
+            d.mask8[rows, labels].float())
+
+
+def outline_loss_of(net, f, s, ins, target):
+    with torch.autocast('cuda', dtype=torch.bfloat16):
+        logit = net.outline(f, s, ins)
+    return nn.functional.binary_cross_entropy_with_logits(logit.float(), target)
+
+
+@torch.no_grad()
+def outline_val(net, d, n: int = 1024, seed: int = 0) -> dict:
+    # held-out queries: soft IoU (sum min(p, t) / sum max(p, t): the fractions are mostly < 0.5 at 8 x 8, a bowl in the
+    # top camera touches ~4 patches) per camera, where the label shows; and the outline's
+    # centre error (patches, probability-weighted mean vs the fraction-weighted mean)
+    net.eval()
+    rng = np.random.default_rng(seed)
+    rows = torch.tensor(rng.choice(d.o_val_rows, n), device=d.state.device)
+    ious, errs = [[], []], [[], []]
+    at = torch.stack(torch.meshgrid(torch.arange(8.), torch.arange(8.), indexing='ij'), -1).view(64, 2).to(rows.device) + 0.5
+    for i in range(0, n, 256):
+        f, s_, ins, t = outline_inputs(d, rows[i:i + 256], rng)
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            p = torch.sigmoid(net.outline(f, s_, ins).float())
+        for c in range(2):
+            shows = t[:, c].sum(1) > 0
+            a, b = p[shows, c], t[shows, c]
+            ious[c].append((torch.minimum(a, b).sum(1) / torch.maximum(a, b).sum(1).clamp(min=1e-6)).cpu())
+            cp = (p[shows, c, :, None] * at).sum(1) / p[shows, c].sum(1, keepdim=True).clamp(min=1e-6)
+            ct = (t[shows, c, :, None] * at).sum(1) / t[shows, c].sum(1, keepdim=True)
+            errs[c].append((cp - ct).norm(dim=1).cpu())
+    net.train()
+    out = {}
+    for c, cam in enumerate(('top', 'wrist')):
+        out[f'outline_iou_{cam}'] = float(torch.cat(ious[c]).mean())
+        out[f'outline_err_{cam}'] = float(torch.cat(errs[c]).mean())
+    return out
+
+
 @torch.no_grad()
 def seen_val(net, d, n: int = 1024, seed: int = 0) -> dict:
     # held-out (row, label) queries as stage 1 asks them: visibility accuracy per camera
@@ -324,7 +404,7 @@ def seen_val(net, d, n: int = 1024, seed: int = 0) -> dict:
 
 
 def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int = 0, ckpt=None,
-           hidden: int = 0, release: bool = False, seen: bool = False) -> dict:
+           hidden: int = 0, release: bool = False, seen: bool = False, outline: bool = False) -> dict:
     # libero.stage1 (free readout) + the grasp loss on gB labelled demo rows a step (+ the gate loss on gB training
     # rows, when grasp_labels made d.gate; + the visibility loss on the pointing batch, seen=True)
     torch.manual_seed(seed)
@@ -332,7 +412,7 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
     dev = d.state.device
     train_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
     gate = hasattr(d, 'gate')
-    net = GraspVerne(hidden, release, d.g_dims + gate, seen).to(dev)
+    net = GraspVerne(hidden, release, d.g_dims + gate, seen, outline).to(dev)
     opt = L.optimizer(net, lr)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
     t_last = time.time()
@@ -340,7 +420,9 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
     def step_terms(net, pin, gin, rin, tin):  # one compiled graph with VERNE_COMPILE=1 (libero.py)
         lr_ = release_loss_of(net, *rin) if rin is not None else None
         lt = gate_loss_of(net, *tin) if tin is not None else None
-        if seen:  # one forward for the point and its visibility
+        if outline:  # the outline in place of the point
+            lp = outline_loss_of(net, *pin)
+        elif seen:  # one forward for the point and its visibility
             f, st_, ins, target, vis = pin
             with torch.autocast('cuda', dtype=torch.bfloat16):
                 pos, logit = net.point_seen(f, st_, ins)
@@ -354,18 +436,22 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
     for step in range(start, steps + 1):
         lr_mod.checkpoint(ckpt, step, steps, 1000, net, opt, step, rng, log)
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
-        rows = torch.tensor(rng.choice(train_rows, B), device=dev)
-        names, as_target = L.queries(d, rows, rng)
+        rows = torch.tensor(rng.choice(d.o_rows if outline else train_rows, B), device=dev)
+        if outline:
+            pin = outline_inputs(d, rows, rng)
+        else:
+            names, as_target = L.queries(d, rows, rng)
+            pin = L.position_inputs(d, rows, names, as_target)
         rin = release_batch(d, torch.tensor(rng.choice(d.r_rows, gB), device=dev)) if release else None
         tin = gate_batch(d, torch.tensor(rng.choice(d.gate_rows, gB), device=dev)) if gate else None
-        lp, lg, lr_, lt = terms(net, L.position_inputs(d, rows, names, as_target),
+        lp, lg, lr_, lt = terms(net, pin,
                                 grasp_batch(d, torch.tensor(rng.choice(d.g_rows, gB), device=dev)), rin, tin)
         opt.zero_grad()
         (lp + lg + (lr_ if lr_ is not None else 0) + (lt if lt is not None else 0)).backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), lr_mod.CLIP)
         opt.step()
         if step % 500 == 0:
-            v = L.val_numbers(net, d, readout='free')
+            v = outline_val(net, d) if outline else L.val_numbers(net, d, readout='free')
             g = grasp_val(net, d)
             r = grasp_val(net, d, k='r') if release else {}
             t = (gate_val(net, d) if gate else {}) | (seen_val(net, d) if seen else {})
@@ -374,31 +460,38 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
             rel = f'   {show(r, "release")}' if release else ''
             if gate:
                 rel += f'   gate {lt.item():.3f} acc {t["gate_acc"]:.3f} recall {t["gate_recall"]:.3f} precision {t["gate_precision"]:.3f}'
+            if outline:
+                rel += (f'   outline IoU top {v["outline_iou_top"]:.3f} wrist {v["outline_iou_wrist"]:.3f}  centre err '
+                        f'{v["outline_err_top"]:.2f} / {v["outline_err_wrist"]:.2f}')
             if seen:
                 rel += f'   visible acc top {t["seen_acc_top"]:.3f} wrist {t["seen_acc_wrist"]:.3f}'
-            print(f'step {step:5d}  position {lp.item():.4f} grasp {lg.item():.4f}   pointing err {v["err"]:.2f} '
-                  f'right {v["right"]:.3f}   {show(g)}{rel}   ({time.time() - t_last:.0f} s)', flush=True)
+            pv = '' if outline else f'pointing err {v["err"]:.2f} right {v["right"]:.3f}'
+            print(f'step {step:5d}  position {lp.item():.4f} grasp {lg.item():.4f}   {pv}   {show(g)}{rel}   ({time.time() - t_last:.0f} s)', flush=True)
             t_last = time.time()
     return {'weights': {k: v.cpu() for k, v in net.state_dict().items()}, 'log': log}
 
 
 def stage1_job(out: Path, steps: int = 5000, seed: int = 0, near: int = 0, hidden: int = 0, source: str = 'all',
-               release: bool = False, spot: str = 'demo', gate: bool = False, seen: bool = False) -> None:
+               release: bool = False, spot: str = 'demo', gate: bool = False, seen: bool = False,
+               outline: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'readout': 'free', 'grasp': 'free',
-            'near': near, 'hidden': hidden, 'source': source, 'release': release, 'spot': spot, 'gate': gate, 'seen': seen, 'compile': L.COMPILE,
+            'near': near, 'hidden': hidden, 'source': source, 'release': release, 'spot': spot, 'gate': gate, 'seen': seen, 'outline': outline, 'compile': L.COMPILE,
             'suite': L.SUITE, 'words': L.WORDS, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
     d = grasp_labels(L.load(), near, source, release, spot, gate)
     # what a rollout needs to use this net as a grasp model (GraspInput)
-    torch.save({'g_mean': d.g_mean.cpu(), 'g_std': d.g_std.cpu(), 'dims': d.g_dims, 'gate': gate, 'hidden': hidden, 'seen': seen,
+    torch.save({'g_mean': d.g_mean.cpu(), 'g_std': d.g_std.cpu(), 'dims': d.g_dims, 'gate': gate, 'hidden': hidden, 'seen': seen, 'outline': outline,
                 's_mean': d.s_mean.cpu(), 's_std': d.s_std.cpu()}, out / 'grasp_stats.pt')
     print(f'{len(d.val)} rows ({int(d.val.sum())} held out); grasp-labelled {len(d.g_rows)} train, '
           f'{len(d.g_val_rows)} held out; label mean {d.g_mean.tolist()} std {d.g_std.tolist()}', flush=True)
     if release:
         print(f'release-labelled {len(d.r_rows)} train, {len(d.r_val_rows)} held out', flush=True)
-    run = stage1(d, steps, seed=seed, ckpt=out / 'ckpt', hidden=hidden, release=release, seen=seen)
+    if outline:
+        outline_labels(d)
+        print(f'outline-labelled rows: {len(d.o_rows)} train, {len(d.o_val_rows)} held out', flush=True)
+    run = stage1(d, steps, seed=seed, ckpt=out / 'ckpt', hidden=hidden, release=release, seen=seen, outline=outline)
     (out / 'log.json').write_text(json.dumps(run['log']))
     torch.save(run['weights'], out / 'weights.pt')
     print(f'done: {out}\n------ FINISHED ------', flush=True)
@@ -460,15 +553,29 @@ INPUT_NOISE = 0.005  # training: per-axis noise on the demo's own offset, metres
 class GraspInputVerne(Verne):
     # the policy: state [previous, (point), now, (point), grasp, grasp] (2 · (STATE + GRASP_IN)). A narrower state
     # (the point-loss batches, join()'s) is zero-padded on the right: no grasp input
-    def __init__(self, n_in: int = GRASP_IN):
-        # n_in: the extra inputs per side (GRASP_IN; COMP_IN for the components policy)
+    def __init__(self, n_in: int = GRASP_IN, outline: bool = False, action_only: bool = False, grasp_head: bool = False):
+        # n_in: the extra inputs per side (GRASP_IN; COMP_IN for the components policy); outline: the policy's own
+        # outline head (an auxiliary loss in stage 2, never read by the actions); action_only (2026-12-01): the extra
+        # inputs reach the ACTION side only, the video side always gets them as zeros (as in stage 1 and the outline
+        # loss batches), so the patches stay the policy's own vision and can't copy a fed outline
         super().__init__(n_words=len(L.WORDS), state_dim=L.STATE + n_in, frames='pixels')
         self.width = 2 * (L.STATE + n_in)
+        self.action_only = action_only
+        if grasp_head:  # the policy's own grasp head (offset to the average spot + gate logit): an auxiliary loss only
+            self.grasp_out = nn.ModuleList([nn.Linear(64 * D_VIDEO, 4) for _ in CAMERAS])
+            self.hidden = 0
+        if outline:
+            self.outline8 = nn.ModuleList([nn.Linear(64 * D_VIDEO, 64) for _ in CAMERAS])
+
+    outline = GraspVerne.outline
+    grasp = GraspVerne.grasp
 
     def pad(self, state):
         return nn.functional.pad(state, (0, self.width - state.shape[1]))
 
     def video_side(self, frame, state, ins):
+        if self.action_only:
+            state = state[:, :2 * L.STATE]  # join()'s part only; pad() zeroes the extra inputs
         return super().video_side(frame, self.pad(state), ins)
 
     def velocity(self, kvs, x, tau, ins, state):
@@ -494,26 +601,32 @@ def input_batch(d, rows, a_mean, a_std):
     return frame, with_grasp(state, grasp_input(off, has)), words, acts
 
 
-def widen_init(init: dict, n_in: int = GRASP_IN) -> dict:
-    # a point-only stage 1's weights -> GraspInputVerne's: the video state layer's new input columns zero
-    w = dict(init)
+def widen_init(init: dict, n_in: int = GRASP_IN, keep_outline: bool = False, keep_grasp: bool = False) -> dict:
+    # a stage 1's weights -> GraspInputVerne's: the video state layer's new input columns zero; a component-style stage
+    # 1's extra heads (outline8 unless keep_outline, grasp_out*, pos_seen) dropped
+    drop = ('pos_seen.', 'grasp_out_release') + (() if keep_outline else ('outline8.',)) + \
+        (() if keep_grasp else ('grasp_out',))
+    w = {k: v for k, v in init.items() if not k.startswith(drop)}
     k = 'video_state.0.weight'
     w[k] = nn.functional.pad(w[k], (0, 2 * n_in))
     return w
 
 
 def stage2_input_job(out: Path, init: Path, grasp_model: Path, steps: int = 20000, seed: int = 0, near: int = 16,
-                     threshold: float = 0.5) -> None:
+                     threshold: float = 0.5, position: float = 1.0, outline: float = 0.0) -> None:
     # libero.stage2 with GraspInputVerne and input_batch (no grasp loss: the grasp model is separate and frozen);
     # out/grasp_model.json names the grasp model the rollout feeds from and its gate threshold (rollout only: edit it to
     # score the same policy at another threshold). No in-run evals (eval_snapshots' collector
-    # doesn't feed the grasp input): run with VERNE_EVAL=0, score with rollout.py after
+    # doesn't feed the grasp input): run with VERNE_EVAL=0, score with rollout.py after. position: the policy's own
+    # pointing loss weight; outline: its own outline loss weight (2026-12-01: outline info only in the policy's
+    # patches, init an outline-only stage 1 whose head is kept), logged as outline IoU every 1000 steps
     out.mkdir(parents=True, exist_ok=True)
     (out / 'grasp_model.json').write_text(json.dumps({'run': str(grasp_model), 'threshold': threshold}))
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'suite': L.SUITE,
-            'position': 1.0, 'readout': 'free', 'grasp_input': True, 'grasp_model': str(grasp_model), 'near': near,
+            'position': position, 'outline': outline, 'readout': 'free', 'grasp_input': True,
+            'grasp_model': str(grasp_model), 'near': near,
             'input_noise_m': INPUT_NOISE, 'offset_scale_m': OFFSET_SCALE, 'compile': L.COMPILE,
             'actions': 'option B: aiming hand poses relative to the chunk start + grip + progress', 'words': L.WORDS,
             'snapshot_every': L.SNAPSHOT_EVERY, 'full_every': L.FULL_EVERY,
@@ -528,8 +641,20 @@ def stage2_input_job(out: Path, init: Path, grasp_model: Path, steps: int = 2000
         torch.save({'a_mean': a_mean.cpu(), 'a_std': a_std.cpu(), 's_mean': d.s_mean.cpu(), 's_std': d.s_std.cpu()},
                    out / 'stats.pt')
 
-    run = L.stage2(d, widen_init(torch.load(init / 'weights.pt')), steps, seed=seed, ckpt=out / 'ckpt',
-                   on_stats=save_stats, readout='free', make_net=GraspInputVerne, batch_fn=input_batch)
+    extra = extra_val = None
+    if outline:
+        outline_labels(d)
+        extra = (lambda rng: outline_inputs(d, torch.tensor(rng.choice(d.o_rows, 64), device=d.state.device), rng),
+                 lambda net, f, s_, ins, t: outline * outline_loss_of(net, f, s_, ins, t))
+
+        def extra_val(net):
+            v = outline_val(net, d, n=512)
+            return v, (f'outline IoU top {v["outline_iou_top"]:.3f} wrist {v["outline_iou_wrist"]:.3f}  centre err '
+                       f'{v["outline_err_top"]:.2f} / {v["outline_err_wrist"]:.2f}')
+    run = L.stage2(d, widen_init(torch.load(init / 'weights.pt'), keep_outline=bool(outline)), steps, seed=seed,
+                   ckpt=out / 'ckpt', position=position, on_stats=save_stats, readout='free',
+                   make_net=lambda: GraspInputVerne(GRASP_IN, outline=bool(outline)), batch_fn=input_batch,
+                   extra=extra, extra_val=extra_val)
     (out / 'log.json').write_text(json.dumps(run['log']))
     torch.save(run['weights'], out / 'weights.pt')
     print(f'done: {out}\n------ FINISHED ------', flush=True)
@@ -541,7 +666,8 @@ class GraspInput:
         self.threshold = threshold  # gate probability above which the grasp input is on
         st = torch.load(Path(grasp_run) / 'grasp_stats.pt')
         self.mean, self.std = st['g_mean'][:3].cuda(), st['g_std'][:3].cuda()
-        self.net = GraspVerne(st['hidden'], False, st['dims'] + 1, st.get('seen', False)).cuda().eval()
+        self.outline = st.get('outline', False)
+        self.net = GraspVerne(st['hidden'], False, st['dims'] + 1, st.get('seen', False), self.outline).cuda().eval()
         w = torch.load(Path(grasp_run) / 'weights.pt')
         self.net.load_state_dict({k: v for k, v in w.items() if not k.startswith('grasp_out_release')})
         self.last = None  # (offset metres [3], gate prob): for films / debugging
@@ -559,6 +685,7 @@ class GraspInput:
 
 COMP_POINTS = 12  # bowl, plate x top, wrist x [row, col, visible]
 COMP_IN = COMP_POINTS + GRASP_IN
+OUTLINE_IN = 256 + GRASP_IN  # bowl, plate x top, wrist x 64 patch probabilities
 
 
 def point_part(pos, logit):
@@ -584,14 +711,19 @@ def no_point(state):
 
 
 @torch.no_grad()
-def component_outputs(net, frame, state, ins):
-    # the frozen model's answers for one batch -> points [B, 12] (bowl, plate), grasp offset [B, 3] (std units of the
-    # model's labels), gate logit [B]. state: join()'s, with the start point; ins: the task's words
+def component_outputs(net, frame, state, ins, outline: bool = False):
+    # the frozen model's answers for one batch -> points [B, 12] (bowl, plate; outline=True: outlines [B, 256]), grasp
+    # offset [B, 3] (std units of the model's labels), gate logit [B]. state: join()'s, with the start point; ins: the
+    # task's words
     n, dev = len(frame), frame.device
     with torch.autocast('cuda', dtype=torch.bfloat16):
         g = net.grasp(frame, state, ins).float()
-        bowl = point_part(*net.point_seen(frame, state, query_words('bowl', n, dev)))
-        plate = point_part(*net.point_seen(frame, no_point(state), query_words('plate', n, dev)))
+        if outline:
+            bowl = torch.sigmoid(net.outline(frame, state, query_words('bowl', n, dev)).float()).flatten(1)
+            plate = torch.sigmoid(net.outline(frame, no_point(state), query_words('plate', n, dev)).float()).flatten(1)
+        else:
+            bowl = point_part(*net.point_seen(frame, state, query_words('bowl', n, dev)))
+            plate = point_part(*net.point_seen(frame, no_point(state), query_words('plate', n, dev)))
     return torch.cat([bowl, plate], 1), g[:, :3], g[:, 3]
 
 
@@ -600,23 +732,26 @@ def precompute_components(d, model_dir: Path, cache: Path):
     # every row's component outputs from the frozen model (as the rollout will see them) -> d.comp_pts [N, 12],
     # d.comp_gate [N] (logit); prints the model's pointing error / visibility accuracy / gate accuracy on training vs
     # held-out rows (it has seen the training rows: a gap means its training-row outputs are too good)
+    st = torch.load(model_dir / 'grasp_stats.pt')
+    outline = st.get('outline', False)
     if cache.exists():
         c = torch.load(cache)
     else:
-        st = torch.load(model_dir / 'grasp_stats.pt')
-        net = GraspVerne(st['hidden'], False, st['dims'] + 1, True).cuda().eval()
+        net = GraspVerne(st['hidden'], False, st['dims'] + 1, st.get('seen', False), outline).cuda().eval()
         net.load_state_dict(torch.load(model_dir / 'weights.pt'))
         pts, gate = [], []
         t0 = time.time()
         for i in range(0, len(d.val), 256):
             r = torch.arange(i, min(i + 256, len(d.val)), device=d.state.device)
-            p, _, g = component_outputs(net, *grasp_inputs(d, r))
-            pts.append(p.cpu())
+            p, _, g = component_outputs(net, *grasp_inputs(d, r), outline=outline)
+            pts.append(p.half().cpu() if outline else p.cpu())
             gate.append(g.cpu())
         c = {'pts': torch.cat(pts), 'gate': torch.cat(gate)}
         torch.save(c, cache)
         print(f'components precomputed for {len(d.val)} rows ({time.time() - t0:.0f} s)', flush=True)
     d.comp_pts, d.comp_gate = c['pts'].to(d.state.device), c['gate'].to(d.state.device)
+    if outline:
+        return outline_split_check(d)
     # train vs held-out: bowl / plate pointing error (patches, where seen) and visibility accuracy, gate accuracy
     lab = {'bowl': L.LABELS.index('bowl'), 'plate': L.LABELS.index('plate')}
     pts = d.comp_pts.view(-1, 2, 2, 3)  # [N, object, camera, (row, col, visible)]
@@ -637,25 +772,58 @@ def precompute_components(d, model_dir: Path, cache: Path):
     return d
 
 
+def outline_split_check(d):
+    # the precomputed outlines vs the masks, training vs held-out human rows: soft IoU per object and camera; gate accuracy
+    outline_labels(d)
+    o = d.comp_pts.view(-1, 2, 2, 64).float()  # [N, object, camera, 64]
+    for split, rows in (('train', d.o_rows), ('held-out', d.o_val_rows)):
+        r = torch.tensor(rows, device=d.state.device)
+        line = []
+        for k, name in enumerate(('bowl', 'plate')):
+            t = d.mask8[r, L.LABELS.index(name)].float()  # [R, 2, 64]
+            for c, cam in enumerate(('top', 'wrist')):
+                shows = t[:, c].sum(1) > 0
+                a, b = o[r, k, c][shows], t[shows, c]
+                iou = (torch.minimum(a, b).sum(1) / torch.maximum(a, b).sum(1).clamp(min=1e-6)).mean()
+                line.append(f'{name} {cam} IoU {float(iou):.3f}')
+        if hasattr(d, 'gate'):
+            line.append(f'gate acc {float(((d.comp_gate[r] > 0) == (d.gate[r] > 0.5)).float().mean()):.3f}')
+        print(f'outline components {split}: ' + '   '.join(line), flush=True)
+    return d
+
+
 def component_batch(d, rows, a_mean, a_std, threshold: float = 0.3):
     # libero.demo_batch + the components input: the frozen model's precomputed points / visibility / gate, the demo's
     # own next close (noised) as the offset
     frame, state, words, acts = L.demo_batch(d, rows, a_mean, a_std)
     on = (torch.sigmoid(d.comp_gate[rows]) > threshold) & d.p_has_t[rows]
     off = d.p_raw[rows, :3] + INPUT_NOISE * torch.randn_like(d.p_raw[rows, :3])
-    x = torch.cat([d.comp_pts[rows], grasp_input(off, on)], 1)
+    x = torch.cat([d.comp_pts[rows].float(), grasp_input(off, on)], 1)
     return frame, with_grasp(state, x), words, acts
 
 
 def stage2_components_job(out: Path, init: Path, model: Path, steps: int = 20000, seed: int = 0,
-                          threshold: float = 0.3) -> None:
-    # as stage2_input_job with COMP_IN inputs (module docstring: components as inputs)
+                          threshold: float = 0.3, position: float = 1.0, outline: float = 0.0,
+                          action_only: bool = False, grasp_aux: float = 0.0) -> None:
+    # as stage2_input_job with COMP_IN inputs (module docstring: components as inputs); an outline model (its
+    # grasp_stats.pt says outline) -> OUTLINE_IN inputs. position: the policy's own pointing loss weight (0: off).
+    # init None: no stage 1, the policy's video side starts untrained (the components carry where things are).
+    # outline: the policy's own outline loss weight (init an outline-only stage 1, its head kept; as stage2_input_job).
+    # grasp_aux: the policy's own grasp loss weight (offset to the average spot near the close + gate, as the component
+    # model's; init a stage 1 that has those heads, e.g. the outline component model itself, heads kept)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'grasp_model.json').write_text(json.dumps({'run': str(model), 'threshold': threshold, 'kind': 'components'}))
+    outline = torch.load(Path(model) / 'grasp_stats.pt').get('outline', False)
+    n_in = OUTLINE_IN if outline else COMP_IN
+    kind = 'outline' if outline else 'components'
+    (out / 'grasp_model.json').write_text(json.dumps({'run': str(model), 'threshold': threshold, 'kind': kind,
+                                                      'action_only': action_only}))
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'suite': L.SUITE,
-            'position': 1.0, 'readout': 'free', 'component_inputs': COMP_IN, 'model': str(model),
+            'position': position, 'outline': outline, 'action_only': action_only, 'grasp_aux': grasp_aux,
+            'readout': 'free',
+            'component_inputs': n_in, 'kind': kind,
+            'model': str(model),
             'threshold': threshold, 'input_noise_m': INPUT_NOISE, 'offset_scale_m': OFFSET_SCALE, 'compile': L.COMPILE,
             'actions': 'option B: aiming hand poses relative to the chunk start + grip + progress', 'words': L.WORDS,
             'snapshot_every': L.SNAPSHOT_EVERY, 'full_every': L.FULL_EVERY,
@@ -670,8 +838,52 @@ def stage2_components_job(out: Path, init: Path, model: Path, steps: int = 20000
         torch.save({'a_mean': a_mean.cpu(), 'a_std': a_std.cpu(), 's_mean': d.s_mean.cpu(), 's_std': d.s_std.cpu()},
                    out / 'stats.pt')
 
-    run = L.stage2(d, widen_init(torch.load(init / 'weights.pt'), COMP_IN), steps, seed=seed, ckpt=out / 'ckpt',
-                   on_stats=save_stats, readout='free', make_net=lambda: GraspInputVerne(COMP_IN),
+    if init is None:
+        torch.manual_seed(seed)
+        w0 = GraspInputVerne(n_in, outline=bool(outline), action_only=action_only, grasp_head=bool(grasp_aux)).state_dict()
+    else:
+        w0 = widen_init(torch.load(init / 'weights.pt'), n_in, keep_outline=bool(outline), keep_grasp=bool(grasp_aux))
+    extra = extra_val = None
+    if outline or grasp_aux:  # the policy's own side losses: outline and / or grasp offset + gate
+        if outline and not hasattr(d, 'o_rows'):
+            outline_labels(d)
+        if grasp_aux:
+            grasp_labels(d, near=16, spot='mean', gate=True)  # d.g_* (average spot, human rows), d.gate
+        dev = d.state.device
+        pick = lambda rows, rng, n=64: torch.tensor(rng.choice(rows, n), device=dev)  # noqa: E731
+
+        def extra_in(rng):
+            oin = outline_inputs(d, pick(d.o_rows, rng), rng) if outline else None
+            gin = grasp_batch(d, pick(d.g_rows, rng)) if grasp_aux else None
+            tin = gate_batch(d, pick(d.gate_rows, rng)) if grasp_aux else None
+            return oin, gin, tin
+
+        def extra_loss(net, oin, gin, tin):
+            total = 0
+            if oin is not None:
+                total = total + outline * outline_loss_of(net, *oin)
+            if gin is not None:
+                total = total + grasp_aux * (grasp_loss_of(net, *gin) + gate_loss_of(net, *tin))
+            return total
+        extra = (extra_in, extra_loss)
+
+        def extra_val(net):
+            v, parts = {}, []
+            if outline:
+                v |= outline_val(net, d, n=512)
+                parts.append(f'outline IoU top {v["outline_iou_top"]:.3f} wrist {v["outline_iou_wrist"]:.3f}  centre err '
+                             f'{v["outline_err_top"]:.2f} / {v["outline_err_wrist"]:.2f}')
+            if grasp_aux:
+                g = grasp_val(net, d, every=20)
+                t = gate_val(net, d, every=20)
+                v |= g | t
+                parts.append(f'grasp 0-8: {g.get("near0_cm", float("nan")):.1f} cm  gate acc {t["gate_acc"]:.3f} '
+                             f'recall {t["gate_recall"]:.3f}')
+            return v, '   '.join(parts)
+    run = L.stage2(d, w0, steps, seed=seed, ckpt=out / 'ckpt', extra=extra, extra_val=extra_val,
+                   position=position, on_stats=save_stats, readout='free',
+                   make_net=lambda: GraspInputVerne(n_in, outline=bool(outline), action_only=action_only,
+                                                    grasp_head=bool(grasp_aux)),
                    batch_fn=lambda d_, r, m, s: component_batch(d_, r, m, s, threshold))
     (out / 'log.json').write_text(json.dumps(run['log']))
     torch.save(run['weights'], out / 'weights.pt')
@@ -682,11 +894,54 @@ class ComponentInput(GraspInput):
     # rollout side of the components policy: points + visibility (bowl, plate) + the grasp input, once per chunk
     @torch.no_grad()
     def __call__(self, frame, state, ins):
-        pts, g, logit = component_outputs(self.net, frame, state, ins)
+        pts, g, logit = component_outputs(self.net, frame, state, ins, outline=self.outline)
         # VERNE_COMPONENTS_OFF=bowl / plate / bowl,plate: those objects' points + visibility fed as zeros (input-off checks)
+        w = pts.shape[1] // 2  # per object: 6 (points) or 128 (outlines)
         for name in filter(None, os.environ.get('VERNE_COMPONENTS_OFF', '').split(',')):
             k = ('bowl', 'plate').index(name)
-            pts[:, 6 * k:6 * k + 6] = 0
+            pts[:, w * k:w * k + w] = 0
         off, p = g * self.std + self.mean, torch.sigmoid(logit)
         self.last = (pts[0].cpu().numpy(), off[0].cpu().numpy(), float(p[0]))
         return with_grasp(state, torch.cat([pts, grasp_input(off, p > self.threshold)], 1))
+
+
+# --- outline-only stage 1 for the POLICY (2026-12-01): no pointing anywhere ----------------------------------------
+
+
+def outline_stage1_job(out: Path, steps: int = 5000, seed: int = 0, B: int = 64, lr: float = 3e-4) -> None:
+    # the policy's stage 1 with the outline loss only (in place of libero.stage1's point loss): the video side learns
+    # to draw the asked object's 8 x 8 outline per camera (human rows with masks). -> out/weights.pt, log.json; init
+    # for stage2_components_job (widen_init drops the outline head). Pair with position=0 in stage 2.
+    out.mkdir(parents=True, exist_ok=True)
+    if not (out / 'meta.json').exists():
+        (out / 'meta.json').write_text(json.dumps({
+            'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'outline_only': True, 'suite': L.SUITE,
+            'compile': L.COMPILE, 'words': L.WORDS, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
+    d = outline_labels(L.load())
+    print(f'{len(d.val)} rows; outline-labelled {len(d.o_rows)} train, {len(d.o_val_rows)} held out', flush=True)
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    net = GraspVerne(0, False, 4, False, True).to(d.state.device)
+    opt = L.optimizer(net, lr)
+    start, log = lr_mod.resume(out / 'ckpt', steps, net, opt, rng)
+    terms = L.compiled(lambda net, pin: outline_loss_of(net, *pin))
+    t_last = time.time()
+    for step in range(start, steps + 1):
+        lr_mod.checkpoint(out / 'ckpt', step, steps, 1000, net, opt, step, rng, log)
+        lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
+        rows = torch.tensor(rng.choice(d.o_rows, B), device=d.state.device)
+        lo = terms(net, outline_inputs(d, rows, rng))
+        opt.zero_grad()
+        lo.backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), lr_mod.CLIP)
+        opt.step()
+        if step % 500 == 0:
+            v = outline_val(net, d)
+            log.append({'step': step, 'outline': lo.item()} | v)
+            print(f'step {step:5d}  outline {lo.item():.4f}   IoU top {v["outline_iou_top"]:.3f} wrist '
+                  f'{v["outline_iou_wrist"]:.3f}  centre err {v["outline_err_top"]:.2f} / {v["outline_err_wrist"]:.2f}'
+                  f'   ({time.time() - t_last:.0f} s)', flush=True)
+            t_last = time.time()
+    (out / 'log.json').write_text(json.dumps(log))
+    torch.save({k: v.cpu() for k, v in net.state_dict().items()}, out / 'weights.pt')
+    print(f'done: {out}\n------ FINISHED ------', flush=True)

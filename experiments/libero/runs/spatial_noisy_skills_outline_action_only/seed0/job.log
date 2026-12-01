@@ -1,0 +1,27 @@
+components precomputed for 106868 rows (42 s)
+outline components train: bowl top IoU 0.703   bowl wrist IoU 0.810   plate top IoU 0.900   plate wrist IoU 0.715   gate acc 0.997
+outline components held-out: bowl top IoU 0.660   bowl wrist IoU 0.791   plate top IoU 0.878   plate wrist IoU 0.699   gate acc 0.969
+batch rows per group [32] of [100547] rows
+step      0   action train 2.136  val 2.199   outline IoU top 0.606 wrist 0.748  centre err 0.20 / 0.27   (2 s)
+step   1000   action train 0.347  val 0.320   outline IoU top 0.714 wrist 0.720  centre err 0.15 / 0.36   (20 s)
+step   2000   action train 0.347  val 0.281   outline IoU top 0.703 wrist 0.708  centre err 0.18 / 0.36   (20 s)
+step   3000   action train 0.332  val 0.262   outline IoU top 0.759 wrist 0.722  centre err 0.15 / 0.34   (20 s)
+step   4000   action train 0.269  val 0.261   outline IoU top 0.743 wrist 0.716  centre err 0.15 / 0.34   (20 s)
+step   5000   action train 0.206  val 0.255   outline IoU top 0.732 wrist 0.725  centre err 0.16 / 0.32   (20 s)
+step   6000   action train 0.242  val 0.251   outline IoU top 0.763 wrist 0.747  centre err 0.12 / 0.32   (20 s)
+step   7000   action train 0.217  val 0.239   outline IoU top 0.761 wrist 0.748  centre err 0.15 / 0.31   (20 s)
+step   8000   action train 0.277  val 0.227   outline IoU top 0.757 wrist 0.745  centre err 0.12 / 0.32   (20 s)
+step   9000   action train 0.271  val 0.235   outline IoU top 0.785 wrist 0.763  centre err 0.10 / 0.27   (20 s)
+step  10000   action train 0.185  val 0.222   outline IoU top 0.791 wrist 0.763  centre err 0.11 / 0.28   (20 s)
+step  11000   action train 0.200  val 0.249   outline IoU top 0.788 wrist 0.753  centre err 0.11 / 0.28   (20 s)
+step  12000   action train 0.219  val 0.212   outline IoU top 0.786 wrist 0.745  centre err 0.12 / 0.29   (20 s)
+step  13000   action train 0.163  val 0.221   outline IoU top 0.798 wrist 0.772  centre err 0.12 / 0.25   (20 s)
+step  14000   action train 0.206  val 0.208   outline IoU top 0.796 wrist 0.760  centre err 0.13 / 0.29   (20 s)
+step  15000   action train 0.203  val 0.255   outline IoU top 0.812 wrist 0.777  centre err 0.12 / 0.24   (20 s)
+step  16000   action train 0.157  val 0.247   outline IoU top 0.818 wrist 0.787  centre err 0.10 / 0.25   (20 s)
+step  17000   action train 0.177  val 0.227   outline IoU top 0.811 wrist 0.780  centre err 0.12 / 0.25   (20 s)
+step  18000   action train 0.159  val 0.239   outline IoU top 0.814 wrist 0.779  centre err 0.13 / 0.25   (20 s)
+step  19000   action train 0.162  val 0.241   outline IoU top 0.828 wrist 0.791  centre err 0.09 / 0.24   (20 s)
+step  20000   action train 0.212  val 0.257   outline IoU top 0.825 wrist 0.788  centre err 0.10 / 0.25   (20 s)
+done: experiments/libero/runs/spatial_noisy_skills_outline_action_only/seed0
+------ FINISHED ------

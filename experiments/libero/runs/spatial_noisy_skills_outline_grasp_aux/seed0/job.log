@@ -1,0 +1,27 @@
+components precomputed for 106868 rows (43 s)
+outline components train: bowl top IoU 0.702   bowl wrist IoU 0.809   plate top IoU 0.900   plate wrist IoU 0.715   gate acc 0.997
+outline components held-out: bowl top IoU 0.658   bowl wrist IoU 0.788   plate top IoU 0.878   plate wrist IoU 0.699   gate acc 0.969
+batch rows per group [32] of [100547] rows
+step      0   action train 2.056  val 1.938   outline IoU top 0.643 wrist 0.667  centre err 0.23 / 0.41   grasp 0-8: 3.0 cm  gate acc 0.956 recall 0.723   (2 s)
+step   1000   action train 0.328  val 0.349   outline IoU top 0.687 wrist 0.662  centre err 0.22 / 0.42   grasp 0-8: 1.0 cm  gate acc 0.972 recall 0.872   (40 s)
+step   2000   action train 0.299  val 0.292   outline IoU top 0.682 wrist 0.678  centre err 0.22 / 0.43   grasp 0-8: 0.9 cm  gate acc 0.950 recall 0.702   (39 s)
+step   3000   action train 0.200  val 0.244   outline IoU top 0.662 wrist 0.675  centre err 0.21 / 0.39   grasp 0-8: 0.8 cm  gate acc 0.965 recall 0.830   (39 s)
+step   4000   action train 0.248  val 0.260   outline IoU top 0.684 wrist 0.694  centre err 0.21 / 0.40   grasp 0-8: 0.9 cm  gate acc 0.975 recall 0.894   (39 s)
+step   5000   action train 0.230  val 0.262   outline IoU top 0.701 wrist 0.695  centre err 0.16 / 0.40   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (40 s)
+step   6000   action train 0.376  val 0.236   outline IoU top 0.699 wrist 0.705  centre err 0.21 / 0.34   grasp 0-8: 1.0 cm  gate acc 0.965 recall 0.830   (40 s)
+step   7000   action train 0.257  val 0.233   outline IoU top 0.714 wrist 0.713  centre err 0.17 / 0.37   grasp 0-8: 0.9 cm  gate acc 0.968 recall 0.851   (40 s)
+step   8000   action train 0.237  val 0.259   outline IoU top 0.696 wrist 0.711  centre err 0.18 / 0.38   grasp 0-8: 1.0 cm  gate acc 0.962 recall 0.830   (40 s)
+step   9000   action train 0.274  val 0.231   outline IoU top 0.726 wrist 0.709  centre err 0.16 / 0.33   grasp 0-8: 1.1 cm  gate acc 0.968 recall 0.830   (40 s)
+step  10000   action train 0.215  val 0.231   outline IoU top 0.722 wrist 0.722  centre err 0.16 / 0.34   grasp 0-8: 1.0 cm  gate acc 0.972 recall 0.851   (40 s)
+step  11000   action train 0.236  val 0.219   outline IoU top 0.744 wrist 0.733  centre err 0.16 / 0.33   grasp 0-8: 1.0 cm  gate acc 0.962 recall 0.830   (40 s)
+step  12000   action train 0.204  val 0.236   outline IoU top 0.746 wrist 0.737  centre err 0.14 / 0.34   grasp 0-8: 0.9 cm  gate acc 0.972 recall 0.872   (40 s)
+step  13000   action train 0.163  val 0.227   outline IoU top 0.757 wrist 0.744  centre err 0.14 / 0.35   grasp 0-8: 0.8 cm  gate acc 0.962 recall 0.787   (40 s)
+step  14000   action train 0.179  val 0.222   outline IoU top 0.761 wrist 0.733  centre err 0.15 / 0.33   grasp 0-8: 1.0 cm  gate acc 0.972 recall 0.830   (40 s)
+step  15000   action train 0.196  val 0.218   outline IoU top 0.774 wrist 0.745  centre err 0.13 / 0.31   grasp 0-8: 0.9 cm  gate acc 0.962 recall 0.809   (40 s)
+step  16000   action train 0.210  val 0.237   outline IoU top 0.767 wrist 0.748  centre err 0.13 / 0.32   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (40 s)
+step  17000   action train 0.161  val 0.244   outline IoU top 0.776 wrist 0.750  centre err 0.13 / 0.33   grasp 0-8: 0.9 cm  gate acc 0.968 recall 0.851   (40 s)
+step  18000   action train 0.205  val 0.231   outline IoU top 0.769 wrist 0.745  centre err 0.14 / 0.34   grasp 0-8: 0.9 cm  gate acc 0.968 recall 0.851   (41 s)
+step  19000   action train 0.187  val 0.243   outline IoU top 0.770 wrist 0.746  centre err 0.15 / 0.31   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (40 s)
+step  20000   action train 0.189  val 0.217   outline IoU top 0.773 wrist 0.749  centre err 0.13 / 0.32   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (40 s)
+done: experiments/libero/runs/spatial_noisy_skills_outline_grasp_aux/seed0
+------ FINISHED ------

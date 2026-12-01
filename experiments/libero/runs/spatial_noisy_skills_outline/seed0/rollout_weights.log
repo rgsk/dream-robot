@@ -1,0 +1,19 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/rahul/Documents/codes/ml/dream-robot/envs/libero/.venv/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /home/rahul/.cache/libero/assets
+Warning: make sure gym is installed if you want to use the GymWrapper.
+pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate: 10/10  (steps of successes: [77, 85, 80, 80, 79, 103, 86, 83, 81, 88])  failures {}
+pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate: 10/10  (steps of successes: [101, 95, 96, 113, 109, 107, 102, 143, 107, 103])  failures {}
+pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate: 9/10  (steps of successes: [128, 116, 132, 125, 175, 135, 137, 130, 126])  failures {'no_grasp': 1}
+pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate: 10/10  (steps of successes: [103, 101, 107, 105, 106, 111, 141, 121, 112, 105])  failures {}
+pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate: 9/10  (steps of successes: [99, 94, 103, 100, 102, 98, 99, 101, 107])  failures {'no_grasp': 1}
+pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate: 10/10  (steps of successes: [100, 103, 109, 110, 125, 178, 103, 138, 128, 113])  failures {}
+pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate: 10/10  (steps of successes: [85, 93, 82, 87, 86, 102, 90, 91, 91, 95])  failures {}
+pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate: 6/10  (steps of successes: [155, 102, 127, 116, 92, 100])  failures {'dropped': 2, 'no_grasp': 2}
+pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate: 10/10  (steps of successes: [116, 116, 136, 119, 116, 125, 135, 113, 127, 130])  failures {}
+pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate: 10/10  (steps of successes: [120, 114, 113, 126, 128, 124, 141, 140, 131, 146])  failures {}
+total 94/100 = 94.0%   failures {'no_grasp': 4, 'dropped': 2}
+films: /home/rahul/Documents/codes/ml/dream-robot/scratch_nov/libero/rollouts/spatial_noisy_skills_outline_seed0_weights
+------ FINISHED ------

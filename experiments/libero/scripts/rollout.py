@@ -89,15 +89,17 @@ GRASP = None  # load_policy sets it for a grasp-input run (libero_grasp.GraspInp
 def load_policy(run: Path, weights: str):
     # the run's policy net (+ GRASP, when the run names a grasp model in grasp_model.json: libero_grasp's grasp input)
     global GRASP
-    w = {k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out'))}
+    # training-only heads dropped: outline_out (outline variant), grasp_out*, outline8 (a policy's own outline loss)
+    w = {k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out', 'outline8.'))}
     if (run / 'grasp_model.json').exists():
         from dream_robot.policies.verne import libero_grasp as G
         gm = json.loads((run / 'grasp_model.json').read_text())
         # VERNE_GRASP_THRESHOLD: score at another gate threshold (> 1: the grasp input never on)
         th = float(os.environ.get('VERNE_GRASP_THRESHOLD', gm.get('threshold', 0.5)))
-        comp = gm.get('kind') == 'components'  # + the live points (bowl, plate) and visibility
-        GRASP = (G.ComponentInput if comp else G.GraspInput)(REPO / gm['run'], th)
-        net = G.GraspInputVerne(G.COMP_IN if comp else G.GRASP_IN).cuda().eval()
+        kind = gm.get('kind', 'grasp')  # components: + live points (bowl, plate) + visibility; outline: + outlines
+        GRASP = (G.GraspInput if kind == 'grasp' else G.ComponentInput)(REPO / gm['run'], th)
+        net = G.GraspInputVerne({'grasp': G.GRASP_IN, 'components': G.COMP_IN, 'outline': G.OUTLINE_IN}[kind],
+                                action_only=gm.get('action_only', False)).cuda().eval()
     else:
         GRASP = None
         net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()

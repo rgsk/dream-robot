@@ -386,6 +386,40 @@ def libero_components(seed: int = 1, model: str = 'spatial_noisy_component_model
         libero_runs.commit()
 
 
+# the components policy alone (its component model already on the Volume), on a 24 GB card: the A100 sat at ~40%
+# (host-bound small model), so L4 first ($0.80/h vs $2.10). position: the policy's own pointing loss weight (0: off)
+SMALL_GPUS = ['L4', 'A10', 'L40S']
+
+
+@app.function(image=libero_train_image, gpu=SMALL_GPUS, volumes=LIBERO_VOLUMES, timeout=4 * 3600, memory=65536)
+def libero_components_policy(policy: str, model: str, seed: int = 0, init: str = 'spatial_point_free/seed0',
+                             steps: int = 20000, threshold: float = 0.3, position: float = 1.0, outline: float = 0.0,
+                             action_only: bool = False):
+    # outline: the policy's own outline loss weight (init an outline-only stage 1); action_only: the component inputs
+    # reach the action side only
+    import os
+    from pathlib import Path
+
+    os.environ.update(VERNE_LIBERO_SUITE='libero_spatial_noisy', VERNE_FRAMES_ON_CPU='0', VERNE_SNAPSHOT_EVERY='5000',
+                      VERNE_COMPILE='1', VERNE_EVAL='0')
+    import sys
+
+    sys.path.insert(0, R)
+    os.chdir(R)
+    import torch
+
+    print(f'gpu: {torch.cuda.get_device_name()}', flush=True)
+    from dream_robot.policies.verne import libero_grasp
+
+    runs_dir = Path(f'{R}/experiments/libero/runs')
+    try:
+        libero_grasp.stage2_components_job(runs_dir / policy / f'seed{seed}', runs_dir / init,
+                                           Path(f'experiments/libero/runs/{model}'), steps, seed, threshold=threshold,
+                                           position=position, outline=outline, action_only=action_only)
+    finally:
+        libero_runs.commit()
+
+
 @app.function(gpu=GPUS, volumes=VOLUMES, timeout=4 * 3600, memory=32768)
 def position(step: str, seed: int = 0, readout: str = 'patch', steps: int = 5000, frames: str = 'latent'):
     # run.py's position_job (step 22 stage 1: the named cube's centre per camera; probes, position.png). frames

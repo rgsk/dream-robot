@@ -1,0 +1,56 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-ejOHg4OUWMUXGwVSQae2Y8
+✓ Created objects.
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/scripts/modal_app.py
+├── ✓ Uploaded scratch/modal_synced_from.json
+├── ✓ Uploaded 
+│   /home/rahul/Documents/codes/ml/dream-robot/experiments/libero/scripts
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/dream_robot
+├── ✓ Created Function check.
+├── ✓ Created Function job.
+├── ✓ Created Function pretrain.
+├── ✓ Created Function position.
+├── ✓ Created Function clips.
+├── ✓ Created Function libero_vae.
+├── ✓ Created Function libero_stats_check.
+├── ✓ Created Function searchsorted_check.
+├── ✓ Created Function libero_position.
+├── ✓ Created Function libero_skills.
+├── ✓ Created Function libero_grasp_position.
+├── ✓ Created Function libero_grasp_skills.
+├── ✓ Created Function libero_grasp_skills_gpu.
+├── ✓ Created Function libero_components.
+├── ✓ Created Function libero_components_policy.
+├── ✓ Created Function libero_check.
+├── ✓ Created Function libero_rl.
+└── ✓ Created Function libero_rollout.
+gpu: NVIDIA A10
+components precomputed for 106868 rows (24 s)
+outline components train: bowl top IoU 0.703   bowl wrist IoU 0.809   plate top IoU 0.900   plate wrist IoU 0.715   gate acc 0.997
+outline components held-out: bowl top IoU 0.660   bowl wrist IoU 0.792   plate top IoU 0.878   plate wrist IoU 0.699   gate acc 0.969
+batch rows per group [32] of [100547] rows
+step      0   action train 2.086  val 2.208   position 0.0968   pointing err 0.20 right 0.946      (38 s)
+step   1000   action train 0.344  val 0.311   position 30.8994   pointing err 5.42 right 0.434      (14 s)
+step   2000   action train 0.285  val 0.308   position 64.2213   pointing err 7.88 right 0.423      (14 s)
+step   3000   action train 0.514  val 0.275   position 121.9357   pointing err 10.33 right 0.423      (14 s)
+step   4000   action train 0.227  val 0.258   position 173.5052   pointing err 12.44 right 0.416      (14 s)
+step   5000   action train 0.270  val 0.246   position 213.3240   pointing err 14.11 right 0.416      (14 s)
+step   6000   action train 0.283  val 0.249   position 254.6891   pointing err 14.82 right 0.415      (14 s)
+step   7000   action train 0.225  val 0.255   position 280.1071   pointing err 16.03 right 0.415      (14 s)
+step   8000   action train 0.326  val 0.227   position 289.4421   pointing err 16.45 right 0.419      (14 s)
+step   9000   action train 0.230  val 0.243   position 297.0277   pointing err 16.43 right 0.417      (14 s)
+step  10000   action train 0.202  val 0.267   position 287.8987   pointing err 16.64 right 0.417      (14 s)
+step  11000   action train 0.222  val 0.235   position 282.5800   pointing err 16.19 right 0.417      (14 s)
+step  12000   action train 0.212  val 0.239   position 267.7792   pointing err 15.47 right 0.416      (14 s)
+step  13000   action train 0.217  val 0.195   position 275.7981   pointing err 15.42 right 0.417      (14 s)
+step  14000   action train 0.293  val 0.209   position 232.3762   pointing err 14.46 right 0.421      (14 s)
+step  15000   action train 0.204  val 0.239   position 204.2683   pointing err 14.03 right 0.421      (14 s)
+step  16000   action train 0.166  val 0.235   position 223.9662   pointing err 13.97 right 0.423      (14 s)
+step  17000   action train 0.211  val 0.210   position 201.5836   pointing err 13.54 right 0.425      (14 s)
+step  18000   action train 0.185  val 0.219   position 215.7104   pointing err 13.41 right 0.424      (14 s)
+step  19000   action train 0.178  val 0.234   position 190.9509   pointing err 13.30 right 0.424      (14 s)
+step  20000   action train 0.202  val 0.236   position 201.2535   pointing err 13.30 right 0.424      (14 s)
+done: /root/dream-robot/experiments/libero/runs/spatial_noisy_skills_outline_nopoint/seed0
+------ FINISHED ------
+✓ App completed. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-ejOHg4OUWMUXGwVSQae2Y8

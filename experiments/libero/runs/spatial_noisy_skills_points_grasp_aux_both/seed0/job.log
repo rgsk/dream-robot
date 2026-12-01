@@ -1,0 +1,28 @@
+components precomputed for 106868 rows (43 s)
+components train: bowl err top 0.19 wrist 0.22 vis acc 1.000/0.968   plate err top 0.06 wrist 0.17 vis acc 1.000/0.986   gate acc 0.976
+components held-out: bowl err top 0.21 wrist 0.26 vis acc 1.000/0.969   plate err top 0.08 wrist 0.23 vis acc 1.000/0.983   gate acc 0.973
+batch rows per group [32] of [100547] rows
+W1201 20:28:33.138000 108709 torch/_inductor/utils.py:1679] [0/0] Not enough SMs to use max_autotune_gemm mode
+step      0   action train 2.081  val 1.979   position 0.0884   pointing err 0.59 right 0.896   grasp 0-8: 3.9 cm  gate acc 0.931 recall 0.532   (26 s)
+step   1000   action train 0.301  val 0.340   position 0.2637   pointing err 0.34 right 0.926   grasp 0-8: 1.0 cm  gate acc 0.981 recall 0.979   (39 s)
+step   2000   action train 0.340  val 0.285   position 0.1131   pointing err 0.27 right 0.929   grasp 0-8: 0.8 cm  gate acc 0.953 recall 0.723   (39 s)
+step   3000   action train 0.239  val 0.292   position 0.1649   pointing err 0.32 right 0.924   grasp 0-8: 0.9 cm  gate acc 0.978 recall 0.936   (39 s)
+step   4000   action train 0.254  val 0.257   position 0.1280   pointing err 0.26 right 0.944   grasp 0-8: 1.1 cm  gate acc 0.975 recall 0.915   (39 s)
+step   5000   action train 0.238  val 0.253   position 0.2011   pointing err 0.23 right 0.945   grasp 0-8: 0.9 cm  gate acc 0.962 recall 0.809   (38 s)
+step   6000   action train 0.308  val 0.260   position 0.0535   pointing err 0.22 right 0.951   grasp 0-8: 0.8 cm  gate acc 0.972 recall 0.894   (38 s)
+step   7000   action train 0.218  val 0.247   position 0.0874   pointing err 0.26 right 0.936   grasp 0-8: 0.7 cm  gate acc 0.975 recall 0.894   (39 s)
+step   8000   action train 0.233  val 0.245   position 0.1167   pointing err 0.20 right 0.955   grasp 0-8: 1.0 cm  gate acc 0.968 recall 0.851   (39 s)
+step   9000   action train 0.270  val 0.238   position 0.0740   pointing err 0.19 right 0.955   grasp 0-8: 1.0 cm  gate acc 0.975 recall 0.936   (39 s)
+step  10000   action train 0.250  val 0.236   position 0.0602   pointing err 0.19 right 0.953   grasp 0-8: 1.0 cm  gate acc 0.962 recall 0.830   (39 s)
+step  11000   action train 0.236  val 0.223   position 0.1154   pointing err 0.18 right 0.960   grasp 0-8: 0.9 cm  gate acc 0.962 recall 0.809   (38 s)
+step  12000   action train 0.255  val 0.235   position 0.0443   pointing err 0.16 right 0.955   grasp 0-8: 0.8 cm  gate acc 0.965 recall 0.830   (39 s)
+step  13000   action train 0.205  val 0.217   position 0.0609   pointing err 0.14 right 0.962   grasp 0-8: 0.8 cm  gate acc 0.956 recall 0.787   (39 s)
+step  14000   action train 0.244  val 0.281   position 0.3114   pointing err 0.16 right 0.957   grasp 0-8: 0.8 cm  gate acc 0.972 recall 0.872   (39 s)
+step  15000   action train 0.215  val 0.212   position 0.0611   pointing err 0.14 right 0.960   grasp 0-8: 0.8 cm  gate acc 0.965 recall 0.830   (39 s)
+step  16000   action train 0.169  val 0.225   position 0.0264   pointing err 0.13 right 0.958   grasp 0-8: 0.8 cm  gate acc 0.962 recall 0.809   (38 s)
+step  17000   action train 0.177  val 0.213   position 0.0164   pointing err 0.12 right 0.964   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (38 s)
+step  18000   action train 0.229  val 0.246   position 0.1999   pointing err 0.12 right 0.965   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (39 s)
+step  19000   action train 0.184  val 0.213   position 0.0217   pointing err 0.11 right 0.964   grasp 0-8: 0.9 cm  gate acc 0.962 recall 0.809   (38 s)
+step  20000   action train 0.170  val 0.234   position 0.0186   pointing err 0.11 right 0.963   grasp 0-8: 0.9 cm  gate acc 0.965 recall 0.830   (38 s)
+done: experiments/libero/runs/spatial_noisy_skills_points_grasp_aux_both/seed0
+------ FINISHED ------

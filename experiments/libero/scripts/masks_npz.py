@@ -27,6 +27,9 @@ PARTS = {
                        'moka_pot': ['moka_pot_1_main'], 'frying_pan': ['chefmate_8_frypan_1_main']},
     'KITCHEN_SCENE8': {'stove_knob': ['flat_stove_1_button'], 'stove': ['flat_stove_1_burner']},
 }
+# LIBERO-Spatial (2026-12-01, components-as-inputs outline variant): every task's scene has the two bowls and the plate;
+# bowl = bowl_1 (the task's, as to_npz's 'bowl'), other_bowl = bowl_2
+SPATIAL = {'bowl': ['akita_black_bowl_1_main'], 'other_bowl': ['akita_black_bowl_2_main'], 'plate': ['plate_1_main']}
 
 
 def subtree(m, roots: list[str]) -> np.ndarray:
@@ -72,7 +75,8 @@ def masks(sim, bodies: dict) -> np.ndarray:
 
 def convert(path: Path, n_demos: int | None = None) -> None:
     stem = path.name.removesuffix('_demo.hdf5')
-    parts = PARTS.get(stem) or PARTS[stem[:stem.index('_', len('KITCHEN_SCENE'))]]
+    parts = SPATIAL if stem.startswith('pick_up_the_black_bowl') else \
+        PARTS.get(stem) or PARTS[stem[:stem.index('_', len('KITCHEN_SCENE'))]]
     with h5py.File(path) as f:
         env = TN.make_env(f, stem)
         sim = env.env.sim
