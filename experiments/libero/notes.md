@@ -411,3 +411,21 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
 - Drop films (film_failures.py ... dropped; replays not exact: 2 drop again, 1 no_grasp, 2 succeed): both repeats are
   grip failures, not carry slips: ramekin = rim caught, bowl tips off the raised ramekin; cabinet = closes off-centre,
   bowl rises and slides out. no_grasp + dropped = 10 vs base 13. Next = the grasp spot as an action INPUT.
+
+## Grasp as an INPUT (2026-12-01, `spatial_noisy_grasp_model_gate` -> `spatial_noisy_skills_grasp_input`)
+- Grasp model (own net, frozen): stage 1 point + average-spot offset + gate ("close within 16 steps", BCE on every
+  row). Held-out: offset last 8 steps 1.0 cm; gate acc 97.6%, recall 89%, precision 93% at 0.5. Misses are half
+  boundary (15-17 steps: 58%), half inside (5-9% of 0-12 steps); at 0.3: 93-97% inside, calls at 20-24 steps 10%.
+- Policy (libero_grasp.GraspInputVerne): state + [offset / 5 cm, gate] (into the one state token); trained on the
+  demo's OWN close + 0.5 cm noise; rollout feeds the grasp model's average spot when gate > 0.3. Init the point-only
+  stage 1 (as base 79), new state columns zero, no grasp loss, 20k, no in-run evals, uncompiled.
+- Official, 10 per task: **83/100** vs base 79, average spot as training-only target 81. no_grasp 9 (base 13, 81-run 5),
+  dropped 2 (0 / 5), missed_plate 6 (7 / 9); ramekin 3/10 still the weak task. One seed.
+- Action val 0.212 (base / 81-run ~0.25) is not comparable: val rows get the demo's own close as input.
+- Input forced off (VERNE_GRASP_THRESHOLD=2, same weights): **41/100**, no_grasp 53 (between_plate_ramekin 0/10,
+  on_ramekin 0/10, next_to_plate / next_to_ramekin / on_cookie_box 2/10). The policy relies on the input: off = "far
+  from the close" in training. Films (between_plate_ramekin ep0, next_to_plate ep0): the hand reaches above the right
+  bowl by ~step 40, then hovers there, fingers open, for the rest of the 220 steps: never descends, never closes.
+  The input drives the final descent + close ("go" signal), not only the spot.
+- Gate threshold 0.2 (same weights): **82/100** (0.3: 83), per task within 1 of 0.3, no_grasp 10 (9). The threshold
+  barely matters: the remaining no_grasps are not gate misses.

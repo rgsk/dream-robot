@@ -83,6 +83,24 @@ def make_env(task: str):
 
 
 TARGET = 'bowl'  # main() sets it: 'bowl' (the task's) or 'other'
+GRASP = None  # load_policy sets it for a grasp-input run (libero_grasp.GraspInput): join()'s state -> + the grasp input
+
+
+def load_policy(run: Path, weights: str):
+    # the run's policy net (+ GRASP, when the run names a grasp model in grasp_model.json: libero_grasp's grasp input)
+    global GRASP
+    w = {k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out'))}
+    if (run / 'grasp_model.json').exists():
+        from dream_robot.policies.verne import libero_grasp as G
+        gm = json.loads((run / 'grasp_model.json').read_text())
+        # VERNE_GRASP_THRESHOLD: score at another gate threshold (> 1: the grasp input never on)
+        GRASP = G.GraspInput(REPO / gm['run'], float(os.environ.get('VERNE_GRASP_THRESHOLD', gm.get('threshold', 0.5))))
+        net = G.GraspInputVerne().cuda().eval()
+    else:
+        GRASP = None
+        net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
+    net.load_state_dict(w)
+    return net
 
 
 def on_plate(env, obj: str) -> bool:
@@ -198,6 +216,8 @@ def episode(net, st, env, init_state, ins, seed: int, film: list | None) -> tupl
             frame = torch.from_numpy(canvas)[None].cuda().float() / 127.5 - 1
             s = L.join(torch.from_numpy(prev)[None].cuda(), torch.from_numpy(state)[None].cuda(), st['s_mean'],
                        st['s_std'], pt)
+            if GRASP is not None:
+                s = GRASP(frame, s, ins)
             raw = (sample(net, frame, s, ins) * st['a_std'] + st['a_mean'])[0].cpu().numpy()  # [16, 11]
             p0, r0 = hand(env)
             pos, rot = hand_mod.absolute(p0[None], r0[None], raw[:, :9])
@@ -231,10 +251,10 @@ def main(run: Path, weights: str, episodes: int = 20, films: int = 2, target: st
     TARGET = target
 
     st = {k: v.cuda() for k, v in torch.load(run / 'stats.pt').items()}
-    net = Verne(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels').cuda().eval()
     # an outline-variant run (verne/libero_outline.py) also holds its stage-1 outline head: unused here
-    net.load_state_dict({k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out'))})
-    tag = Path(weights).stem + ('' if target == 'bowl' else f'_{target}')
+    net = load_policy(run, weights)
+    tag = Path(weights).stem + ('' if target == 'bowl' else f'_{target}') + \
+        (f'_th{os.environ["VERNE_GRASP_THRESHOLD"]}' if os.environ.get('VERNE_GRASP_THRESHOLD') else '')
     film_dir = Path(os.environ['VERNE_FILM_DIR']) if os.environ.get('VERNE_FILM_DIR') else \
         REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{tag}'  # Modal: into the run folder
     film_dir.mkdir(parents=True, exist_ok=True)

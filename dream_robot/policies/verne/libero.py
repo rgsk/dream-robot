@@ -522,13 +522,15 @@ FULL_EVERY = 5000  # full checkpoints (+ optimizer, ~85 MB) to resume / rewind
 
 def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, position: float = 1.0, lr: float = 3e-4,
            seed: int = 0, ckpt: Path | None = None, on_stats=None, readout: str = 'spread', make_net=None,
-           extra=None, extra_val=None) -> dict:
+           extra=None, extra_val=None, batch_fn=None) -> dict:
     # stage 2 (module docstring) from stage 1's weights `init` (the video side; the action side starts fresh, as
     # train.py) -> {'weights', 'log': per 1000 steps (step, action train, action val, position train, pointing val),
     # 'a_mean', 'a_std'}. A component variant (libero_grasp.py): make_net builds its Verne subclass, extra = (inputs(rng)
     # -> a tuple of tensors, loss(net, *inputs)): one more loss added each step (weight 1; inputs gathered outside the
-    # compiled step), extra_val(net) -> (numbers for the log, a line to print) every 1000 steps
+    # compiled step), extra_val(net) -> (numbers for the log, a line to print) every 1000 steps; batch_fn: demo_batch's
+    # stand-in (libero_grasp's grasp-input policy: + the grasp input in the state)
     torch.manual_seed(seed)
+    batch_fn = batch_fn or demo_batch
     rng, val_rng = np.random.default_rng(seed), np.random.default_rng(1000 + seed)
     dev = d.state.device
     net = (make_net() if make_net else Verne(n_words=len(WORDS), state_dim=STATE, frames='pixels')).to(dev)
@@ -553,7 +555,7 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
     print(f'batch rows per group {counts.tolist()} of {[len(g) for g in groups]} rows', flush=True)
     point_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
     val_rows = np.flatnonzero(d.val)
-    val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
+    val = [batch_fn(d, torch.tensor(val_rng.choice(val_rows, 64), device=dev), a_mean, a_std) for _ in range(4)]
     opt = optimizer(net, lr)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
     eval_seen = []
@@ -576,7 +578,7 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 64, posi
             launch_eval(ckpt.parent, ckpt / f'weights_step{step}.pt')
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
         batch = np.concatenate([rng.choice(g, k) for g, k in zip(groups, counts)])
-        frame, state, ins, acts = demo_batch(d, torch.tensor(batch, device=dev), a_mean, a_std)
+        frame, state, ins, acts = batch_fn(d, torch.tensor(batch, device=dev), a_mean, a_std)
         prow = torch.tensor(rng.choice(point_rows, pB), device=dev)
         names, as_target = queries(d, prow, rng)
         la, lp, lx = terms(net, frame, state, ins, acts, position_inputs(d, prow, names, as_target),

@@ -1,0 +1,26 @@
+106868 rows (6321 held out) from 20 files; grasp input on 14686 rows
+batch rows per group [32] of [100547] rows
+step      0   action train 2.051  val 2.089   position 0.0969   pointing err 0.97 right 0.843      (0 s)
+step   1000   action train 0.463  val 0.335   position 0.2989   pointing err 0.32 right 0.940      (38 s)
+step   2000   action train 0.274  val 0.287   position 0.1226   pointing err 0.27 right 0.931      (35 s)
+step   3000   action train 0.531  val 0.288   position 0.1459   pointing err 0.28 right 0.944      (35 s)
+step   4000   action train 0.248  val 0.279   position 0.0951   pointing err 0.24 right 0.946      (37 s)
+step   5000   action train 0.245  val 0.260   position 0.3753   pointing err 0.27 right 0.934      (34 s)
+step   6000   action train 0.293  val 0.291   position 0.1024   pointing err 0.26 right 0.935      (32 s)
+step   7000   action train 0.244  val 0.244   position 0.0969   pointing err 0.20 right 0.949      (34 s)
+step   8000   action train 0.323  val 0.250   position 0.1071   pointing err 0.19 right 0.954      (35 s)
+step   9000   action train 0.267  val 0.259   position 0.1806   pointing err 0.21 right 0.947      (36 s)
+step  10000   action train 0.270  val 0.245   position 0.0753   pointing err 0.19 right 0.953      (32 s)
+step  11000   action train 0.232  val 0.234   position 0.0674   pointing err 0.16 right 0.957      (33 s)
+step  12000   action train 0.174  val 0.236   position 0.0488   pointing err 0.15 right 0.960      (36 s)
+step  13000   action train 0.205  val 0.217   position 0.0796   pointing err 0.14 right 0.956      (37 s)
+step  14000   action train 0.250  val 0.238   position 0.0329   pointing err 0.13 right 0.962      (34 s)
+step  15000   action train 0.183  val 0.220   position 0.2862   pointing err 0.13 right 0.966      (36 s)
+step  16000   action train 0.163  val 0.254   position 0.0169   pointing err 0.12 right 0.964      (33 s)
+step  17000   action train 0.212  val 0.245   position 0.0118   pointing err 0.11 right 0.968      (34 s)
+step  18000   action train 0.176  val 0.225   position 0.0154   pointing err 0.10 right 0.965      (33 s)
+step  19000   action train 0.206  val 0.216   position 0.0149   pointing err 0.10 right 0.967      (35 s)
+step  20000   action train 0.180  val 0.212   position 0.0182   pointing err 0.10 right 0.967      (35 s)
+done: experiments/libero/runs/spatial_noisy_skills_grasp_input/seed0
+------ FINISHED ------
+CHAIN_DONE

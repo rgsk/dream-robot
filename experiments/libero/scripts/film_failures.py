@@ -17,8 +17,7 @@ only = sys.argv[3] if len(sys.argv) > 3 else ''
 kind = sys.argv[4] if len(sys.argv) > 4 else ''  # only this failure type
 res = json.loads((run / f'rollouts_{Path(weights).stem}.json').read_text())
 st = {k: v.cuda() for k, v in torch.load(run / 'stats.pt').items()}
-net = R.Verne(n_words=len(R.L.WORDS), state_dim=R.L.STATE, frames='pixels').cuda().eval()
-net.load_state_dict({k: v for k, v in torch.load(run / weights).items() if not k.startswith(('outline_out.', 'grasp_out'))})
+net = R.load_policy(run, weights)
 out = R.REPO / 'scratch_nov/libero/rollouts' / f'{run.parent.name}_{run.name}_{Path(weights).stem}_failures'
 out.mkdir(parents=True, exist_ok=True)
 for task, tokens in R.TASKS.items():
