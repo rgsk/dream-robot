@@ -396,3 +396,18 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
   3 (no_grasp 2, dropped 1) + next_to_plate 1 (no_grasp). missed_plate 2 -> 0. One seed.
 - Read (today's three grasp runs): the gain follows how accurate the component is near the close: ~2 cm none, 1.5 cm
   +5-7, 0.5 cm +4 on a 92 base. Next: seed 1; the 'between' task's failures.
+
+## Average-spot grasp labels on human data (2026-12-01, `spatial_noisy_grasp_mean_near16_free` -> `spatial_noisy_skills_grasp_mean_near16`)
+- Check (scratch_dec/grasp_modes): human grips are ONE cluster per task (~60° arc of the rim, sd 1-2 cm + 1.5 cm
+  height), so MSE averaging lands on the rim (0.3-0.7 cm from a real grip): averaging was not the problem.
+- The per-demo human head memorised its training demos (0.5 cm) and on held-out demos did worse than the task's
+  average grip (2.5 vs 2.3 cm, 8 steps out): the 1-2 cm per-demo scatter is not readable from the frame.
+- Change (libero_grasp spot='mean', data/libero/grasp_spots.json from grasp_spots.py): label = the task's average grip
+  on the bowl seen from each frame's hand; 3 numbers, no steps; human demos with one close only; no release head.
+- Stage 1: held-out last-8-step 0.9 cm (per-demo labels 2.3, expert 0.6). End of stage 2: 0.8 cm.
+- Official, 10 per task: **81/100** vs base 79 (no grasp head), per-demo labels + release 75. no_grasp **5** vs 13 / 14
+  (drawer 8/10 vs 5); dropped 5 (0) and missed_plate 9 (7) rose; ramekin still 4/10 (dropped 3). One seed.
+- Read: the grip itself got much better; the total gain is small because failures moved downstream (dropped, plate).
+- Drop films (film_failures.py ... dropped; replays not exact: 2 drop again, 1 no_grasp, 2 succeed): both repeats are
+  grip failures, not carry slips: ramekin = rim caught, bowl tips off the raised ramekin; cabinet = closes off-centre,
+  bowl rises and slides out. no_grasp + dropped = 10 vs base 13. Next = the grasp spot as an action INPUT.

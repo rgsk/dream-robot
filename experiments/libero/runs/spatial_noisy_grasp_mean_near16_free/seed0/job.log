@@ -1,0 +1,14 @@
+106868 rows (6321 held out); grasp-labelled 6961 train, 820 held out; label mean [0.0004271127108950168, -0.024059848859906197, 0.0678032711148262, 8.462577819824219] std [0.018032880499958992, 0.02776586078107357, 0.04890984296798706, 4.619929313659668]
+step     0  position 59.7016 grasp 0.7352   pointing err 2.76 right 0.353   grasp 16.0 cm (mean guess 5.5), nan steps  [drawer 17.5  bowl 15.8]  [0-8: 13.6 cm (here 3.9) nan st  8-16: 17.4 cm (here 10.6) nan st]   (1 s)
+step   500  position 0.5105 grasp 0.0703   pointing err 0.56 right 0.900   grasp 2.0 cm (mean guess 5.5), nan steps  [drawer 2.3  bowl 1.9]  [0-8: 1.8 cm (here 3.9) nan st  8-16: 2.1 cm (here 10.6) nan st]   (16 s)
+step  1000  position 0.2903 grasp 0.0392   pointing err 0.39 right 0.906   grasp 1.8 cm (mean guess 5.5), nan steps  [drawer 1.2  bowl 1.9]  [0-8: 1.6 cm (here 3.9) nan st  8-16: 1.8 cm (here 10.6) nan st]   (16 s)
+step  1500  position 0.5464 grasp 0.0283   pointing err 0.39 right 0.922   grasp 1.5 cm (mean guess 5.5), nan steps  [drawer 1.3  bowl 1.6]  [0-8: 1.2 cm (here 3.9) nan st  8-16: 1.7 cm (here 10.6) nan st]   (16 s)
+step  2000  position 0.2175 grasp 0.0237   pointing err 0.35 right 0.937   grasp 1.5 cm (mean guess 5.5), nan steps  [drawer 1.1  bowl 1.5]  [0-8: 1.2 cm (here 3.9) nan st  8-16: 1.7 cm (here 10.6) nan st]   (16 s)
+step  2500  position 0.1171 grasp 0.0105   pointing err 0.30 right 0.922   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.4]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.5 cm (here 10.6) nan st]   (16 s)
+step  3000  position 0.1322 grasp 0.0054   pointing err 0.24 right 0.941   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.1  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   (16 s)
+step  3500  position 0.0846 grasp 0.0039   pointing err 0.20 right 0.945   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   (16 s)
+step  4000  position 0.2165 grasp 0.0030   pointing err 0.19 right 0.951   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   (16 s)
+step  4500  position 0.1059 grasp 0.0017   pointing err 0.17 right 0.954   grasp 1.2 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.3]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   (16 s)
+step  5000  position 0.0532 grasp 0.0016   pointing err 0.16 right 0.954   grasp 1.2 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.2]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   (16 s)
+done: experiments/libero/runs/spatial_noisy_grasp_mean_near16_free/seed0
+------ FINISHED ------

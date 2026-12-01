@@ -35,6 +35,16 @@ Release head (2026-12-01, against missed_plate: the bowl let go at the plate's e
 A held row (gripper closed) within `near` steps of the demo's next OPEN (close -> open command) at row o:
 offset = R_now^T (p_o − p_now), steps = o − now; its own linear free readout (grasp_out_release: rollouts drop every
 grasp_out* head), pretrained in stage 1 beside the point and grasp, kept on in stage 2. release=True turns it on.
+
+Average spot (2026-12-01, spot='mean'): a human-trained head memorised each training demo's grip (0.5 cm) and on
+held-out demos did worse than the task's average grip (2.5 vs 2.3 cm): human grips scatter 1-2 cm around one spot
+per task, with nothing in the frame saying where. So the label becomes the task's AVERAGE grip on the bowl
+(data/libero/grasp_spots.json, from the sim states: the hand minus the bowl centre at the close, averaged over
+training demos 5-49), seen from each frame's hand:
+
+    offset = R_now^T (p_c − off_demo + off_task − p_now)      (3 numbers; no steps: "when" = offset reaches 0)
+
+Only human demos with one close before the lift carry it (the others: no label).
 """
 
 import json
@@ -53,11 +63,11 @@ HEADS = ('outline_out.', 'grasp_out')  # grasp_out., grasp_out2.  # training-onl
 
 
 class GraspVerne(Verne):
-    def __init__(self, hidden: int = 0, release: bool = False):
+    def __init__(self, hidden: int = 0, release: bool = False, n_out: int = 4):
         super().__init__(n_words=len(L.WORDS), state_dim=L.STATE, frames='pixels')
-        self.grasp_out = nn.ModuleList([nn.Linear(64 * D_VIDEO, hidden or 4) for _ in CAMERAS])
+        self.grasp_out = nn.ModuleList([nn.Linear(64 * D_VIDEO, hidden or n_out) for _ in CAMERAS])
         if hidden:
-            self.grasp_out2 = nn.Sequential(nn.GELU(), nn.Linear(hidden, 4))
+            self.grasp_out2 = nn.Sequential(nn.GELU(), nn.Linear(hidden, n_out))
         if release:
             self.grasp_out_release = nn.ModuleList([nn.Linear(64 * D_VIDEO, 4) for _ in CAMERAS])
         self.hidden = hidden
@@ -68,13 +78,13 @@ class GraspVerne(Verne):
         return sum(self.grasp_out_release[i](x[:, :, cols].flatten(1)).float() for i, cols in enumerate(CAMERAS.values()))
 
     def grasp(self, frame, state, ins):
-        # -> [B, 4] std units: offset (x, y, z in the hand frame), steps to the close
+        # -> [B, 4] std units: offset (x, y, z in the hand frame), steps to the close ([B, 3], no steps: spot='mean')
         x = self.video_side(frame, state, ins)[1].view(len(frame), 8, 16, D_VIDEO)
         h = sum(self.grasp_out[i](x[:, :, cols].flatten(1)).float() for i, cols in enumerate(CAMERAS.values()))
         return self.grasp_out2(h) if self.hidden else h
 
 
-def event_labels(d, k: str, closing: bool, near: int = 0, source: str = 'all'):
+def event_labels(d, k: str, closing: bool, near: int = 0, source: str = 'all', spot: str = 'demo'):
     # the next gripper event per row (closing: open -> close, from open rows; else close -> open, from closed rows)
     # -> d.<k>_raw [N, 4] (offset m in the hand frame, steps), d.<k>_has, d.<k>_mean / _std (training rows),
     # d.<k>_rows (train), d.<k>_val_rows (held out)
@@ -90,10 +100,24 @@ def event_labels(d, k: str, closing: bool, near: int = 0, source: str = 'all'):
     has = now_ok & (j < len(events)) & (c <= last)
     if near:
         has &= (c - i) <= near
+    shift = np.zeros((n, 3), np.float32)  # world: the demo's grip -> the task's average grip (spot='mean')
+    if spot == 'mean':
+        spots = json.loads((L.REPO / 'data/libero/grasp_spots.json').read_text())
+        ok = np.zeros(n, bool)
+        for t, name in enumerate(d.tasks):
+            if name not in spots:
+                continue
+            for ep, v in spots[name]['demos'].items():
+                m = (d.task == t) & (d.episode == int(ep))
+                if v['closes_before_lift'] == 1 and m.any():
+                    ok |= m
+                    shift[m] = np.array(spots[name]['mean']) - np.array(v['off'])
+        has &= ok
     c = np.where(has, c, i)
     ct = torch.tensor(c, device=d.state.device)
     it = torch.tensor(i, device=d.state.device)
-    rel = (d.hand_rot[it].transpose(-1, -2) @ (d.hand_pos[ct] - d.hand_pos[it])[..., None])[..., 0]
+    target = d.hand_pos[ct] + torch.tensor(shift, device=d.state.device)
+    rel = (d.hand_rot[it].transpose(-1, -2) @ (target - d.hand_pos[it])[..., None])[..., 0]
     raw = torch.cat([rel, (ct - it).float()[:, None]], 1)
     tr = has & ~d.val
     train_src = (d.episode >= 6000) if source == 'expert' else np.ones(n, bool)
@@ -101,12 +125,14 @@ def event_labels(d, k: str, closing: bool, near: int = 0, source: str = 'all'):
                     ('std', raw[torch.tensor(tr)].std(0).clamp(min=1e-6)), ('rows', np.flatnonzero(tr & train_src)),
                     ('val_rows', np.flatnonzero(has & d.val))):
         setattr(d, f'{k}_{name}', v)
+    setattr(d, f'{k}_dims', 3 if spot == 'mean' else 4)  # the head's outputs: the first dims of raw
     return d
 
 
-def grasp_labels(d, near: int = 0, source: str = 'all', release: bool = False):
-    # grasp: d.g_* (the next close); release=True also d.r_* (the next open); both trained on `source`'s rows
-    event_labels(d, 'g', True, near, source)
+def grasp_labels(d, near: int = 0, source: str = 'all', release: bool = False, spot: str = 'demo'):
+    # grasp: d.g_* (the next close); release=True also d.r_* (the next open); both trained on `source`'s rows;
+    # spot='mean': the grasp label is the task's average grip, offset only (module docstring)
+    event_labels(d, 'g', True, near, source, spot)
     if release:
         event_labels(d, 'r', False, near, source)
     return d
@@ -124,7 +150,7 @@ def grasp_inputs(d, rows):
 
 def grasp_batch(d, rows):
     # (frame, state, words, target in std units): the gathering, outside any compiled step
-    return (*grasp_inputs(d, rows), (d.g_raw[rows] - d.g_mean) / d.g_std)
+    return (*grasp_inputs(d, rows), ((d.g_raw[rows] - d.g_mean) / d.g_std)[:, :d.g_dims])
 
 
 def grasp_loss_of(net, f, s, ins, target):
@@ -163,16 +189,17 @@ def grasp_val(net, d, every: int = 10, k: str = 'g') -> dict:
     rows = getattr(d, f'{k}_val_rows')[::every]
     head = net.grasp if k == 'g' else net.release
     mean, std = getattr(d, f'{k}_mean'), getattr(d, f'{k}_std')
+    dims = getattr(d, f'{k}_dims', 4)
     preds = []
     for i in range(0, len(rows), 256):
         r = torch.tensor(rows[i:i + 256], device=d.state.device)
         f, s, ins = grasp_inputs(d, r)
         with torch.autocast('cuda', dtype=torch.bfloat16):
-            preds.append(head(f, s, ins).float() * std + mean)
+            preds.append(head(f, s, ins).float() * std[:dims] + mean[:dims])
     net.train()
     pred, true = torch.cat(preds), getattr(d, f'{k}_raw')[torch.tensor(rows, device=d.state.device)]
     cm = ((pred[:, :3] - true[:, :3]).norm(dim=1) * 100).cpu().numpy()
-    st = (pred[:, 3] - true[:, 3]).abs().cpu().numpy()
+    st = (pred[:, 3] - true[:, 3]).abs().cpu().numpy() if dims == 4 else np.full(len(rows), np.nan)
     cm0 = ((mean[:3] - true[:, :3]).norm(dim=1) * 100).cpu().numpy()
     out = {'grasp_cm': float(cm.mean()), 'grasp_steps': float(st.mean()), 'mean_guess_cm': float(cm0.mean())}
     # by distance to the close: within 8 steps, where the grasp is decided; 'here' = the "close where you are" guess
@@ -211,7 +238,7 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
     rng = np.random.default_rng(seed)
     dev = d.state.device
     train_rows = np.flatnonzero(~d.val & d.seen.any((1, 2)).cpu().numpy())
-    net = GraspVerne(hidden, release).to(dev)
+    net = GraspVerne(hidden, release, d.g_dims).to(dev)
     opt = L.optimizer(net, lr)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
     t_last = time.time()
@@ -247,14 +274,14 @@ def stage1(d, steps: int, B: int = 64, gB: int = 64, lr: float = 3e-4, seed: int
 
 
 def stage1_job(out: Path, steps: int = 5000, seed: int = 0, near: int = 0, hidden: int = 0, source: str = 'all',
-               release: bool = False) -> None:
+               release: bool = False, spot: str = 'demo') -> None:
     out.mkdir(parents=True, exist_ok=True)
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'readout': 'free', 'grasp': 'free',
-            'near': near, 'hidden': hidden, 'source': source, 'release': release, 'compile': L.COMPILE,
+            'near': near, 'hidden': hidden, 'source': source, 'release': release, 'spot': spot, 'compile': L.COMPILE,
             'suite': L.SUITE, 'words': L.WORDS, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
-    d = grasp_labels(L.load(), near, source, release)
+    d = grasp_labels(L.load(), near, source, release, spot)
     print(f'{len(d.val)} rows ({int(d.val.sum())} held out); grasp-labelled {len(d.g_rows)} train, '
           f'{len(d.g_val_rows)} held out; label mean {d.g_mean.tolist()} std {d.g_std.tolist()}', flush=True)
     if release:
@@ -266,18 +293,18 @@ def stage1_job(out: Path, steps: int = 5000, seed: int = 0, near: int = 0, hidde
 
 
 def stage2_job(out: Path, init: Path, steps: int = 20000, seed: int = 0, gB: int = 64, near: int = 0,
-               hidden: int = 0, source: str = 'all', release: bool = False) -> None:
+               hidden: int = 0, source: str = 'all', release: bool = False, spot: str = 'demo') -> None:
     # libero.stage2_job + the grasp loss (+ the release loss) (weight 1, gB rows a step), the grasp numbers logged every 1000 steps
     out.mkdir(parents=True, exist_ok=True)
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'suite': L.SUITE,
             'position': 1.0, 'grasp': 1.0, 'readout': 'free', 'near': near, 'hidden': hidden, 'source': source,
-            'release': release, 'compile': L.COMPILE,
+            'release': release, 'spot': spot, 'compile': L.COMPILE,
             'actions': 'option B: aiming hand poses relative to the chunk start + grip + progress', 'words': L.WORDS,
             'snapshot_every': L.SNAPSHOT_EVERY, 'full_every': L.FULL_EVERY,
             'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
-    d = grasp_labels(L.load(), near, source, release)
+    d = grasp_labels(L.load(), near, source, release, spot)
     print(f'{len(d.val)} rows ({int(d.val.sum())} held out) from {len(d.tasks)} files; grasp-labelled '
           f'{len(d.g_rows)} train', flush=True)
 
@@ -301,7 +328,7 @@ def stage2_job(out: Path, init: Path, steps: int = 20000, seed: int = 0, gB: int
         return g | {f'release_{a}': b for a, b in r.items()}, f'{show(g)}   {show(r, "release")}'
 
     run = L.stage2(d, torch.load(init / 'weights.pt'), steps, seed=seed, ckpt=out / 'ckpt', on_stats=save_stats,
-                   readout='free', make_net=lambda: GraspVerne(hidden, release), extra=extra, extra_val=extra_val)
+                   readout='free', make_net=lambda: GraspVerne(hidden, release, d.g_dims), extra=extra, extra_val=extra_val)
     (out / 'log.json').write_text(json.dumps(run['log']))
     torch.save(run['weights'], out / 'weights.pt')
     proc = L.launch_eval(out, out / 'weights.pt')

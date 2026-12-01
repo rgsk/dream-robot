@@ -1,0 +1,33 @@
+106868 rows (6321 held out) from 20 files; grasp-labelled 6961 train
+batch rows per group [32] of [100547] rows
+step      0   action train 2.018  val 1.997   position 0.1684   pointing err 0.84 right 0.857   grasp 4.3 cm (mean guess 5.6), nan steps  [drawer 2.5  bowl 4.5]  [0-8: 3.5 cm (here 3.9) nan st  8-16: 4.3 cm (here 9.8) nan st]   (0 s)
+step   1000   action train 0.298  val 0.341   position 0.1413   pointing err 0.32 right 0.927   grasp 1.5 cm (mean guess 5.6), nan steps  [drawer 1.1  bowl 1.5]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.6 cm (here 9.8) nan st]   (50 s)
+step   2000   action train 0.321  val 0.312   position 0.1959   pointing err 0.27 right 0.943   grasp 1.3 cm (mean guess 5.6), nan steps  [drawer 0.9  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.3 cm (here 9.8) nan st]   (50 s)
+step   3000   action train 0.323  val 0.292   position 0.1660   pointing err 0.31 right 0.931   grasp 1.3 cm (mean guess 5.6), nan steps  [drawer 1.0  bowl 1.3]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.4 cm (here 9.8) nan st]   (50 s)
+step   4000   action train 0.366  val 0.279   position 0.1237   pointing err 0.32 right 0.942   grasp 1.3 cm (mean guess 5.6), nan steps  [drawer 0.9  bowl 1.3]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.3 cm (here 9.8) nan st]   (51 s)
+step   5000   action train 0.213  val 0.250   position 0.1303   pointing err 0.23 right 0.951   grasp 1.2 cm (mean guess 5.6), nan steps  [drawer 0.8  bowl 1.3]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.2 cm (here 9.8) nan st]   (52 s)
+step   6000   action train 0.246  val 0.261   position 0.0524   pointing err 0.20 right 0.956   grasp 1.2 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.3]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.3 cm (here 9.8) nan st]   (57 s)
+step   7000   action train 0.250  val 0.263   position 0.0740   pointing err 0.23 right 0.943   grasp 1.2 cm (mean guess 5.6), nan steps  [drawer 0.8  bowl 1.3]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.3 cm (here 9.8) nan st]   (53 s)
+eval  weights_step5000.pt 6/20 {'dropped': 2, 'missed_plate': 3, 'no_grasp': 8, 'still_holding': 1} (88 s)
+step   8000   action train 0.219  val 0.264   position 0.0774   pointing err 0.21 right 0.956   grasp 1.3 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.3]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.4 cm (here 9.8) nan st]   (51 s)
+step   9000   action train 0.261  val 0.273   position 0.2023   pointing err 0.19 right 0.952   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.5  bowl 1.2]  [0-8: 0.7 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (50 s)
+step  10000   action train 0.293  val 0.243   position 0.0866   pointing err 0.20 right 0.944   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.2]  [0-8: 0.7 cm (here 3.9) nan st  8-16: 1.2 cm (here 9.8) nan st]   (50 s)
+step  11000   action train 0.193  val 0.226   position 0.0292   pointing err 0.15 right 0.959   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (56 s)
+step  12000   action train 0.236  val 0.234   position 0.1792   pointing err 0.16 right 0.955   grasp 1.0 cm (mean guess 5.6), nan steps  [drawer 0.5  bowl 1.1]  [0-8: 0.7 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (50 s)
+eval  weights_step10000.pt 9/20 {'missed_plate': 5, 'no_grasp': 4, 'dropped': 1, 'still_holding': 1} (85 s)
+step  13000   action train 0.205  val 0.241   position 0.0576   pointing err 0.15 right 0.963   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.2]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.2 cm (here 9.8) nan st]   (49 s)
+step  14000   action train 0.190  val 0.246   position 0.0282   pointing err 0.13 right 0.965   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.5  bowl 1.1]  [0-8: 0.7 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (49 s)
+step  15000   action train 0.182  val 0.216   position 0.0589   pointing err 0.12 right 0.969   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.7  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (50 s)
+step  16000   action train 0.172  val 0.227   position 0.0645   pointing err 0.12 right 0.968   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (55 s)
+step  17000   action train 0.205  val 0.227   position 0.0202   pointing err 0.11 right 0.972   grasp 1.1 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (50 s)
+eval  weights_step15000.pt 15/20 {'no_grasp': 3, 'missed_plate': 2} (80 s)
+step  18000   action train 0.191  val 0.249   position 0.0258   pointing err 0.11 right 0.970   grasp 1.0 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (52 s)
+step  19000   action train 0.167  val 0.225   position 0.1033   pointing err 0.10 right 0.971   grasp 1.0 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.7 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (52 s)
+step  20000   action train 0.243  val 0.249   position 0.2636   pointing err 0.10 right 0.971   grasp 1.0 cm (mean guess 5.6), nan steps  [drawer 0.6  bowl 1.1]  [0-8: 0.8 cm (here 3.9) nan st  8-16: 1.1 cm (here 9.8) nan st]   (50 s)
+eval  weights_step5000.pt 6/20 {'dropped': 2, 'missed_plate': 3, 'no_grasp': 8, 'still_holding': 1} (88 s)
+eval  weights_step10000.pt 9/20 {'missed_plate': 5, 'no_grasp': 4, 'dropped': 1, 'still_holding': 1} (85 s)
+eval  weights_step15000.pt 15/20 {'no_grasp': 3, 'missed_plate': 2} (80 s)
+eval  weights.pt 17/20 {'missed_plate': 2, 'still_holding': 1} (62 s)
+done: experiments/libero/runs/spatial_noisy_skills_grasp_mean_near16/seed0
+------ FINISHED ------
+CHAIN_DONE
