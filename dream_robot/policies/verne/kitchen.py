@@ -19,6 +19,7 @@ arm covers). Distractors make the point, not the layout, pick the item (LIBERO's
 """
 
 import os
+import time
 from pathlib import Path
 from types import SimpleNamespace as namespace
 
@@ -33,6 +34,12 @@ from .model import D_VIDEO, LAYERS, PX, ROPE_PARTS, Verne, rope_angles
 REPO = Path(__file__).resolve().parents[3]
 NPZ = REPO / 'data/robocasa365/npz'
 DATASETS = (NPZ / 'PickPlaceCounterToCabinet_pretrain_human.npz',)
+# + noisy replays of the human demos (2026-12-01, experiments/robocasa/scripts/noisy_replays.py; LIBERO's 63 -> 79)
+NOISY = DATASETS + (NPZ / 'PickPlaceCounterToCabinet_pretrain_noisy.npz',)
+# the target split, 25 demos per kitchen (10 kitchens) + the eval's 5 (held out): LIBERO's density (2026-12-01)
+TARGET25 = (NPZ / 'PickPlaceCounterToCabinet_target_human25.npz',)
+# the narrowed scene (2026-12-02): 100 scripted-expert demos, apple, kitchen layout 1 style 1, cab_3, bare
+EXPERT_APPLE = (NPZ / 'expert_apple_L1S1_cab3.npz',)
 DROP = {('PickPlaceCounterToCabinet', 79)}  # 2026-11-23: the only demo whose base drives (picks from the side)
 VERBS = ('put',)
 WORDS = VERBS
@@ -94,12 +101,13 @@ class VerneKitchen(Verne):
 # --- data ------------------------------------------------------------------------------------------------------------
 
 
-def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
+def load(dev: str = 'cuda', limit: int | None = None, datasets: tuple = DATASETS) -> namespace:
     # the datasets -> one table: images [N, 3 cams, 3, 128, 128] uint8 (CPU), state [N, 9], prev / first [N] (row one
     # step back / the demo's first row), centre [N, ITEMS, 3, 2] patches, seen / vis [N, ITEMS, 3], episode, task,
-    # val [N] (first VAL_DEMOS demos of each dataset). limit: demos per dataset (a quick check)
+    # val [N] (first VAL_DEMOS demos of each dataset; none of a _noisy one: its replays are of training demos only).
+    # limit: demos per dataset (a quick check)
     parts = []
-    for path in DATASETS:
+    for path in datasets:
         z = np.load(path)
         task = str(z['task'])
         ep = z['episode']
@@ -111,7 +119,7 @@ def load(dev: str = 'cuda', limit: int | None = None) -> namespace:
         parts.append(dict(images=imgs, state=np.concatenate([z['joints'][keep], z['gripper'][keep]], 1),
                           centre=z['pix'][keep][:, cols] / 16, seen=z['seen'][keep][:, cols],
                           vis=z['vis'][keep][:, cols], episode=ep[keep], task=np.full(keep.sum(), len(parts)),
-                          val=np.isin(ep[keep], demos[:VAL_DEMOS])))
+                          val=np.isin(ep[keep], demos[:VAL_DEMOS]) & (not path.stem.endswith('_noisy'))))
         for k in ('hand_pos', 'hand_rot', 'goal_pos', 'goal_rot'):
             parts[-1][k] = z[k][keep]
         parts[-1]['grip'] = z['action'][keep][:, 6]
@@ -187,15 +195,22 @@ def queries(d: namespace, rows: Tensor, rng: np.random.Generator, keep: float = 
     return item, marks(d.centre[f, item], given, slot)
 
 
-def position_loss(net: VerneKitchen, d: namespace, rows: Tensor, rng: np.random.Generator) -> Tensor:
+def position_inputs(d: namespace, rows: Tensor, rng: np.random.Generator) -> tuple:
+    # one pointing batch, gathered (outside any compiled step): images, marks, state, words, target [B, 3, 2], seen [B, 3]
     item, m = queries(d, rows, rng)
     ins = torch.zeros(len(rows), len(WORDS), device=rows.device)
+    return images(d, rows), m, states(d, rows), ins, d.centre[rows, item], d.seen[rows, item].float()
+
+
+def position_loss_of(net: VerneKitchen, imgs, m, state, ins, target, s) -> Tensor:
     with torch.autocast('cuda', dtype=torch.bfloat16):
-        pred = net.locate(images(d, rows), m, states(d, rows), ins)
-    b = torch.arange(len(rows), device=rows.device)
-    per_cam = ((pred - d.centre[rows, item]) ** 2).sum(-1)
-    s = d.seen[rows, item].float()
+        pred = net.locate(imgs, m, state, ins)
+    per_cam = ((pred - target) ** 2).sum(-1)
     return (per_cam * s).sum() / s.sum().clamp(min=1)
+
+
+def position_loss(net: VerneKitchen, d: namespace, rows: Tensor, rng: np.random.Generator) -> Tensor:
+    return position_loss_of(net, *position_inputs(d, rows, rng))
 
 
 @torch.no_grad()
@@ -317,7 +332,8 @@ def picture(net: VerneKitchen, d: namespace, n: int = 6) -> np.ndarray:
     return np.concatenate(tiles, 0)
 
 
-def stage1_job(out: Path, steps: int = 5000, seed: int = 0, limit: int | None = None, every: int = 500) -> None:
+def stage1_job(out: Path, steps: int = 5000, seed: int = 0, limit: int | None = None, every: int = 500,
+               datasets: tuple = DATASETS) -> None:
     import json
     import time
 
@@ -326,9 +342,9 @@ def stage1_job(out: Path, steps: int = 5000, seed: int = 0, limit: int | None = 
     out.mkdir(parents=True, exist_ok=True)
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
-            'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'datasets': [str(p) for p in DATASETS],
+            'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'datasets': [str(p) for p in datasets],
             'items': ITEMS, 'p_keep': P_KEEP, 'limit': limit, 'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
-    d = load(limit=limit)
+    d = load(limit=limit, datasets=datasets)
     print(f'{len(d.val)} rows ({int(d.val.sum())} held out), {len(np.unique(d.episode))} demos', flush=True)
     if (out / 'weights.pt').exists():
         weights = torch.load(out / 'weights.pt')
@@ -353,6 +369,9 @@ from . import hand as hand_mod  # noqa: E402
 from .data import ACTION, CHUNK  # noqa: E402
 
 SNAPSHOT_EVERY = int(os.environ.get('VERNE_SNAPSHOT_EVERY', 5000))
+# VERNE_COMPILE=1 (2026-12-01, as libero.py): stage 2's step (action + position loss) compiled, replayed as a CUDA
+# graph; fused AdamW; the batch gathering stays outside the graph
+COMPILE = os.environ.get('VERNE_COMPILE', '0') == '1'
 FULL_EVERY = 5000
 EVAL_PY = REPO / 'envs/robocasa/.venv/bin/python'
 EVAL_SCRIPT = REPO / 'experiments/robocasa/scripts/eval_snapshots.py'
@@ -429,9 +448,17 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 32, posi
         on_stats(a_mean, a_std)
     train_rows, val_rows = np.flatnonzero(~d.val), np.flatnonzero(d.val)
     val = [demo_batch(d, torch.tensor(val_rng.choice(val_rows, 32), device=dev), a_mean, a_std) for _ in range(4)]
-    opt = torch.optim.AdamW(net.parameters(), lr=lr)
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, fused=COMPILE)
     start, log = lr_mod.resume(ckpt, steps, net, opt, rng)
     eval_seen = []
+
+    def step_terms(net, batch, pin):
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            la = action_loss(net, *batch)
+        return la, position_loss_of(net, *pin)
+
+    terms = torch.compile(step_terms, mode='reduce-overhead') if COMPILE else step_terms
+    t_last = time.time()
     for step in range(start, steps + 1):
         lr_mod.checkpoint(ckpt, step, steps, FULL_EVERY, net, opt, step, rng, log)
         if ckpt is not None and 0 < step < steps and step % SNAPSHOT_EVERY == 0:
@@ -440,9 +467,8 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 32, posi
             launch_eval(ckpt.parent, ckpt / f'weights_step{step}.pt')
         lr_mod.set_lr(opt, lr * lr_mod.cosine(step, steps))
         batch = demo_batch(d, torch.tensor(rng.choice(train_rows, B), device=dev), a_mean, a_std)
-        with torch.autocast('cuda', dtype=torch.bfloat16):
-            la = action_loss(net, *batch)
-        lp = position_loss(net, d, torch.tensor(rng.choice(train_rows, pB), device=dev), rng)
+        pin = position_inputs(d, torch.tensor(rng.choice(train_rows, pB), device=dev), rng)
+        la, lp = terms(net, batch, pin)
         opt.zero_grad()
         (la + position * lp).backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), lr_mod.CLIP)
@@ -454,14 +480,15 @@ def stage2(d: namespace, init: dict, steps: int, B: int = 32, pB: int = 32, posi
             log.append({'step': step, 'train': la.item(), 'val': lv, 'position': lp.item(), 'point_err': pv['err'],
                         'point_right': pv['right']})
             print(f'step {step:6d}   action train {la.item():.3f}  val {lv:.3f}   position {lp.item():.4f}   '
-                  f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}', flush=True)
+                  f'pointing err {pv["err"]:.2f} right {pv["right"]:.3f}      ({time.time() - t_last:.0f} s)', flush=True)
+            t_last = time.time()
             if ckpt is not None:
                 echo_evals(ckpt.parent, eval_seen)
     return {'weights': {k: v.cpu() for k, v in net.state_dict().items()}, 'log': log}
 
 
 def stage2_job(out: Path, init: Path, steps: int = 20000, seed: int = 0, limit: int | None = None,
-               every: int = 1000) -> None:
+               every: int = 1000, datasets: tuple = DATASETS) -> None:
     # stage 2 into out/: meta.json, stats.pt (before training), ckpt/, log.json, weights.pt, evals.log
     import json
     import time
@@ -470,11 +497,11 @@ def stage2_job(out: Path, init: Path, steps: int = 20000, seed: int = 0, limit: 
     if not (out / 'meta.json').exists():
         (out / 'meta.json').write_text(json.dumps({
             'gpu': torch.cuda.get_device_name(), 'steps': steps, 'seed': seed, 'init': str(init), 'limit': limit,
-            'datasets': [str(p) for p in DATASETS], 'words': WORDS, 'position': 1.0,
+            'datasets': [str(p) for p in datasets], 'words': WORDS, 'position': 1.0, 'compile': COMPILE,
             'actions': 'option B: aim poses relative to the chunk start + grip + progress',
             'points': 'obj slot A + place slot B, every visible first-frame camera', 'snapshot_every': SNAPSHOT_EVERY,
             'started': time.strftime('%Y-%m-%d %H:%M:%S')}, indent=1))
-    d = load(limit=limit)
+    d = load(limit=limit, datasets=datasets)
     print(f'{len(d.val)} rows ({int(d.val.sum())} held out), {len(np.unique(d.episode))} demos', flush=True)
 
     def save_stats(a_mean, a_std):

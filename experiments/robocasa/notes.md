@@ -56,3 +56,59 @@
   (picks the outline Runner from meta.json 'variant').
 - Success (pretrain held-out 5 + target 5): 5k 0/10, 10k 0/10, 15k 0/10, final 1/10 (target 1/5). Point run: 1/10,
   0, 0, 0. Same as points = both ~0 on 107 human demos; no read on shape until the expert demos.
+
+## Step 7 · noisy replays of the human demos (2026-12-01, scripts/noisy_replays.py; LIBERO's 63 -> 79 data)
+- Each training demo (not the 5 held out) replayed once in its kitchen with the aim driver + one push (side / ahead /
+  back / up / down, 10 steps, ~4-8 cm): 40% along the approach (the drift the human-only policy showed), 30% before
+  the grasp, 30% before the release. Clock paused till the hand is back within 4 mm; labels = the held aims.
+- Smoke (3 demos): an up-push before the release jammed the held object under the cabinet; the hand froze ~5 mm off
+  the path and the clock never resumed (2 FAIL at the cap). Jam rule: still < 0.5 mm/step for 10 steps -> resume
+  from the nearest path point. Then 6/6 kept.
+- Full: 100 replays of 103 demos (110 tries; demos 33, 65, 79 failed twice), 22.8k rows (human 24.2k);
+  approach 41 / grasp 35 / place 24. Jam rule used in 39 tries. 4 shards on 4 cores, 12.5 min (1 core: ~38 min).
+  -> data/robocasa365/npz/PickPlaceCounterToCabinet_pretrain_noisy.npz (3.4 GB, not committed). Films (first 4):
+  scratch_dec/robocasa/noisy/PickPlaceCounterToCabinet_pretrain_noisy/.
+
+## Step 8 · stage 2 on human + noisy replays (2026-12-01, runs/stage2_put_noisy/seed0)
+- As step 4 (from stage1_point_20k, 20k, point loss on), data = human 107 + noisy 100 (46.7k rows; val = the same
+  5 human demos). VERNE_COMPILE=1 now in kitchen.stage2 too: 39-48 s / 1000 steps vs 60 uncompiled.
+- Held-out action loss best 0.297 at 5k, then up to 0.588 at 20k (human-only 0.36 -> 0.755): milder overfit, same shape.
+- Success (pretrain held-out 5 + target 5): 5k 0/10, 10k 0/10, 15k 0/10, final 0/10 (human-only 1, 0, 0, 0).
+- Films (5k): target ep0 goes down to the jar (wrist view right on it), then rises to the cabinet EMPTY and wanders;
+  pretrain ep0 heads up to the cabinet without picking anything. Reaches but doesn't grasp, then the put half runs.
+- Read: replays add recovery around a path, not kitchens; each demo is its own kitchen (107 kitchens, 1 demo each),
+  LIBERO had ~45 demos per scene. Target split = 10 kitchens x ~50 human demos = LIBERO's density.
+
+## Step 9 · density only: target split, 25 demos per kitchen (2026-12-01, runs/stage2_put_target25/seed0)
+- 250 human target demos (10 kitchens x 25) + the eval's 5 held out (to_npz.py --per-kitchen 25, 4 shards, 67k rows,
+  9.9 GB). Stage 2 as step 4, compiled, 20k; held-out action best ~0.36, 0.457 at 20k; pointing 88% right.
+- Evals (unseen kitchens / held-out demos in SEEN kitchens): 5k 1/5 0/5, 10k 0/5 0/5, 15k 0/5 1/5, final 0/5 0/5.
+- Changed at once vs step 4: density (25 per kitchen), count (250 vs 107), eval (seen kitchens). Still ~0.
+- Recorded data can't be narrowed: target = 106 object categories in 502 demos (most: fish 14), pretrain 68 in 108.
+- Eval now on worker processes (eval_snapshots --workers, VERNE_EVAL_WORKERS): 366 s -> 101 s with 4.
+- OOM at 23:19: 4 converters + 4 eval workers on 31 GB killed VS Code. ~4 heavy RoboCasa processes max at once.
+
+## Step 10 · narrowed scene for a scripted expert (2026-12-01, scripts/scene_check.py)
+- One kitchen (layout 1, style 1), one category (apple), only the start random. The task also picks the CABINET per
+  episode (cab_main / cab_1 / cab_2 / cab_3 in 6 resets) -> pinned cab_id='cab_3_main_group'.
+- Arm frame (controller origin): apple 0.37-0.57 m ahead, -0.17..+0.19 m side, 0.25 m up; shelf floor ~0.6 ahead,
+  0.72 up; hand starts at (0.25, 0, 0.6). Robot base placement jitters a few cm per reset.
+
+## Step 11 · scripted expert, apple in kitchen 1 (2026-12-02, scripts/expert.py; scene_check.make_env bare)
+- Bare scene (user): clutter_mode 0 (the dataset's 1 put 3 glass cups in cab_3) + no task distractors; cab_3 pinned.
+- v0 hand straight down to the shelf centre: stalled at full reach. v1 (human demos: release 0.43-0.57 ahead,
+  0.74-0.83 up, gripper tilted 47-73 deg): tilt 55 deg while carrying, release 4 cm short of the centre: 3/10, but the
+  7 fails had the apple ON the shelf: success also needs the gripper >= 25 cm away -> retreat home: 9/10, ~480 steps.
+- v1c stall rule (< 2 mm in 5 steps = reached, tol 2 cm): ~250 steps (human pace), 8/10.
+- v1d grasp twist by free-space rays + higher carry: 5/10 (turned grasps missed; rays blind to the hand body). Reverted.
+- v1e (user): the apple starts UNDER the cabinet's front; lifting in place hit it. Close -> rise 5 cm -> back to
+  25 cm before the shelf -> lift + tilt there -> in: **9/10**, ~260 steps, every lift 61-63 cm. Only fail: ep 7, the
+  apple against the toaster (the hand body can't come down beside it).
+
+## Step 12 · policy on the expert apple demos (2026-12-02, runs/stage1_point_expert_apple, stage2_put_expert_apple)
+- Data: expert_demos.py, 100 successes of 120 tries (4 shards, env seeds 1-4, ~5 min), 25.2k rows.
+- Stage 1 (user: 5k is enough, one apple + one shelf): 0.09 patches, 93% right in 2.5 min (human 20k: 0.47, 79%).
+- Stage 2 from it, 20k compiled: held-out action 0.229 at 1k, 0.063-0.086 from 10k on, no climb (human best ~0.30).
+- In-run evals crashed: CUDA OOM (training + 4 eval workers on the 8 GB 4060). Evals after training from now on.
+- Eval (eval_snapshots scene set: 20 fresh starts, scene seeds 100000+, place = the expert's release spot):
+  final weights **17/20** (expert 45/50). 3 fails ran to the 500-step cap. 55 s on 4 workers.

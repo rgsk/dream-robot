@@ -1,0 +1,25 @@
+25163 rows (1256 held out), 100 demos
+step      0   action train 2.280  val 2.041   position 0.0148   pointing err 0.30 right 0.905      (2 s)
+step   1000   action train 0.155  val 0.229   position 0.0529   pointing err 0.19 right 0.893      (39 s)
+step   2000   action train 0.139  val 0.183   position 0.0416   pointing err 0.18 right 0.912      (39 s)
+step   3000   action train 0.179  val 0.138   position 0.0239   pointing err 0.13 right 0.916      (38 s)
+step   4000   action train 0.093  val 0.123   position 0.0196   pointing err 0.21 right 0.896      (38 s)
+step   5000   action train 0.126  val 0.133   position 0.0253   pointing err 0.11 right 0.930      (38 s)
+step   6000   action train 0.136  val 0.113   position 0.0190   pointing err 0.10 right 0.923      (46 s)
+step   7000   action train 0.063  val 0.116   position 0.0242   pointing err 0.14 right 0.887      (38 s)
+step   8000   action train 0.089  val 0.104   position 0.0403   pointing err 0.10 right 0.914      (38 s)
+step   9000   action train 0.069  val 0.072   position 0.0138   pointing err 0.09 right 0.927      (38 s)
+step  10000   action train 0.049  val 0.075   position 0.0116   pointing err 0.11 right 0.907      (38 s)
+step  11000   action train 0.037  val 0.086   position 0.0159   pointing err 0.11 right 0.905      (52 s)
+step  12000   action train 0.058  val 0.063   position 0.0096   pointing err 0.08 right 0.930      (39 s)
+step  13000   action train 0.052  val 0.086   position 0.0040   pointing err 0.07 right 0.932      (38 s)
+step  14000   action train 0.107  val 0.079   position 0.0054   pointing err 0.07 right 0.930      (38 s)
+step  15000   action train 0.045  val 0.075   position 0.0049   pointing err 0.07 right 0.932      (38 s)
+step  16000   action train 0.039  val 0.066   position 0.0019   pointing err 0.07 right 0.927      (49 s)
+step  17000   action train 0.040  val 0.086   position 0.0010   pointing err 0.06 right 0.927      (38 s)
+step  18000   action train 0.036  val 0.074   position 0.0010   pointing err 0.06 right 0.925      (38 s)
+step  19000   action train 0.018  val 0.077   position 0.0007   pointing err 0.06 right 0.927      (38 s)
+step  20000   action train 0.025  val 0.075   position 0.0014   pointing err 0.06 right 0.918      (38 s)
+done: experiments/robocasa/runs/stage2_put_expert_apple/seed0
+------ FINISHED ------
+CHAIN_DONE

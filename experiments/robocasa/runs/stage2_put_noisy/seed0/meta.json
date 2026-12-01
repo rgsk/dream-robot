@@ -1,0 +1,20 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 20000,
+ "seed": 0,
+ "init": "experiments/robocasa/runs/stage1_point_20k/seed0",
+ "limit": null,
+ "datasets": [
+  "/home/rahul/Documents/codes/ml/dream-robot/data/robocasa365/npz/PickPlaceCounterToCabinet_pretrain_human.npz",
+  "/home/rahul/Documents/codes/ml/dream-robot/data/robocasa365/npz/PickPlaceCounterToCabinet_pretrain_noisy.npz"
+ ],
+ "words": [
+  "put"
+ ],
+ "position": 1.0,
+ "compile": true,
+ "actions": "option B: aim poses relative to the chunk start + grip + progress",
+ "points": "obj slot A + place slot B, every visible first-frame camera",
+ "snapshot_every": 5000,
+ "started": "2026-12-01 22:45:52"
+}

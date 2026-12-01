@@ -150,17 +150,33 @@ def convert(env, ds: Path, i: int, film: list | None):
     return out, [cats.get(n, '') for n in NAMES], meta.get('lang', '')
 
 
-def main(ds: Path, dst: Path, n: int | None = None):
+def per_kitchen(ds: Path, eps: list, k: int, held: int = 5) -> list:
+    # the first `held` demos (the eval's target demos: kitchen.VAL_DEMOS holds them out) + the first k of every
+    # kitchen (layout_id) among the rest (2026-12-01: target split = 10 kitchens x 40-59 demos, LIBERO's density)
+    lay = {i: json.loads((ds / f'extras/episode_{i:06d}/ep_meta.json').read_text())['layout_id'] for i in eps}
+    out, count = list(eps[:held]), {}
+    for i in eps[held:]:
+        if count.get(lay[i], 0) < k:
+            out.append(i)
+            count[lay[i]] = count.get(lay[i], 0) + 1
+    return out
+
+
+def main(ds: Path, dst: Path, n: int | None = None, k: int | None = None, shard: int = 0, shards: int = 1):
+    # n: the first n demos; k: per_kitchen instead; shard of shards: every shards-th demo -> dst.shard<i>.npz (merge)
     import imageio.v3 as iio
 
     env = RC.make_env(ds)
     eps = [json.loads(line)['episode_index'] for line in (ds / 'meta/episodes.jsonl').read_text().splitlines()]
-    eps = eps[:n] if n else eps
+    eps = per_kitchen(ds, eps, k) if k else (eps[:n] if n else eps)
+    eps = eps[shard::shards]
+    if shards > 1:
+        dst = dst.with_suffix(f'.shard{shard}.npz')
     parts, cats, langs = [], [], []
     check = REPO / 'scratch_nov/robocasa/npz_check'
     check.mkdir(parents=True, exist_ok=True)
-    for k, i in enumerate(eps):
-        film = [] if k < 2 else None
+    for j, i in enumerate(eps):
+        film = [] if j < 2 and shard == 0 else None
         part, c, lang = convert(env, ds, i, film)
         parts.append(part)
         cats.append(c)
@@ -179,6 +195,30 @@ def main(ds: Path, dst: Path, n: int | None = None):
     print(f'{len(cat["episode"])} rows, {len(eps)} demos -> {dst}\n------ FINISHED ------', flush=True)
 
 
+def merge(dst: Path, shards: int):
+    # the shards -> one dst in demo order (rows sorted by episode), shards deleted
+    zs = [np.load(dst.with_suffix(f'.shard{i}.npz')) for i in range(shards)]
+    per = ('cats', 'langs', 'episodes')
+    order = np.argsort(np.concatenate([z['episodes'] for z in zs]), kind='stable')
+    rows = [k for k in zs[0].files if k not in per + ('names', 'cams', 'task')]
+    out = {k: np.concatenate([z[k] for z in zs]) for k in rows}
+    o = np.argsort(out['episode'], kind='stable')
+    out = {k: v[o] for k, v in out.items()}
+    out |= {k: np.concatenate([z[k] for z in zs])[order] for k in per}
+    np.savez(dst, **out, names=zs[0]['names'], cams=zs[0]['cams'], task=zs[0]['task'])
+    for i in range(shards):
+        dst.with_suffix(f'.shard{i}.npz').unlink()
+    print(f'merged {shards} shards: {len(out["episode"])} rows, {len(out["episodes"])} demos -> {dst}', flush=True)
+
+
 if __name__ == '__main__':
+    # ... LEROBOT_DIR OUT.npz [n_demos] [--per-kitchen K] [--shard I N]  |  merge OUT.npz N
     a = sys.argv[1:]
-    main(Path(a[0]), Path(a[1]), int(a[2]) if len(a) > 2 else None)
+    if a[0] == 'merge':
+        merge(Path(a[1]), int(a[2]))
+    else:
+        opt = lambda f, i=1: a[a.index(f) + i] if f in a else None  # noqa: E731
+        pos = [x for x in a if not x.startswith('--')]
+        main(Path(a[0]), Path(a[1]), int(a[2]) if len(a) > 2 and not a[2].startswith('--') else None,
+             k=int(opt('--per-kitchen')) if opt('--per-kitchen') else None,
+             shard=int(opt('--shard')) if opt('--shard') else 0, shards=int(opt('--shard', 2)) if opt('--shard') else 1)

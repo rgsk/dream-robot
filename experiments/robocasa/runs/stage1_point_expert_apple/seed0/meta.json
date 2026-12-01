@@ -1,0 +1,18 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "steps": 5000,
+ "seed": 0,
+ "datasets": [
+  "/home/rahul/Documents/codes/ml/dream-robot/data/robocasa365/npz/expert_apple_L1S1_cab3.npz"
+ ],
+ "items": [
+  "obj",
+  "place",
+  "cab",
+  "distr_counter",
+  "distr_cab"
+ ],
+ "p_keep": 0.7,
+ "limit": null,
+ "started": "2026-12-02 00:31:46"
+}

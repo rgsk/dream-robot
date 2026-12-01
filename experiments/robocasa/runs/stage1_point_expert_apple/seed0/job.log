@@ -1,0 +1,15 @@
+25163 rows (1256 held out), 100 demos
+step     0  train 28.6660  val err 2.21 right 0.478  [err L/R/W: obj 1.89/1.97/2.89  place 2.43/2.04/nan  cab 2.35/1.91/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 1.97 right 0.714 (n 119)
+step   500  train 1.1024  val err 0.89 right 0.548  [err L/R/W: obj 1.33/1.25/0.95  place 0.66/0.67/nan  cab 0.70/0.67/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.89 right 0.412 (n 119)
+step  1000  train 0.1779  val err 0.34 right 0.873  [err L/R/W: obj 0.31/0.30/0.51  place 0.32/0.27/nan  cab 0.36/0.31/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.43 right 0.630 (n 119)
+step  1500  train 0.0579  val err 0.20 right 0.880  [err L/R/W: obj 0.19/0.18/0.37  place 0.16/0.14/nan  cab 0.19/0.16/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.36 right 0.739 (n 119)
+step  2000  train 0.0601  val err 0.18 right 0.899  [err L/R/W: obj 0.17/0.18/0.37  place 0.18/0.13/nan  cab 0.13/0.10/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.30 right 0.798 (n 119)
+step  2500  train 0.0374  val err 0.16 right 0.891  [err L/R/W: obj 0.17/0.22/0.30  place 0.08/0.13/nan  cab 0.10/0.11/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.32 right 0.714 (n 119)
+step  3000  train 0.0410  val err 0.12 right 0.905  [err L/R/W: obj 0.12/0.12/0.26  place 0.10/0.11/nan  cab 0.08/0.06/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.28 right 0.832 (n 119)
+step  3500  train 0.0237  val err 0.10 right 0.922  [err L/R/W: obj 0.12/0.11/0.22  place 0.08/0.06/nan  cab 0.08/0.06/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.21 right 0.849 (n 119)
+step  4000  train 0.0199  val err 0.10 right 0.931  [err L/R/W: obj 0.12/0.12/0.17  place 0.08/0.09/nan  cab 0.07/0.04/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.18 right 0.824 (n 119)
+step  4500  train 0.0053  val err 0.10 right 0.925  [err L/R/W: obj 0.10/0.12/0.16  place 0.07/0.11/nan  cab 0.07/0.04/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.16 right 0.840 (n 119)
+step  5000  train 0.0198  val err 0.09 right 0.934  [err L/R/W: obj 0.10/0.11/0.15  place 0.06/0.11/nan  cab 0.06/0.04/nan  distr_counter nan/nan/nan  distr_cab nan/nan/nan]  blind: err 0.16 right 0.840 (n 119)
+done: experiments/robocasa/runs/stage1_point_expert_apple/seed0
+------ FINISHED ------
+CHAIN_DONE

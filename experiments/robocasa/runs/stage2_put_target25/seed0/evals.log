@@ -1,0 +1,4 @@
+weights_step5000.pt pretrain 1/5  target 0/5 (200 s)
+weights_step10000.pt pretrain 0/5  target 0/5 (201 s)
+weights_step15000.pt pretrain 0/5  target 1/5 (199 s)
+weights.pt pretrain 0/5  target 0/5 (163 s)
