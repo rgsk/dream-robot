@@ -1,0 +1,28 @@
+{
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "steps": 20000,
+ "seed": 1,
+ "init": "/root/dream-robot/experiments/libero/runs/spatial_point_free/seed0",
+ "suite": "libero_spatial_noisy",
+ "position": 1.0,
+ "readout": "free",
+ "component_inputs": 16,
+ "model": "experiments/libero/runs/spatial_noisy_component_model/seed1",
+ "threshold": 0.3,
+ "input_noise_m": 0.005,
+ "offset_scale_m": 0.05,
+ "compile": true,
+ "actions": "option B: aiming hand poses relative to the chunk start + grip + progress",
+ "words": [
+  "turn_on",
+  "turn_off",
+  "put",
+  "plate",
+  "bowl",
+  "to_plate",
+  "to_bowl"
+ ],
+ "snapshot_every": 5000,
+ "full_every": 5000,
+ "started": "2026-12-01 11:19:16"
+}

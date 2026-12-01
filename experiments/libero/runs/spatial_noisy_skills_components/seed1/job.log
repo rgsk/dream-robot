@@ -1,0 +1,69 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-Q0ffmocJq58dByZkFFQM0e
+✓ Created objects.
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/scripts/modal_app.py
+├── ✓ Uploaded scratch/modal_synced_from.json
+├── ✓ Uploaded 
+│   /home/rahul/Documents/codes/ml/dream-robot/experiments/libero/scripts
+├── ✓ Uploaded /home/rahul/Documents/codes/ml/dream-robot/dream_robot
+├── ✓ Created Function check.
+├── ✓ Created Function job.
+├── ✓ Created Function pretrain.
+├── ✓ Created Function position.
+├── ✓ Created Function clips.
+├── ✓ Created Function libero_vae.
+├── ✓ Created Function libero_stats_check.
+├── ✓ Created Function searchsorted_check.
+├── ✓ Created Function libero_position.
+├── ✓ Created Function libero_skills.
+├── ✓ Created Function libero_grasp_position.
+├── ✓ Created Function libero_grasp_skills.
+├── ✓ Created Function libero_grasp_skills_gpu.
+├── ✓ Created Function libero_components.
+├── ✓ Created Function libero_check.
+├── ✓ Created Function libero_rl.
+└── ✓ Created Function libero_rollout.
+106868 rows (6321 held out); grasp-labelled 6961 train, 820 held out; label mean [0.0004271127108950168, -0.024059848859906197, 0.0678032711148262, 8.462577819824219] std [0.018032880499958992, 0.02776586078107357, 0.04890984296798706, 4.619929313659668]
+step     0  position 55.9709 grasp 1.2167   pointing err 3.01 right 0.408   grasp 17.5 cm (mean guess 5.5), nan steps  [drawer 17.8  bowl 17.5]  [0-8: 14.2 cm (here 3.9) nan st  8-16: 19.4 cm (here 10.6) nan st]   gate 0.626 acc 0.866 recall 0.000 precision 0.000   visible acc top 1.000 wrist 0.631   (36 s)
+step   500  position 0.5245 grasp 0.0561   pointing err 0.54 right 0.895   grasp 1.7 cm (mean guess 5.5), nan steps  [drawer 1.5  bowl 1.7]  [0-8: 1.3 cm (here 3.9) nan st  8-16: 2.0 cm (here 10.6) nan st]   gate 0.098 acc 0.956 recall 0.776 precision 0.880   visible acc top 1.000 wrist 0.860   (6 s)
+step  1000  position 0.6161 grasp 0.0538   pointing err 0.45 right 0.920   grasp 1.6 cm (mean guess 5.5), nan steps  [drawer 1.3  bowl 1.7]  [0-8: 1.3 cm (here 3.9) nan st  8-16: 1.8 cm (here 10.6) nan st]   gate 0.186 acc 0.962 recall 0.871 precision 0.851   visible acc top 1.000 wrist 0.886   (5 s)
+step  1500  position 0.2637 grasp 0.0395   pointing err 0.43 right 0.916   grasp 1.5 cm (mean guess 5.5), nan steps  [drawer 1.4  bowl 1.5]  [0-8: 1.3 cm (here 3.9) nan st  8-16: 1.6 cm (here 10.6) nan st]   gate 0.154 acc 0.964 recall 0.859 precision 0.869   visible acc top 1.000 wrist 0.917   (5 s)
+step  2000  position 0.2089 grasp 0.0148   pointing err 0.32 right 0.935   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.4]  [0-8: 1.1 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   gate 0.076 acc 0.962 recall 0.776 precision 0.930   visible acc top 1.000 wrist 0.943   (6 s)
+step  2500  position 0.1496 grasp 0.0142   pointing err 0.29 right 0.936   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.4]  [0-8: 1.1 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   gate 0.103 acc 0.970 recall 0.824 precision 0.946   visible acc top 1.000 wrist 0.934   (5 s)
+step  3000  position 0.0739 grasp 0.0096   pointing err 0.23 right 0.943   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 1.0  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   gate 0.157 acc 0.972 recall 0.906 precision 0.885   visible acc top 1.000 wrist 0.963   (6 s)
+step  3500  position 0.1184 grasp 0.0040   pointing err 0.21 right 0.944   grasp 1.3 cm (mean guess 5.5), nan steps  [drawer 0.9  bowl 1.3]  [0-8: 1.0 cm (here 3.9) nan st  8-16: 1.4 cm (here 10.6) nan st]   gate 0.126 acc 0.973 recall 0.918 precision 0.886   visible acc top 1.000 wrist 0.972   (5 s)
+step  4000  position 0.1074 grasp 0.0038   pointing err 0.19 right 0.946   grasp 1.2 cm (mean guess 5.5), nan steps  [drawer 0.9  bowl 1.2]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.3 cm (here 10.6) nan st]   gate 0.082 acc 0.967 recall 0.824 precision 0.921   visible acc top 1.000 wrist 0.958   (5 s)
+step  4500  position 0.0843 grasp 0.0023   pointing err 0.17 right 0.950   grasp 1.2 cm (mean guess 5.5), nan steps  [drawer 0.8  bowl 1.2]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.3 cm (here 10.6) nan st]   gate 0.034 acc 0.972 recall 0.882 precision 0.904   visible acc top 1.000 wrist 0.969   (5 s)
+step  5000  position 0.0808 grasp 0.0027   pointing err 0.17 right 0.949   grasp 1.2 cm (mean guess 5.5), nan steps  [drawer 0.8  bowl 1.2]  [0-8: 0.9 cm (here 3.9) nan st  8-16: 1.3 cm (here 10.6) nan st]   gate 0.032 acc 0.973 recall 0.882 precision 0.915   visible acc top 1.000 wrist 0.977   (5 s)
+done: /root/dream-robot/experiments/libero/runs/spatial_noisy_component_model/seed1
+------ FINISHED ------
+components precomputed for 106868 rows (10 s)
+components train: bowl err top 0.19 wrist 0.22 vis acc 1.000/0.969   plate err top 0.06 wrist 0.17 vis acc 1.000/0.986   gate acc 0.976
+components held-out: bowl err top 0.20 wrist 0.27 vis acc 1.000/0.969   plate err top 0.08 wrist 0.24 vis acc 1.000/0.979   gate acc 0.972
+batch rows per group [32] of [100547] rows
+step      0   action train 2.282  val 2.178   position 0.0631   pointing err 0.99 right 0.834      (42 s)
+step   1000   action train 0.421  val 0.330   position 0.1518   pointing err 0.29 right 0.926      (9 s)
+step   2000   action train 0.355  val 0.352   position 0.1355   pointing err 0.26 right 0.945      (9 s)
+step   3000   action train 0.326  val 0.276   position 0.1350   pointing err 0.27 right 0.941      (9 s)
+step   4000   action train 0.186  val 0.277   position 0.3096   pointing err 0.27 right 0.941      (9 s)
+step   5000   action train 0.233  val 0.295   position 0.1279   pointing err 0.21 right 0.951      (10 s)
+step   6000   action train 0.238  val 0.270   position 0.1371   pointing err 0.24 right 0.953      (9 s)
+step   7000   action train 0.238  val 0.290   position 0.0784   pointing err 0.27 right 0.951      (9 s)
+step   8000   action train 0.245  val 0.275   position 0.0727   pointing err 0.18 right 0.953      (9 s)
+step   9000   action train 0.270  val 0.274   position 0.2888   pointing err 0.19 right 0.960      (9 s)
+step  10000   action train 0.226  val 0.258   position 0.2281   pointing err 0.19 right 0.951      (9 s)
+step  11000   action train 0.213  val 0.246   position 0.0812   pointing err 0.18 right 0.955      (9 s)
+step  12000   action train 0.222  val 0.244   position 0.0938   pointing err 0.16 right 0.960      (9 s)
+step  13000   action train 0.215  val 0.246   position 0.0831   pointing err 0.15 right 0.959      (9 s)
+step  14000   action train 0.227  val 0.270   position 0.1546   pointing err 0.12 right 0.963      (9 s)
+step  15000   action train 0.210  val 0.224   position 0.4045   pointing err 0.11 right 0.968      (10 s)
+step  16000   action train 0.218  val 0.228   position 0.0253   pointing err 0.11 right 0.968      (9 s)
+step  17000   action train 0.193  val 0.230   position 0.0122   pointing err 0.11 right 0.969      (9 s)
+step  18000   action train 0.306  val 0.227   position 0.0298   pointing err 0.10 right 0.971      (9 s)
+step  19000   action train 0.179  val 0.230   position 0.0095   pointing err 0.10 right 0.967      (9 s)
+step  20000   action train 0.227  val 0.248   position 0.0072   pointing err 0.10 right 0.971      (9 s)
+done: /root/dream-robot/experiments/libero/runs/spatial_noisy_skills_components/seed1
+------ FINISHED ------
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/rahulguptasde/main/ap-Q0ffmocJq58dByZkFFQM0e

@@ -443,3 +443,6 @@ test tasks); ours is a different protocol: skills -> chained long tasks, small m
 - Input-off checks (same weights, VERNE_COMPONENTS_OFF): plate points off **9/100** (missed_plate 45, still_holding 20,
   no_grasp 14, dropped 12); bowl points off **16/100** (no_grasp 76). The policy depends on both live points: the plate
   point drives the place / release, the live bowl point the grasp (the start point + grasp input alone no longer suffice).
+- Seed 1 (Modal training, scripts/modal_app.py::libero_components, ~9 s / 1000 steps on the card compiled; eval
+  local): **91/100** (seed 0: 90). no_grasp 4, missed_plate 3, dropped 2; ramekin 6/10 again (both seeds), drawer 8.
+  Component model seed 1 matches seed 0 (held-out bowl err 0.20/0.27 patches, gate 97.2%). Two seeds: 90.5.
